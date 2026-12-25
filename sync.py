@@ -1,4 +1,4 @@
-import datetime, hashlib, json, subprocess, sys, concurrent.futures
+import os, datetime, hashlib, json, subprocess, sys, concurrent.futures
 from pathlib import Path
 
 sources = {
@@ -36,9 +36,31 @@ lock = json.loads(Path(sys.argv[1]).read_text()) if locked else {}
 
 def ref(pair):
     repo, branch = pair
-    sha = json.loads(get(f"https://api.github.com/repos/{repo}/commits/{branch}"))[
-        "sha"
-    ]
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        import time
+
+        for attempt in range(3):
+            try:
+                sha = subprocess.check_output(
+                    [
+                        "git",
+                        "ls-remote",
+                        "--exit-code",
+                        "https://github.com/" + repo + ".git",
+                        "refs/heads/" + branch,
+                    ],
+                    text=True,
+                    timeout=40,
+                ).split()[0]
+                break
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+                if attempt == 2:
+                    raise
+                time.sleep(2**attempt)
+    else:
+        sha = json.loads(get(f"https://api.github.com/repos/{repo}/commits/{branch}"))[
+            "sha"
+        ]
     return pair, (sha, stamp)
 
 

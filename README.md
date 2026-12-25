@@ -1,3 +1,47 @@
 # Universal Rules
 
 Anywhere 与 mihomo 共用的分流数据。节点只在客户端选择。每天北京时间 09:17 构建，全部检查通过才更新 dist 分支。
+
+## 订阅
+
+手机初次只添加 AI、Meta、Reject。前两项绑定同一住宅出口，拒绝集选 REJECT。保留内置国家分流、Telegram 和 YouTube 原选择。其余按需，勿同时叠加旧同类订阅。路由器使用对应策略组，两个格式选一个。
+
+|分类|Anywhere|mihomo YAML|mihomo MRS|路由器|
+|---|---|---|---|---|
+|AI|[arrs](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/anywhere/AI.arrs)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/AI-domain.yaml)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/AI-domain.mrs)|AI|
+|Meta|[arrs](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/anywhere/Meta.arrs)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/Meta-domain.yaml) / [ipcidr](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/Meta-ipcidr.yaml)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/Meta-domain.mrs) / [ipcidr](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/Meta-ipcidr.mrs)|AI|
+|Reject|[arrs](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/anywhere/Reject.arrs)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/Reject-domain.yaml)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/Reject-domain.mrs)|REJECT|
+|Streaming|[arrs](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/anywhere/Streaming.arrs)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/Streaming-domain.yaml)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/Streaming-domain.mrs)|流媒体|
+|Telegram|[arrs](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/anywhere/Telegram.arrs)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/Telegram-domain.yaml) / [ipcidr](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/Telegram-ipcidr.yaml)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/Telegram-domain.mrs) / [ipcidr](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/Telegram-ipcidr.mrs)|Telegram|
+|Gaming|[arrs](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/anywhere/Gaming.arrs)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/Gaming-domain.yaml)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/Gaming-domain.mrs)|游戏|
+|ChinaDomain|[arrs](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/anywhere/ChinaDomain.arrs)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/ChinaDomain-domain.yaml)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/ChinaDomain-domain.mrs)|DIRECT|
+|ChinaIP|[arrs](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/anywhere/ChinaIP.arrs)|[ipcidr](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/ChinaIP-ipcidr.yaml)|[ipcidr](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/ChinaIP-ipcidr.mrs)|DIRECT|
+|Protect|[arrs](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/anywhere/Protect.arrs)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/Protect-domain.yaml)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/Protect-domain.mrs)|默认|
+
+配置片段含全部 provider 和引用顺序。 [MRS 示例](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/remote-mrs.yaml) [YAML 示例](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/remote-yaml.yaml)
+
+合并前保留现有 LAN、本机保护、DNS、节点与策略组，核对组名。示例采用 JSON 兼容 YAML。Protect 是小型例外集，普通海外流量靠 MATCH。局域网和客户端内置分流均不写入订阅。
+
+[原始产物与审计](https://github.com/marloweeeeeee/universal-rules/tree/dist) · [设计](DESIGN.md) · [来源与许可](NOTICE.md) · [构建记录](https://github.com/marloweeeeeee/universal-rules/actions)
+
+备用地址将 CDN 前缀替换为 https://raw.githubusercontent.com/marloweeeeeee/universal-rules/dist/ 并保留相对路径。回退时把 dist 替换成历史产物提交 SHA。CDN 分文件缓存，切换期间用同一 SHA 固定所有文件。
+
+## 维护
+
+只编辑 add 或 remove。文件名为 分类.类型，例如 add/Meta.suffix 和 remove/AI.suffix。每行一条，可用 # 注释。类型支持 suffix、ipv4、ipv6、keyword。关键词会匹配任意子串，默认不用。墓碑按同类同值删除，父域或更宽 CIDR 仍覆盖时构建失败。不要提交私人域名、账号、节点、日志或 token。
+
+Linux x86_64，Python 3.12+、curl、gzip。运行以下命令。
+
+```sh
+set -e
+bash core.sh
+export MIHOMO=.cache/mihomo
+python3 -m unittest
+python3 sync.py
+python3 build.py
+python3 verify.py
+```
+
+candidate/ 包含可读 text、anywhere、mihomo、counts.json、audit.txt 和 lock.json。复现某次产物时检出当次发布说明中的源提交，把该 dist 快照的 telegram-source.txt 复制到 .cache/official，改用 python3 sync.py 路径/lock.json --locked。输入摘要不一致会停止。编译器固定版本与 SHA-256。
+
+每日与 main 推送触发。按分类和类型比较上次成功数量，变化超过 5% 告警，超过 15% 且多于一条阻断，缺类型也阻断。首次使用 baseline.json。检查关键域名、双栈、冲突、格式回读及内核加载。构建失败保留旧 dist。只在输出发生有效变化时提交。若上游改版，先核查差异，避免直接放宽阈值。
