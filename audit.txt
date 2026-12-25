@@ -322,7 +322,6 @@ drop Reject aax.amazon-adsystem.com Reject amazon-adsystem.com
 drop Reject ad.doubleclick.net Reject doubleclick.net
 drop Reject adclick.g.doubleclick.net Reject doubleclick.net
 drop Reject adserver.adtechus.com Reject adtechus.com
-drop Reject adserver.unityads.unity3d.com Reject unityads.unity3d.com
 drop Reject adtrack.e.kuaishou.com Reject e.kuaishou.com
 drop Reject adx.ads.oppomobile.com Reject ads.oppomobile.com
 drop Reject adxserver.ad.cmvideo.cn Reject ad.cmvideo.cn
@@ -895,6 +894,7 @@ hold ambiguous a1.99966.cn
 hold ambiguous a1.bajiu.cn
 hold ambiguous a1.cyyangqiguan.com
 hold ambiguous a1.lshou.com
+hold ambiguous a1.tbuz.com.cn
 hold ambiguous a2.xinhuanet.com
 hold ambiguous a2put.chinaz.com
 hold ambiguous a3.jandan.net
@@ -1068,7 +1068,6 @@ hold ambiguous asearch.alicdn.com
 hold ambiguous asimgs.pplive.cn
 hold ambiguous atiws.aipai.com
 hold ambiguous ato.tooopen.com
-hold ambiguous auction.unityads.unity3d.com
 hold ambiguous audit.aaa.mgtv.com
 hold ambiguous avideo.ifengcdn.com
 hold ambiguous ax.ifeng.com
@@ -1313,6 +1312,7 @@ hold ambiguous da.statisticslinks.com
 hold ambiguous daima.ijq.tv
 hold ambiguous daima.yggk.net
 hold ambiguous data-sdk-uuid-log.d.meituan.net
+hold ambiguous data.2ask.blue.com.hk
 hold ambiguous data.chsmarttv.com
 hold ambiguous data.dev-notifications.future.smart.com
 hold ambiguous data.hicloud.com
@@ -2010,7 +2010,6 @@ hold ambiguous nmetrics.samsung.com
 hold ambiguous norma-external-collect.meizu.com
 hold ambiguous notice.game.xiaomi.com
 hold ambiguous ntfsformac.cn
-hold ambiguous o-sdk.mediation.unity3d.com
 hold ambiguous o.027eat.com
 hold ambiguous o2o.api.xiaomi.com
 hold ambiguous offerwall.yandex.net
@@ -2087,7 +2086,6 @@ hold ambiguous pcmactivity.chinacloudsites.cn
 hold ambiguous pcmx.autohome.com.cn
 hold ambiguous pcweb.v1.mgtv.com
 hold ambiguous pfp.sina.com.cn
-hold ambiguous pgdt.ugdtimg.com
 hold ambiguous phpstat.cntcm.com.cn
 hold ambiguous pic.baihuawen.cn
 hold ambiguous pica-a-display.diwodiwo.xyz
@@ -2297,6 +2295,7 @@ hold ambiguous sl.hpplay.cn
 hold ambiguous slb-p2p.vcloud.ks-live.com
 hold ambiguous slotabrosdev.zharev.com
 hold ambiguous slotabrosuat.zharev.com
+hold ambiguous sm-tc.cn
 hold ambiguous smad.ms.zhangyue.net
 hold ambiguous smetrics.abercrombie.cn
 hold ambiguous smetrics.alfalaval.cn
@@ -2657,7 +2656,6 @@ hold ambiguous webstat.ws.126.net
 hold ambiguous webtarget.logitech.com.cn
 hold ambiguous webtarget.logitechg.com.cn
 hold ambiguous webtrack.pospal.cn
-hold ambiguous webview.unityads.unity3d.com
 hold ambiguous weco2.oss-me-east-1.aliyuncs.com
 hold ambiguous weishi.baidu.com
 hold ambiguous wenku-cms.bj.bcebos.com
@@ -2859,6 +2857,9 @@ hold base tencentads.com
 hold base ubmcvideo.baidustatic.com
 hold base ugdtimg.com
 hold base unioncom.cc
+hold base unityads.unity.cn
+hold base unityads.unity3d.com
+hold base unityads.unitychina.cn
 hold base v6-adashx.ut.cainiao.com
 hold base yfanads.com
 hold base zhugeapi.com
@@ -4527,6 +4528,7 @@ hold risk notify.pray.com
 hold risk notify.sec.miui.com
 hold risk nq6jitu4y.com
 hold risk ntfsformac.cc
+hold risk o-sdk.mediation.unity3d.com
 hold risk o9tt6h08li.execute-api.eu-west-1.amazonaws.com
 hold risk oadz.com
 hold risk ogads-pa.clients6.google.com
@@ -4777,6 +4779,8 @@ hold risk umsns.com
 hold risk umtrack.com
 hold risk unionli.com
 hold risk unionsy.com
+hold risk unityads.unity3d.com
+hold risk unityads.unitychina.cn
 hold risk uodoo.com
 hold risk update.lejiao.tv
 hold risk update.mobile.kugou.com
@@ -4817,6 +4821,7 @@ hold risk webpushs.com
 hold risk webpushstat-sgp.engagelab.com
 hold risk websecurity.norton.com
 hold risk webterren.com
+hold risk webview.unityads.unity3d.com
 hold risk wedolook.com
 hold risk weidianyuedu.com
 hold risk wheelioapp.azureedge.net

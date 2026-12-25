@@ -1,4 +1,4 @@
-# 2026-12-25T15:28:26Z | V2Fly + anti-AD + AWAvenue + 217heidai + HaGeZi (GPL-3.0) | overrides | 1577
+# 2026-12-25T15:52:03Z | V2Fly + anti-AD + AWAvenue + 217heidai + HaGeZi (GPL-3.0) | overrides | 1577
 name = Reject
 2, 2mdn-cn.net
 2, 2mdn.net
@@ -331,6 +331,7 @@ name = Reject
 2, adsensecustomsearchads.com
 2, adsenseformobileapps.com
 2, adserv.mobi
+2, adserver.unityads.unity3d.com
 2, adserver.yahoo.com
 2, adserver1-images.backbeatmedia.com
 2, adserver1.backbeatmedia.com
@@ -700,6 +701,7 @@ name = Reject
 2, atanx2.alicdn.com
 2, atom-data.io
 2, atrace.chelaile.net.cn
+2, auction.unityads.unity3d.com
 2, audid.umeng.com
 2, audio.ad
 2, automizely-analytics.com
@@ -1188,6 +1190,7 @@ name = Reject
 2, perf.cloud.unity3d.com
 2, pg-ad-b1.nosdn.127.net
 2, pgdt.gtimg.cn
+2, pgdt.ugdtimg.com
 2, pglstatp-sdk-toutiao.com
 2, pglstatp-snssdk-toutiao.com
 2, phone-analytics.com
@@ -1516,9 +1519,6 @@ name = Reject
 2, umengjmacs.m.taobao.com
 2, union.baidu.com
 2, unionimage.baidu.com
-2, unityads.unity.cn
-2, unityads.unity3d.com
-2, unityads.unitychina.cn
 2, uranus.sogou.com
 2, urchin.com
 2, user-metrics.onthemarket.com

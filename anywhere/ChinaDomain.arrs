@@ -1,4 +1,4 @@
-# 2026-12-25T15:28:26Z | V2Fly + felixonmars | overrides | 68969
+# 2026-12-25T15:52:03Z | V2Fly + felixonmars | overrides | 68981
 name = ChinaDomain
 2, 0.xn--czrs0t
 2, 0.xn--unup4y
@@ -11571,6 +11571,7 @@ name = ChinaDomain
 2, appqv.com
 2, appracle.com
 2, approvebook.com
+2, apps.mzstatic.com
 2, apps121.com
 2, appscan.io
 2, appsflower.com
@@ -12600,6 +12601,7 @@ name = ChinaDomain
 2, b-k-automation.com
 2, b-raymedia.com
 2, b.biz
+2, b.c2r.ts.cdn.office.net
 2, b01.net
 2, b08.com
 2, b1bj.com
@@ -28225,6 +28227,7 @@ name = ChinaDomain
 2, dl-kg.com
 2, dl-meitu.com
 2, dl-rc.com
+2, dl.delivery.mp.microsoft.com
 2, dl.razerzone.com
 2, dl0728.com
 2, dl23zx.com
@@ -29039,6 +29042,8 @@ name = ChinaDomain
 2, downke.com
 2, downkr.com
 2, downkuai.com
+2, download.visualstudio.microsoft.com
+2, download.windowsupdate.com
 2, downloads.ltd
 2, downok.com
 2, downos.com
@@ -32146,6 +32151,7 @@ name = ChinaDomain
 2, f-insight.com
 2, f-stack.org
 2, f.biz
+2, f.c2r.ts.cdn.office.net
 2, f.cx
 2, f008.com
 2, f0580.com
@@ -49837,6 +49843,7 @@ name = ChinaDomain
 2, ios222.com
 2, ios28.com
 2, ios98.com
+2, iosapps.itunes.apple.com
 2, iosask.com
 2, ioser.fun
 2, iosfengwo.com
@@ -50129,8 +50136,13 @@ name = ChinaDomain
 2, is-cool.cn
 2, is-cool.com.cn
 2, is-programmer.com
+2, is1-ssl.mzstatic.com
+2, is2-ssl.mzstatic.com
+2, is3-ssl.mzstatic.com
 2, is36.com
+2, is4-ssl.mzstatic.com
 2, is404.com
+2, is5-ssl.mzstatic.com
 2, is686.com
 2, isa-hsse.com
 2, isa1751.com

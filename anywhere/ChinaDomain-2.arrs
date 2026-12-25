@@ -1,4 +1,4 @@
-# 2026-12-25T15:28:26Z | V2Fly + felixonmars | overrides | 40894
+# 2026-12-25T15:52:03Z | V2Fly + felixonmars | overrides | 40899
 name = ChinaDomain-2
 2, n-bros.net
 2, n.biz
@@ -3350,6 +3350,7 @@ name = ChinaDomain-2
 2, osc.cool
 2, oscaches.com
 2, oscarzhoud.com
+2, oscdn.apple.com
 2, oschina.com
 2, oschina.io
 2, oscs1024.com
@@ -3393,6 +3394,7 @@ name = ChinaDomain-2
 2, osw3c.com
 2, oswhy.com
 2, osx.cx
+2, osxapps.itunes.apple.com
 2, osxxy.com
 2, osyunwei.com
 2, otakirispring.org
@@ -16623,6 +16625,7 @@ name = ChinaDomain-2
 2, swatou.com
 2, swaywm.com
 2, swbbsc.com
+2, swcdn.apple.com
 2, swceb.com
 2, swchina.org
 2, swckc.com
@@ -22534,6 +22537,8 @@ name = ChinaDomain-2
 2, upchinaproduct.com
 2, upcv.tech
 2, update8.com
+2, updates-http.cdn-apple.com
+2, updates.cdn-apple.com
 2, updeals.com
 2, updf.com
 2, updownstream.xyz
