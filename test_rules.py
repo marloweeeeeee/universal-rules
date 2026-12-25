@@ -73,3 +73,40 @@ class Routing(unittest.TestCase):
         t = b.resolve()
         self.assertEqual(t[b.hit("cpro.baidustatic.com", t)], "Reject")
         self.assertEqual(t[b.hit("image.baidustatic.com", t)], "ChinaDomain")
+
+    def test_protected_parent_and_child(self):
+        for name in (
+            "qq.com",
+            "push.qq.com",
+            "api.push.qq.com",
+            "12306.cn",
+            "pay.example.org",
+            "login.example.org",
+            "captcha.example.org",
+            "unpkg.com",
+            "cloudpush.iqiyi.com",
+            "mapi.m.jd.com",
+            "mpush.qq.com",
+        ):
+            self.assertTrue(b.protected_block(name), name)
+        self.assertFalse(b.protected_block("ads.example.org"))
+        self.assertFalse(b.protected_block("ad.qq.com"))
+
+    def test_manual_bypass(self):
+        for kind, value in [
+            ("suffix", "apple.com"),
+            ("keyword", "tracking"),
+            ("ipv4", "8.8.8.0/24"),
+            ("ipv6", "2606:4700::/32"),
+        ]:
+            b.rules.clear()
+            self.put("Reject", value, kind)
+            with self.assertRaises(ValueError):
+                b.final_block_check()
+
+    def test_no_route_override(self):
+        self.put("AI", "chatgpt.com")
+        self.put("ChinaDomain", "qq.com")
+        t = b.resolve()
+        self.assertEqual(t[b.hit("push.qq.com", t)], "ChinaDomain")
+        self.assertEqual(t[b.hit("login.chatgpt.com", t)], "AI")

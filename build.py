@@ -81,6 +81,43 @@ pcdn = {"pcdn.xmcdn.com", "pcdn.yximgs.com", "tpa-hcdn.iqiyi.com"}
 protected = "github.io githubassets.com github.dev jsdelivr.net google.cn googleapis.cn youtube-nocookie.com ytimg.com ggpht.com gmail.com android.com gvt1.com openai.org oaistatic.com oaiusercontent.com bing.com microsoft.com apple.com icloud.com office.com azure.com office.net windows.net aws.amazon.com amazonaws.com fastly.net akamaihd.net cloudflare.com cloudflare.net netlify.app vercel.app".split()
 
 
+# Route protection only removes blocks. It never chooses an exit.
+safe_hosts = {
+    domain(clean(x))
+    for x in P("protect-reject.txt").read_text().splitlines()
+    if clean(x)
+}
+safe_parents = {p for x in safe_hosts for p in parents(x)}
+reviewed_ads = set(
+    "mobilead.kuwo.cn adxstatic.vivo.com.cn brandadsstatic.vivo.com.cn adsfs.oppomobile.com smartad.10010.com cdn.iads.unitychina.cn adsmartget.datads.cn".split()
+)
+functional = re.compile(
+    r"^(api[0-9]*|auth|sso|oauth|token|login|captcha|pay|checkout|cashier|sms|otp|notify|notification|push|sign|passport|account|accounts|upgrade|download|update|firmware|wallet|verify|onelink|deeplink|payment|config|appcfg|live|support|static|assets|images|img|www|cdn|sdk|video|files|service|open|web|app)\."
+)
+
+
+def protected_block(x):
+    return (
+        x in safe_parents
+        or bool(hit(x, safe_hosts))
+        or bool(sensitive.search(x))
+        or bool(hit(x, guard + protected))
+        or (x not in reviewed_ads and bool(functional.search(x)))
+    )
+
+
+reject_exclusions = set()
+
+
+def final_block_check():
+    for k in ("ipv4", "ipv6", "keyword"):
+        check(not rules["Reject", k], "Reject must use scoped domain suffixes")
+    for x in rules["Reject", "suffix"]:
+        check(
+            not protected_block(x) and x not in reject_exclusions, "unsafe reject " + x
+        )
+
+
 def enrich():
     def lines(key):
         return (cache / key).read_text().splitlines()
@@ -170,22 +207,41 @@ def enrich():
     candidates = anti & (lite | awa | light)
     existing = rules["Reject", "suffix"]
     cn_parents = {p for x in cn for p in parents(x)}
+    reject_exclusions.update(cn_parents)
+    reject_exclusions.update(public)
+    for x in existing.copy():
+        if (
+            unsafe(x)
+            or protected_block(x)
+            or x in cn_parents
+            or not (hit(x, anti) or hit(x, light) or hit(x, awa) or hit(x, lite))
+        ):
+            existing.remove(x)
+            audit.add("hold base " + x)
+    confirmed = reviewed_ads & anti & light & awa & lite
+    # Keep only individually corroborated requests when the CDN root is shared.
+    confirmed.update(
+        x
+        for x in candidates
+        if re.fullmatch(
+            r"(?:api-access|gromore|log-api)\.pangolin-sdk-toutiao(?:-b|[1-5])?\.com", x
+        )
+    )
     for x in sorted(candidates):
         if x in existing:
             continue
-        if (
-            unsafe(x)
-            or sensitive.search(x)
-            or hit(x, guard + protected)
-            or x in cn_parents
-        ):
+        if unsafe(x) or protected_block(x) or x in cn_parents:
             audit.add("hold risk " + x)
             continue
         signal = adlabel.search(x) or re.search(
             r"(^|[.-])(adreq|adload|adtrack|adks|adstextview|addata|adsconfig|adstats|admgr|adpush|adsrv|adserv|adreport|appsflyersdk|applog|appmeasurement|logreport|umengacs|umengjmacs|applovin|growingio|bugly|splashad|commercial|clicktrack|gdtimg|trace|metrics|analysis|tracing|crashreport|statistic|statistics|datacollection|adsmogo|adsp|adslot|adunion|adsense|adchoice|admob|mobads|adsdata)([0-9]*[.-]|$)",
             x,
         )
-        if x not in pcdn and not signal:
+        if (
+            x not in pcdn
+            and x not in confirmed
+            and (not signal or x.startswith(("public.", "review.", "qzs.")))
+        ):
             if x in lite or x in awa:
                 audit.add("hold ambiguous " + x)
             continue
@@ -372,6 +428,7 @@ def resolve():
 
 
 def validate(taken):
+    final_block_check()
     tests = {
         "AI": "chatgpt.com openai.com claude.ai gemini.google.com generativelanguage.googleapis.com grok.com x.ai perplexity.ai cursor.com sora.com",
         "Meta": "muse.ai production.museai.com hatch.ecto1.ai meta-agents-apps.workers.dev meta.ai facebook.com instagram.com fbcdn.net cdninstagram.com whatsapp.com whatsapp.net threads.net threads.com messenger.com",

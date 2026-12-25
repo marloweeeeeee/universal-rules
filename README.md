@@ -51,3 +51,7 @@ python3 verify.py
 candidate/ 包含可读 text、anywhere、mihomo、counts.json、audit.txt 和 lock.json。复现某次产物时检出当次发布说明中的源提交，把该 dist 快照的 telegram-source.txt 复制到 .cache/official，改用 python3 sync.py 路径/lock.json --locked。输入摘要不一致会停止。编译器固定版本与 SHA-256。
 
 每日与 main 推送触发。按分类和类型比较上次成功数量，变化超过 5% 告警，超过 15% 且多于一条阻断，缺类型也阻断。首次使用 baseline.json。检查关键域名、双栈、冲突、格式回读及内核加载。构建失败保留旧 dist。只在输出发生有效变化时提交。若上游改版，先核查差异，避免直接放宽阈值。
+
+## 误拦处理
+
+[功能保护表](protect-reject.txt) 每行一个公开域名。受保护后缀、它的子域以及可能误拦它的父域不能出现在 Reject。仅解除拦截，正常分流仍然生效。若手工增补与保护冲突，构建将失败。Reject 仅接受域名后缀，避免共享 IP 或关键词扩大拦截范围。内置广告拦截、MITM 和其他规则集需分别核查。

@@ -81,3 +81,10 @@ with tempfile.TemporaryDirectory() as d:
         }
         restored = set(result.read_text().splitlines())
         check(raw == restored, (binary, list(raw ^ restored)[:3]))
+
+# Check the compiled output after the format equivalence checks.
+from build import safe_hosts
+
+for name in safe_hosts:
+    for test in (name, "probe." + name):
+        check(owners.get(hit(test, owners)) != "Reject", test)
