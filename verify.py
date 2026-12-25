@@ -49,3 +49,27 @@ prefixes.sort()
 for a, b in zip(prefixes, prefixes[1:]):
     check(a[0] != b[0] or a[2] < b[1], (a, b))
 print("Verified", len(owners), "suffixes,", len(prefixes), "networks")
+
+import subprocess, os, tempfile
+
+with tempfile.TemporaryDirectory() as d:
+    for binary in (out / "mihomo").glob("*.mrs"):
+        kind = binary.stem.split("-")[-1]
+        result = Path(d) / "restored"
+        subprocess.run(
+            [
+                os.getenv("MIHOMO", "mihomo"),
+                "convert-ruleset",
+                kind,
+                "mrs",
+                str(binary),
+                str(result),
+            ],
+            check=True,
+        )
+        raw = {
+            json.loads(line[4:])
+            for line in binary.with_suffix(".yaml").read_text().splitlines()[1:]
+        }
+        restored = set(result.read_text().splitlines())
+        check(raw == restored, (binary, list(raw ^ restored)[:3]))

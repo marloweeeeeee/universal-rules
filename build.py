@@ -62,6 +62,13 @@ def hit(x, S):
     return next((p for p in parents(x) if p in S), None)
 
 
+# Only admit operational service families from broad brand catalogs.
+families = {
+    "Meta": r"(?:facebook\.(?:com|net|org)|fb\.(?:com|me|gg|watch)|(?:fbcdn|fbsbx|facebookconnect|fbmessenger|workplace|facebookwork|accountkit|igcdn|igsonar|igtv|instagram|cdninstagram|messenger|meta|atmeta|metaaiusercontent|metaaivm|llama|oculus|oculuscdn|oculusvr|threads|whatsapp|tfbnw)\.(?:com|net)|(?:wa|m|ig)\.me|(?:meta|muse|vibes)\.ai|ocul\.us)",
+    "Gaming": r"(?:steam.*|edge\.steam-dns\..*|xbox.*|nintendo\..*|nintendoswitch\..*|playstation.*|sonyentertainmentnetwork\..*|valve.*|gamepass\..*|minecraft.*|mojang\..*|bethesda\..*|forza\..*)",
+}
+
+
 def load():
     global files
     with tarfile.open(cache / "dlc") as tar:
@@ -88,6 +95,15 @@ def load():
                     g2 = "ChinaDomain"
                 else:
                     g2 = g
+                if g2 in families and not re.fullmatch(families[g2], x):
+                    audit.add(f"review {g2} {x}")
+                    continue
+                if n == "disney" and not re.match(
+                    r"^(disneyplus\.|disney-plus\.|disneystreaming\.|dssott\.|bamgrid\.|bamtech\.|disney\.com$|disneycdn\.|dilcdn\.)",
+                    x,
+                ):
+                    audit.add(f"review Streaming {x}")
+                    continue
                 rules[g2, "suffix"].add(domain(x))
     for key, g in [
         ("official", "Telegram"),
@@ -101,13 +117,20 @@ def load():
                 net.is_global and net.prefixlen >= (8 if net.version == 4 else 16), line
             )
             rules[g, "ipv" + str(net.version)].add(str(net))
-    for line in (cache / "telegram").read_text().splitlines():
-        x = ip.ip_network(line)
-        if not any(
-            x.subnet_of(ip.ip_network(y))
-            for y in rules["Telegram", "ipv" + str(x.version)]
-        ):
-            audit.add("compare telegram " + line)
+    peer = [
+        ip.ip_network(line) for line in (cache / "telegram").read_text().splitlines()
+    ]
+    for v in (4, 6):
+        reference = set(ip.collapse_addresses(n for n in peer if n.version == v))
+        actual = set(
+            ip.collapse_addresses(map(ip.ip_network, rules["Telegram", "ipv" + str(v)]))
+        )
+        check(reference and actual, "missing Telegram IP family")
+        for network in reference ^ actual:
+            audit.add(
+                ("official-only " if network in actual else "comparison-only ")
+                + str(network)
+            )
     for action in ["add", "remove"]:
         for p in sorted(P(action).glob("*.*")):
             if p.name.startswith("."):
@@ -227,6 +250,11 @@ def validate(taken):
         "ChinaDomain": "baidu.com 12306.cn qq.com steamchina.com alibaba.cdn.steampipe.steamcontent.com",
         "Protect": "github.com api.github.com",
     }
+    for g, items in {
+        "AI": "chatgpt.com claude.ai",
+        "Meta": "muse.ai production.museai.com hatch.ecto1.ai meta-agents-apps.workers.dev meta.ai",
+    }.items():
+        check(set(items.split()) <= rules[g, "suffix"], g + " required suffix missing")
     for g, items in tests.items():
         for x in items.split():
             check(taken.get(hit(x, taken)) == g, (x, g))
@@ -319,6 +347,19 @@ def emit():
     print(counts)
     base = P("previous/counts.json")
     old = json.loads((base if base.exists() else P("baseline.json")).read_text())
+    # Reviewed one-time transition from brand lists to operational services.
+    if (
+        old.get("Meta.suffix"),
+        old.get("Gaming.suffix"),
+        old.get("Streaming.suffix"),
+    ) == (554, 182, 434):
+        old.update(
+            {
+                k: v
+                for k, v in json.loads(P("baseline.json").read_text()).items()
+                if k in ("Meta.suffix", "Gaming.suffix", "Streaming.suffix")
+            }
+        )
     for name, n in old.items():
         diff = abs(counts.get(name, 0) - n)
         if diff > n * 0.05:
@@ -370,6 +411,25 @@ def config(cmds, core):
         write(
             "example-" + fmt + ".yaml", [json.dumps(cfg, ensure_ascii=False, indent=2)]
         )
+        remote = {}
+        for key, info in providers.items():
+            remote[key] = dict(
+                info,
+                type="http",
+                interval=86400,
+                url="https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/"
+                + info["path"][2:],
+            )
+        write(
+            "remote-" + fmt + ".yaml",
+            [
+                json.dumps(
+                    {"rule-providers": remote, "rules": routing},
+                    ensure_ascii=False,
+                    indent=2,
+                )
+            ],
+        )
         cfg["proxy-groups"] = [
             dict(name=n, type="select", proxies=["DIRECT"])
             for n in sorted(set(names.values()) - {"DIRECT", "REJECT"})
@@ -385,6 +445,13 @@ def config(cmds, core):
 
 
 if __name__ == "__main__":
+    import hashlib
+
+    for k, record in json.loads((cache / "lock.json").read_text()).items():
+        check(
+            hashlib.sha256((cache / k).read_bytes()).hexdigest() == record[2],
+            k + " digest mismatch",
+        )
     load()
     validate(resolve())
     if out.exists():
