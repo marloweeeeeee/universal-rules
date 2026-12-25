@@ -126,3 +126,13 @@ class Routing(unittest.TestCase):
         self.assertEqual(t[b.hit("assets1.xboxlive.com",t)],"Gaming")
         for name in ("copilot.microsoft.com","login.live.com","appleid.apple.com","apple-relay.apple.com"):
             self.assertIsNone(b.hit(name,t))
+
+class DriftTests(unittest.TestCase):
+    def test_broader_parent(self):
+        from changes import risks
+        self.assertTrue(risks("Reject.suffix", {"ads.example.org"}, {"example.org"}))
+        self.assertFalse(risks("Reject.suffix", {"ads.example.org"}, {"ads2.example.org"}))
+
+    def test_address_count(self):
+        from changes import risks
+        self.assertTrue(risks("ChinaIP.ipv6", {"2400::/48"}, {"2400::/20"}))

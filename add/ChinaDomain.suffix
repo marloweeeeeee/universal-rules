@@ -22,3 +22,8 @@ dl.delivery.mp.microsoft.com
 b.c2r.ts.cdn.office.net
 f.c2r.ts.cdn.office.net
 download.visualstudio.microsoft.com
+
+# CNNIC, Aqara China, Windows certificate trust list
+cnnic.cn
+aqara.cn
+ctldl.windowsupdate.com

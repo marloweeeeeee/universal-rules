@@ -64,3 +64,11 @@
 - 移除 Unity Ads 三个整域拒绝，保护配置、初始化相关入口与 WebView。只收 anti-AD 与 AWAvenue 都列出的 adserver、auction 和腾讯 pgdt.ugdtimg.com，每次构建复查。配置恢复可能使部分广告重新出现。
 - 穿山甲、百度、快手、Google 广告已有部分覆盖。未扩大到整家厂商。Mintegral、Mobvista 的共享主域证据不足，暂缓。
 - 回归检查验证明确下载主机的归属，确保登录与 AI 样本既没有被直连也没有被拒绝。真实效果需用 Store 下载、系统更新、应用冷启动、游戏登录和激励视频回放确认。广告被应用设为奖励条件时，拦截后奖励可能无法领取。
+
+## v1.1 · 出口和误伤验证
+
+- [mihomo 优先级](https://wiki.metacubex.one/config/rules/)规定不支持 UDP 的代理会被跳过。旧片段在本机用仅 TCP 的节点复现了 chatgpt.com 落到默认组。新片段让每个专用组匹配后紧接同条件 REJECT，包含 Meta、Telegram 双栈地址。后者只处理前一条被跳过的情况。Google 常用后缀在专用域名和拒绝规则之后、直连之前。此保护依赖 provider 已成功加载，无法识别手选节点的 IP 身份，也无法修复组内回退或客户端删掉节点。住宅组应只用允许的住宅节点。
+- replay.py 启动本机 mihomo，使用 HTTP CONNECT 与 UDP tunnel 检查日志。测试组均在本机终止，测试不访问目标站。覆盖 AI、Muse 后端、GitHub API、视频、游戏、双栈 IP、国内业务、广告与未知域名。仅验证分类和 UDP 跳过行为，不模拟透明网关或 iOS。Anywhere 需要保留显式绑定，节点变动后复核。
+- 复核 [MetaCubeX CN](https://github.com/MetaCubeX/meta-rules-dat/blob/meta/geo/geosite/cn.yaml)、[Loyalsoldier](https://github.com/Loyalsoldier/v2ray-rules-dat/blob/release/direct-list.txt)、[Sukka](https://ruleset.skk.moe/Clash/non_ip/domestic.txt) 的共同后缀，未自动引入共享云 aliyuncs.com 或跨境证券 futunn.com、futu5.com。仅补 [CNNIC](https://www.cnnic.cn/)、[Aqara 中国](https://www.aqara.cn/) 及[微软证书列表下载](https://learn.microsoft.com/en-us/windows/privacy/windows-11-endpoints-non-enterprise-editions)。不一刀切 .cn，保留 no-resolve，避免为未知域名主动发起 DNS 查询。无已知 IP 的未收录域名仍可能走默认。
+- 用 [Sukka Reject](https://ruleset.skk.moe/Clash/domainset/reject.txt) 和 AdGuard DNS 复核广告候选。七个新增主机均命中 Sukka、anti-AD、217 Lite，并命中 AWAvenue 或 HaGeZi Light。列表存在相互引用，只采纳明确广告素材或开屏主机。共享域、登录、支付、更新和推送优先保护。上述额外参考源仅供本轮审阅，不增加每日依赖。
+- changes.py 需要 previous/text 才能比较两次发布。单类增或删超过 15% 且超过一条、任一组单地址族覆盖量变动超过 15%、已收录子域变成未审批父域均阻断。确需扩大范围时先审查，再显式写入对应 add 清单。changes.txt 随产物记录与前次发布的差异。

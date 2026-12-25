@@ -29,6 +29,8 @@ jobs:
           python3 sync.py
           MIHOMO=.cache/mihomo python3 build.py
           MIHOMO=.cache/mihomo python3 verify.py
+          python3 changes.py
+          MIHOMO=.cache/mihomo python3 replay.py
           cp -r .cache/official candidate/telegram-source.txt
       - uses: actions/upload-artifact@v4
         with:
@@ -63,7 +65,7 @@ jobs:
           if git diff --cached --quiet -- text mihomo icons.sha256 licenses NOTICE.md remote-mrs.yaml remote-yaml.yaml example-mrs.yaml example-yaml.yaml; then exit 0; fi
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Sync rules from $GITHUB_SHA"
           refs=(HEAD:dist HEAD:refs/heads/live)
-          if ! git show-ref --verify --quiet refs/tags/v1.0; then
-            refs+=("$GITHUB_SHA:refs/tags/v1.0")
+          if ! git show-ref --verify --quiet refs/tags/v1.1; then
+            refs+=("$GITHUB_SHA:refs/tags/v1.1")
           fi
           git push --atomic origin "${refs[@]}"

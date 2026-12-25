@@ -1,6 +1,8 @@
-# Universal Rules · v1.0
+# Universal Rules · v1.1
 
 Anywhere 与 mihomo 共用的分流数据。节点只在客户端选择。每天北京时间 09:17 构建，全部检查通过才将同一提交原子推送至 dist 与 live。订阅使用 live，dist 用于对照审计。
+
+**v1.1** 手机刷新原订阅即可。新增少量广告素材和国内服务主机。路由器专用组新增 UDP 防回落规则，只有替换配置片段才生效，仅更新 provider 不会改变路由顺序。详见 [设计与实测范围](DESIGN.md) 和 [最近发布差异](https://github.com/marloweeeeeee/universal-rules/blob/live/changes.txt)。
 
 ## [在 Anywhere 中导入规则 ↗](https://marloweeeeeee.github.io/universal-rules/index.html)
 
@@ -54,6 +56,8 @@ python3 -m unittest
 python3 sync.py
 python3 build.py
 python3 verify.py
+python3 changes.py
+python3 replay.py
 ```
 
 candidate/ 包含可读 text、anywhere、mihomo、counts.json、audit.txt 和 lock.json。复现某次产物时检出当次发布说明中的源提交，把该 dist 快照的 telegram-source.txt 复制到 .cache/official，改用 python3 sync.py 路径/lock.json --locked。输入摘要不一致会停止。编译器固定版本与 SHA-256。

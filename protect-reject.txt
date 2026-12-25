@@ -76,3 +76,21 @@ assets1.xboxlive.cn
 login.live.com
 login.microsoftonline.com
 account.apple.com
+
+# Sign-in, payments, notifications and app updates
+login.taobao.com
+passport.bilibili.com
+passport.baidu.com
+login.live.com
+login.microsoftonline.com
+id.mi.com
+account.xiaomi.com
+pay.weixin.qq.com
+pay.qq.com
+pay.jd.com
+wxpay.com
+api.xmpush.xiaomi.com
+push.huawei.com
+updates.cdn-apple.com
+updates-http.cdn-apple.com
+dl.delivery.mp.microsoft.com

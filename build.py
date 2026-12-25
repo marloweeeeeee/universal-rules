@@ -228,6 +228,11 @@ def enrich():
     # Explicit ad-serving hosts only. SDK bootstrap and shared CDNs stay protected.
     confirmed = reviewed_ads & anti & light & awa & lite
     confirmed.update(verified_sdk & anti & awa)
+    # Individually reviewed ad assets. Do not generalize to the CDN parent.
+    assets = set("adsfile.bssdlbig.kugou.com adsfilebssdlbig.ali.kugou.com adsfileretry.service.kugou.com adsfs.heytapimage.com nadvideo2.baidu.com".split())
+    launches = {"adlaunch.moji.com", "adpublish.ydstatic.com"}
+    confirmed.update(assets & anti & lite & awa)
+    confirmed.update(launches & anti & lite & light)
     # Keep only individually corroborated requests when the CDN root is shared.
     confirmed.update(
         x
@@ -634,7 +639,12 @@ def config(cmds, core):
                 + names[g]
                 + (",no-resolve" if b == "ipcidr" else "")
             )
-        routing.insert(0, "DOMAIN,google.com,🚀 默认")
+            if g in {"AI", "Meta", "Streaming", "Telegram", "Gaming"}:
+                # Unsupported UDP otherwise falls through to a different exit.
+                routing.append(routing[-1].replace("," + names[g], ",REJECT"))
+            if g == "Reject" and b == "domain":
+                for root in ("google.com", "googleapis.com", "googleusercontent.com", "gstatic.com"):
+                    routing.append("DOMAIN-SUFFIX," + root + ",🚀 默认")
         routing.append("MATCH,🚀 默认")
         cfg = {"rule-providers": providers, "rules": routing}
         write(
