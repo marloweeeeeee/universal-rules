@@ -1,4 +1,4 @@
-# 2026-12-25T15:10:38Z | V2Fly + felixonmars | overrides | 40875
+# 2026-12-25T15:28:26Z | V2Fly + felixonmars | overrides | 40894
 name = ChinaDomain-2
 2, n-bros.net
 2, n.biz
@@ -3232,6 +3232,7 @@ name = ChinaDomain-2
 2, opstatistics.com
 2, opstool.com
 2, opt-os.com
+2, optaim.com
 2, optbbs.com
 2, opticres.com
 2, opticsjournal.net
@@ -3808,6 +3809,11 @@ name = ChinaDomain-2
 2, pangod.com
 2, pangodsxbj.com
 2, pangoing.com
+2, pangolin-dsp-toutiao-b.com
+2, pangolin-dsp-toutiao.com
+2, pangolin-sdk-toutiao-b.com
+2, pangolin-sdk-toutiao.com
+2, pangolin-sdk-toutiao1.com
 2, pangolin-sdk-toutiao2.com
 2, pangolin-sdk-toutiao3.com
 2, pangolin-sdk-toutiao4.com
@@ -3841,6 +3847,8 @@ name = ChinaDomain-2
 2, panpanfood.com
 2, panpass.net
 2, panpay.com
+2, panplayable-toutiao-b.com
+2, panplayable-toutiao.com
 2, panqiincs.me
 2, panqishu.com
 2, panruikj.com
@@ -4343,6 +4351,8 @@ name = ChinaDomain-2
 2, pgjcqm.com
 2, pgjxo.com
 2, pgl-world.com
+2, pglstatp-toutiao-b.com
+2, pglstatp-toutiao.com
 2, pgmcatalyst.com
 2, pgos.cc
 2, pgosglobal.com
@@ -6115,6 +6125,7 @@ name = ChinaDomain-2
 2, qhtysz.com
 2, qhtyzx.com
 2, qhuah.com
+2, qhupdate.com
 2, qhwmw.com
 2, qhwptyn.com
 2, qhwww.com
@@ -8778,6 +8789,7 @@ name = ChinaDomain-2
 2, rexsee.com
 2, rexueqingchun.com
 2, reyinapp.com
+2, reyun.com
 2, rezhanwang.com
 2, rf-bed.com
 2, rf-china.com
@@ -18870,6 +18882,7 @@ name = ChinaDomain-2
 2, tencent-stock.com
 2, tencent.co.id
 2, tencent.com.hk
+2, tencentads.com
 2, tencentads.net
 2, tencentanxin.com
 2, tencentapigw.com
@@ -22176,6 +22189,7 @@ name = ChinaDomain-2
 2, ugc-up-dom.net
 2, ugdesk.com
 2, ugdocker.link
+2, ugdtimg.com
 2, uggd.com
 2, ugirls.tv
 2, ugmars.com
@@ -22403,6 +22417,7 @@ name = ChinaDomain-2
 2, union178.com
 2, union400.com
 2, union555.com
+2, unioncom.cc
 2, unioncyber.net
 2, unionflink.com
 2, unionli.com
@@ -32690,6 +32705,7 @@ name = ChinaDomain-2
 2, yf77.com
 2, yfa399.com
 2, yfanad.com
+2, yfanads.com
 2, yfanqie.com
 2, yfbudong.com
 2, yfbzb.com
@@ -38436,8 +38452,11 @@ name = ChinaDomain-2
 2, zhudianquan.com
 2, zhufangdianping.com
 2, zhuge888.com
+2, zhugeapi.com
+2, zhugeapi.net
 2, zhugeculture.com
 2, zhugefang.com
+2, zhugeio.com
 2, zhugexuetang.com
 2, zhuhai-holitel.com
 2, zhuhaidutyfree.com

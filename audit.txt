@@ -1,13 +1,9 @@
 comparison-only 95.161.64.0/20
-drop ChinaDomain 51y5.net Reject 51y5.net
 drop ChinaDomain account-api.dji.com ChinaDomain dji.com
 drop ChinaDomain account.djicdn.com ChinaDomain djicdn.com
 drop ChinaDomain account.uds-sit.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain account.xiaomi.com ChinaDomain xiaomi.com
 drop ChinaDomain active.dji.com ChinaDomain dji.com
-drop ChinaDomain adbkwai.com Reject adbkwai.com
-drop ChinaDomain adkwai.com Reject adkwai.com
-drop ChinaDomain adukwai.com Reject adukwai.com
 drop ChinaDomain aegis.qq.com ChinaDomain qq.com
 drop ChinaDomain aeroscope.djiservice.org ChinaDomain djiservice.org
 drop ChinaDomain ag-rtk-alg.dji.com ChinaDomain dji.com
@@ -51,13 +47,11 @@ drop ChinaDomain b2c.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain bbs.dji.com ChinaDomain dji.com
 drop ChinaDomain bbs.dji.net ChinaDomain dji.net
 drop ChinaDomain bbs.djicdn.com ChinaDomain djicdn.com
-drop ChinaDomain beizi.biz Reject beizi.biz
 drop ChinaDomain bj.file.myqcloud.com ChinaDomain myqcloud.com
 drop ChinaDomain bjyouth.gov.cn ChinaDomain gov.cn
 drop ChinaDomain box.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain brain.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain bsp.lenovo.com ChinaDomain lenovo.com
-drop ChinaDomain byteadverts.com Reject byteadverts.com
 drop ChinaDomain caac.gov.cn ChinaDomain gov.cn
 drop ChinaDomain callhome.uds-qa.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain callhome.uds-sit.lenovo.com ChinaDomain lenovo.com
@@ -71,8 +65,6 @@ drop ChinaDomain cdo.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain cdp.djiservice.org ChinaDomain djiservice.org
 drop ChinaDomain chatterfly.tencent.com ChinaDomain tencent.com
 drop ChinaDomain check.kt.lenovo.com ChinaDomain lenovo.com
-drop ChinaDomain china-caa.org Reject china-caa.org
-drop ChinaDomain chinaciaf.org Reject chinaciaf.org
 drop ChinaDomain chunithm.wahlap.com ChinaDomain wahlap.com
 drop ChinaDomain class.smartedu.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain click.lenovo.com ChinaDomain lenovo.com
@@ -83,7 +75,6 @@ drop ChinaDomain cn-dlmgr-sdc.blurdev.com ChinaDomain blurdev.com
 drop ChinaDomain cn-ha.mqtt.io.mi.com ChinaDomain mi.com
 drop ChinaDomain cn-otaproxy-sdc.blurdev.com ChinaDomain blurdev.com
 drop ChinaDomain cn-videos.dji.net ChinaDomain dji.net
-drop ChinaDomain cnaa123.com Reject cnaa123.com
 drop ChinaDomain cnblog.skypixel.com ChinaDomain skypixel.com
 drop ChinaDomain cnlogistics.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain cochat.lenovo.com ChinaDomain lenovo.com
@@ -96,9 +87,7 @@ drop ChinaDomain cossh.myqcloud.com ChinaDomain myqcloud.com
 drop ChinaDomain costj.myqcloud.com ChinaDomain myqcloud.com
 drop ChinaDomain crm.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain csgo.wmsj.cn ChinaDomain wmsj.cn
-drop ChinaDomain csjplatform.com Reject csjplatform.com
 drop ChinaDomain csp.djicdn.com ChinaDomain djicdn.com
-drop ChinaDomain ctobsnssdk.com Reject ctobsnssdk.com
 drop ChinaDomain cube.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain customer.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain d.codata.lenovo.com ChinaDomain lenovo.com
@@ -126,7 +115,6 @@ drop ChinaDomain enterprise-insights.dji.com ChinaDomain dji.com
 drop ChinaDomain enterprise.dji.com ChinaDomain dji.com
 drop ChinaDomain entertainment.dji.com ChinaDomain dji.com
 drop ChinaDomain fangdalaw.box.lenovo.com ChinaDomain lenovo.com
-drop ChinaDomain fenxi.com Reject fenxi.com
 drop ChinaDomain file.tripcdn.com ChinaDomain tripcdn.com
 drop ChinaDomain fly-safe.dji.com ChinaDomain dji.com
 drop ChinaDomain flysafe-api.dji.com ChinaDomain dji.com
@@ -134,15 +122,12 @@ drop ChinaDomain flysafe.dji.com ChinaDomain dji.com
 drop ChinaDomain fod.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain fodapi.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain frontier-lark-lb-v3.lf.bytelb.net ChinaDomain bytelb.net
-drop ChinaDomain gdtimg.com Reject gdtimg.com
 drop ChinaDomain geo.cnno1.uds.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain geo.uds-sit.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain gfbzb.gov.cn ChinaDomain gov.cn
 drop ChinaDomain gouhuo.qq.com ChinaDomain qq.com
 drop ChinaDomain gstore.val.manlaxy.com ChinaDomain manlaxy.com
-drop ChinaDomain gz-data.com Reject gz-data.com
 drop ChinaDomain gz.file.myqcloud.com ChinaDomain myqcloud.com
-drop ChinaDomain gzads.com Reject gzads.com
 drop ChinaDomain gzyat.relmeetingapp.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain ha.api.io.mi.com ChinaDomain mi.com
 drop ChinaDomain hci.lenovo.com ChinaDomain lenovo.com
@@ -156,11 +141,8 @@ drop ChinaDomain imfg.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain img.videos.dji.net ChinaDomain dji.net
 drop ChinaDomain inapi.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain ipgpassport.lenovo.com ChinaDomain lenovo.com
-drop ChinaDomain ipinyou.com Reject ipinyou.com
 drop ChinaDomain jiasu.bohe.com ChinaDomain bohe.com
 drop ChinaDomain kg.qq.com ChinaDomain qq.com
-drop ChinaDomain kurogames-ads.com Reject kurogames-ads.com
-drop ChinaDomain kuyun.com Reject kuyun.com
 drop ChinaDomain larkoffice.com.bytedns1.com ChinaDomain bytedns1.com
 drop ChinaDomain lcp.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain legionzone.lenovo.com ChinaDomain lenovo.com
@@ -175,7 +157,6 @@ drop ChinaDomain m.skypixel.com ChinaDomain skypixel.com
 drop ChinaDomain mail.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain maimai.wahlap.com ChinaDomain wahlap.com
 drop ChinaDomain marvis.qq.com ChinaDomain qq.com
-drop ChinaDomain mediav.com Reject mediav.com
 drop ChinaDomain mimo.mi.com ChinaDomain mi.com
 drop ChinaDomain mimo.skypixel.com ChinaDomain skypixel.com
 drop ChinaDomain mimo.xiaomi.com ChinaDomain xiaomi.com
@@ -192,7 +173,6 @@ drop ChinaDomain mobile.dlms.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain mqtt-mtls.cnno1.uds-sit.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain mqtt.cnno1.uds.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain music.qq.com ChinaDomain qq.com
-drop ChinaDomain mvad.com Reject mvad.com
 drop ChinaDomain my.dji.com ChinaDomain dji.com
 drop ChinaDomain mydjiflight.dji.com ChinaDomain dji.com
 drop ChinaDomain nephele.tripcdn.com ChinaDomain tripcdn.com
@@ -203,7 +183,6 @@ drop ChinaDomain one.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain oobe.cnno1.uds.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain oobe.naea1.uds.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain oobe.uds.lenovo.com ChinaDomain lenovo.com
-drop ChinaDomain optaim.com Reject optaim.com
 drop ChinaDomain optimus.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain osd.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain ota-cn-sdc.blurdev.com ChinaDomain blurdev.com
@@ -212,19 +191,10 @@ drop ChinaDomain otp.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain pan.baidu.com ChinaDomain baidu.com
 drop ChinaDomain pan.quark.cn ChinaDomain quark.cn
 drop ChinaDomain pan.xunlei.com ChinaDomain xunlei.com
-drop ChinaDomain pangolin-dsp-toutiao-b.com Reject pangolin-dsp-toutiao-b.com
-drop ChinaDomain pangolin-dsp-toutiao.com Reject pangolin-dsp-toutiao.com
-drop ChinaDomain pangolin-sdk-toutiao-b.com Reject pangolin-sdk-toutiao-b.com
-drop ChinaDomain pangolin-sdk-toutiao.com Reject pangolin-sdk-toutiao.com
-drop ChinaDomain pangolin-sdk-toutiao1.com Reject pangolin-sdk-toutiao1.com
-drop ChinaDomain panplayable-toutiao-b.com Reject panplayable-toutiao-b.com
-drop ChinaDomain panplayable-toutiao.com Reject panplayable-toutiao.com
 drop ChinaDomain passport.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain pats.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain pay.djicdn.com ChinaDomain djicdn.com
 drop ChinaDomain pcgplmmobile.lenovo.com ChinaDomain lenovo.com
-drop ChinaDomain pglstatp-toutiao-b.com Reject pglstatp-toutiao-b.com
-drop ChinaDomain pglstatp-toutiao.com Reject pglstatp-toutiao.com
 drop ChinaDomain pic.tripcdn.com ChinaDomain tripcdn.com
 drop ChinaDomain plat.smartedu.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain plus-us.djicdn.com ChinaDomain djicdn.com
@@ -244,7 +214,6 @@ drop ChinaDomain product4.djicdn.com ChinaDomain djicdn.com
 drop ChinaDomain qas-cnlogistics.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain qcut.dji.com ChinaDomain dji.com
 drop ChinaDomain qgzb.gov.cn ChinaDomain gov.cn
-drop ChinaDomain qhupdate.com Reject qhupdate.com
 drop ChinaDomain qianwen.aliyun.com ChinaDomain aliyun.com
 drop ChinaDomain qliksense.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain reg.lenovo.com ChinaDomain lenovo.com
@@ -254,7 +223,6 @@ drop ChinaDomain repair.dji.com ChinaDomain dji.com
 drop ChinaDomain repository.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain reserve-backend.dji.com ChinaDomain dji.com
 drop ChinaDomain retail.lenovo.com ChinaDomain lenovo.com
-drop ChinaDomain reyun.com Reject reyun.com
 drop ChinaDomain rm-static.djicdn.com ChinaDomain djicdn.com
 drop ChinaDomain roblox.qq.com ChinaDomain qq.com
 drop ChinaDomain roco.qq.com ChinaDomain qq.com
@@ -299,7 +267,6 @@ drop ChinaDomain stormsend4.djicdn.com ChinaDomain djicdn.com
 drop ChinaDomain support-chat.dji.com ChinaDomain dji.com
 drop ChinaDomain support.dji.com ChinaDomain dji.com
 drop ChinaDomain sv.lenovo.com ChinaDomain lenovo.com
-drop ChinaDomain tencentads.com Reject tencentads.com
 drop ChinaDomain terra-1-g.djicdn.com ChinaDomain djicdn.com
 drop ChinaDomain terra-2-g.djicdn.com ChinaDomain djicdn.com
 drop ChinaDomain terra-cn.djiservice.org ChinaDomain djiservice.org
@@ -312,8 +279,6 @@ drop ChinaDomain tongyi.aliyun.com ChinaDomain aliyun.com
 drop ChinaDomain transformu.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain u.dji.com ChinaDomain dji.com
 drop ChinaDomain ubt.tripcdn.com ChinaDomain tripcdn.com
-drop ChinaDomain ugdtimg.com Reject ugdtimg.com
-drop ChinaDomain unioncom.cc Reject unioncom.cc
 drop ChinaDomain us-ag2-api.dji.com ChinaDomain dji.com
 drop ChinaDomain uu.163.com ChinaDomain 163.com
 drop ChinaDomain voc.lenovo.com ChinaDomain lenovo.com
@@ -343,7 +308,6 @@ drop ChinaDomain xiaoyi.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain xinghuo.xfyun.cn ChinaDomain xfyun.cn
 drop ChinaDomain xz.pphimalayanrt.com ChinaDomain pphimalayanrt.com
 drop ChinaDomain y.qq.com ChinaDomain qq.com
-drop ChinaDomain yfanads.com Reject yfanads.com
 drop ChinaDomain youimg1.tripcdn.com ChinaDomain tripcdn.com
 drop ChinaDomain yuanbao.tencent.com ChinaDomain tencent.com
 drop ChinaDomain yuanqi.tencent.com ChinaDomain tencent.com
@@ -351,26 +315,19 @@ drop ChinaDomain yun.139.com ChinaDomain 139.com
 drop ChinaDomain yun.lenovo.com ChinaDomain lenovo.com
 drop ChinaDomain yunpan.aliyun.com ChinaDomain aliyun.com
 drop ChinaDomain zbbm.gov.cn ChinaDomain gov.cn
-drop ChinaDomain zhugeapi.com Reject zhugeapi.com
-drop ChinaDomain zhugeapi.net Reject zhugeapi.net
-drop ChinaDomain zhugeio.com Reject zhugeio.com
 drop ChinaDomain zlzpdemo.cube.lenovo.com ChinaDomain lenovo.com
 drop Reject aax-fe-sin.amazon-adsystem.com Reject amazon-adsystem.com
 drop Reject aax-us-east.amazon-adsystem.com Reject amazon-adsystem.com
 drop Reject aax.amazon-adsystem.com Reject amazon-adsystem.com
 drop Reject ad.doubleclick.net Reject doubleclick.net
 drop Reject adclick.g.doubleclick.net Reject doubleclick.net
-drop Reject ads.youtube.com Streaming youtube.com
 drop Reject adserver.adtechus.com Reject adtechus.com
 drop Reject adserver.unityads.unity3d.com Reject unityads.unity3d.com
-drop Reject adsmind.gdtimg.com Reject gdtimg.com
-drop Reject adsmind.ugdtimg.com Reject ugdtimg.com
 drop Reject adtrack.e.kuaishou.com Reject e.kuaishou.com
 drop Reject adx.ads.oppomobile.com Reject ads.oppomobile.com
 drop Reject adxserver.ad.cmvideo.cn Reject ad.cmvideo.cn
 drop Reject analytics.facebook.com Meta facebook.com
 drop Reject android.bugly.qq.com Reject bugly.qq.com
-drop Reject api.ad.xiaomi.com Reject ad.xiaomi.com
 drop Reject banner.appsflyersdk.com Reject appsflyersdk.com
 drop Reject bdapi.ads.oppomobile.com Reject ads.oppomobile.com
 drop Reject c.gdt.qq.com Reject gdt.qq.com
@@ -388,7 +345,6 @@ drop Reject globalapi.ad.xiaomi.com Reject ad.xiaomi.com
 drop Reject googleads.g.doubleclick-cn.net Reject doubleclick-cn.net
 drop Reject googleads.g.doubleclick.net Reject doubleclick.net
 drop Reject graph-fallback.instagram.com Meta instagram.com
-drop Reject graph.instagram.com Meta instagram.com
 drop Reject h.trace.qq.com Reject trace.qq.com
 drop Reject h5.analytics.126.net Reject analytics.126.net
 drop Reject i.gdt.qq.com Reject gdt.qq.com
@@ -396,8 +352,6 @@ drop Reject ii.gdt.qq.com Reject gdt.qq.com
 drop Reject ios.bugly.qq.com Reject bugly.qq.com
 drop Reject ipv4.gdt.qq.com Reject gdt.qq.com
 drop Reject jp.ad.gameley.com Reject ad.gameley.com
-drop Reject lf3-ad-union-sdk.pglstatp-toutiao.com Reject pglstatp-toutiao.com
-drop Reject lf6-ad-union-sdk.pglstatp-toutiao.com Reject pglstatp-toutiao.com
 drop Reject log.ad.xiaomi.com Reject ad.xiaomi.com
 drop Reject mads.amazon-adsystem.com Reject amazon-adsystem.com
 drop Reject mi.gdt.qq.com Reject gdt.qq.com
@@ -405,30 +359,17 @@ drop Reject ms.applovin.com Reject applovin.com
 drop Reject ms4.applovin.com Reject applovin.com
 drop Reject new-aaid.umeng.com.gds.alibabadns.com Reject umeng.com.gds.alibabadns.com
 drop Reject onelinksmartscript.appsflyersdk.com Reject appsflyersdk.com
-drop Reject p1-ad.adukwai.com Reject adukwai.com
-drop Reject p2-ad.adukwai.com Reject adukwai.com
-drop Reject p3-ad.adukwai.com Reject adukwai.com
-drop Reject p4-ad.adukwai.com Reject adukwai.com
-drop Reject p5-ad.adukwai.com Reject adukwai.com
-drop Reject p66-ad.adkwai.com Reject adkwai.com
 drop Reject pixel.facebook.com Meta facebook.com
 drop Reject pixon.ads-pixiv.net Reject ads-pixiv.net
 drop Reject prod-mediate-events.applovin.com Reject applovin.com
-drop Reject public.gdtimg.com Reject gdtimg.com
 drop Reject q.i.gdt.qq.com Reject gdt.qq.com
-drop Reject qzs.gdtimg.com Reject gdtimg.com
 drop Reject res1.applovin.com Reject applovin.com
-drop Reject review.gdtimg.com Reject gdtimg.com
 drop Reject rpt.gdt.qq.com Reject gdt.qq.com
 drop Reject rt.applovin.com Reject applovin.com
 drop Reject s.amazon-adsystem.com Reject amazon-adsystem.com
-drop Reject sdk.adx.adwangmai.com Reject adx.adwangmai.com
 drop Reject sdkconfig.ad.intl.xiaomi.com Reject ad.intl.xiaomi.com
 drop Reject sdkconfig.ad.xiaomi.com Reject ad.xiaomi.com
 drop Reject securepubads.g.doubleclick.net Reject doubleclick.net
-drop Reject sms.ads.oppomobile.com Reject ads.oppomobile.com
-drop Reject static.ads-twitter.com Reject ads-twitter.com
-drop Reject static.doubleclick.net Reject doubleclick.net
 drop Reject t.applovin.com Reject applovin.com
 drop Reject t.gdt.qq.com Reject gdt.qq.com
 drop Reject t.track.ad.xiaomi.com Reject ad.xiaomi.com
@@ -447,7 +388,6 @@ drop Reject win.gdt.qq.com Reject gdt.qq.com
 drop Reject xc.gdt.qq.com Reject gdt.qq.com
 drop Reject zeus.ad.xiaomi.com Reject ad.xiaomi.com
 exception Reject before ChinaDomain 10010.com
-exception Reject before ChinaDomain 12306.cn
 exception Reject before ChinaDomain 126.net
 exception Reject before ChinaDomain 127.net
 exception Reject before ChinaDomain 163.com
@@ -463,6 +403,8 @@ exception Reject before ChinaDomain 58.com
 exception Reject before ChinaDomain 66mobi.com
 exception Reject before ChinaDomain 95516.com
 exception Reject before ChinaDomain adfunlink.com
+exception Reject before ChinaDomain adkwai.com
+exception Reject before ChinaDomain adukwai.com
 exception Reject before ChinaDomain advlion.com
 exception Reject before ChinaDomain adwangmai.com
 exception Reject before ChinaDomain ali213.net
@@ -474,14 +416,12 @@ exception Reject before ChinaDomain aliyun.com
 exception Reject before ChinaDomain amap.com
 exception Reject before ChinaDomain aqyad.com
 exception Reject before ChinaDomain baidu.com
-exception Reject before ChinaDomain baidustatic.com
 exception Reject before ChinaDomain bcebos.com
 exception Reject before ChinaDomain bdimg.com
 exception Reject before ChinaDomain bdstatic.com
 exception Reject before ChinaDomain bdurl.net
 exception Reject before ChinaDomain bwton.com
 exception Reject before ChinaDomain byteimg.com
-exception Reject before ChinaDomain cainiao.com
 exception Reject before ChinaDomain caiyunapp.com
 exception Reject before ChinaDomain cat898.com
 exception Reject before ChinaDomain ccement.com
@@ -499,7 +439,6 @@ exception Reject before ChinaDomain csdn.net
 exception Reject before ChinaDomain ctfile.com
 exception Reject before ChinaDomain ctrip.com
 exception Reject before ChinaDomain cup.com.cn
-exception Reject before ChinaDomain dbankcloud.ru
 exception Reject before ChinaDomain duoduo.link
 exception Reject before ChinaDomain duokanbox.com
 exception Reject before ChinaDomain ele.me
@@ -512,6 +451,7 @@ exception Reject before ChinaDomain fx168api.com
 exception Reject before ChinaDomain gameley.com
 exception Reject before ChinaDomain gamersky.com
 exception Reject before ChinaDomain ganji.com
+exception Reject before ChinaDomain gdtimg.com
 exception Reject before ChinaDomain gifshow.com
 exception Reject before ChinaDomain gitee.com
 exception Reject before ChinaDomain gmw.cn
@@ -549,6 +489,7 @@ exception Reject before ChinaDomain ksapisrv.com
 exception Reject before ChinaDomain kuaishou.cn
 exception Reject before ChinaDomain kuaishou.com
 exception Reject before ChinaDomain kugou.com
+exception Reject before ChinaDomain kuwo.cn
 exception Reject before ChinaDomain leiniao.com
 exception Reject before ChinaDomain letv.com
 exception Reject before ChinaDomain liba.com
@@ -566,6 +507,13 @@ exception Reject before ChinaDomain netease.com
 exception Reject before ChinaDomain oceanengine.com
 exception Reject before ChinaDomain oppomobile.com
 exception Reject before ChinaDomain oss-cn-shanghai.aliyuncs.com
+exception Reject before ChinaDomain pangolin-sdk-toutiao-b.com
+exception Reject before ChinaDomain pangolin-sdk-toutiao.com
+exception Reject before ChinaDomain pangolin-sdk-toutiao1.com
+exception Reject before ChinaDomain pangolin-sdk-toutiao2.com
+exception Reject before ChinaDomain pangolin-sdk-toutiao3.com
+exception Reject before ChinaDomain pangolin-sdk-toutiao4.com
+exception Reject before ChinaDomain pglstatp-toutiao.com
 exception Reject before ChinaDomain pstatp.com
 exception Reject before ChinaDomain qcloud.com
 exception Reject before ChinaDomain qingting.fm
@@ -578,7 +526,6 @@ exception Reject before ChinaDomain ranfenghd.com
 exception Reject before ChinaDomain realmemobile.com
 exception Reject before ChinaDomain samsunghealthcn.com
 exception Reject before ChinaDomain seeyouyima.com
-exception Reject before ChinaDomain sensorsdata.cn
 exception Reject before ChinaDomain shenshiads.com
 exception Reject before ChinaDomain shouqianba.com
 exception Reject before ChinaDomain shunchangzhixing.com
@@ -605,6 +552,7 @@ exception Reject before ChinaDomain toutiao.com
 exception Reject before ChinaDomain tudou.com
 exception Reject before ChinaDomain uc.cn
 exception Reject before ChinaDomain ucweb.com
+exception Reject before ChinaDomain ugdtimg.com
 exception Reject before ChinaDomain umeng.com
 exception Reject before ChinaDomain umengcloud.com
 exception Reject before ChinaDomain umetrip.com
@@ -616,7 +564,6 @@ exception Reject before ChinaDomain v3mh.com
 exception Reject before ChinaDomain vivo.com.cn
 exception Reject before ChinaDomain wanmei.com
 exception Reject before ChinaDomain weibo.com
-exception Reject before ChinaDomain weixinbridge.com
 exception Reject before ChinaDomain wetvinfo.com
 exception Reject before ChinaDomain woozooo.com
 exception Reject before ChinaDomain wps.cn
@@ -992,7 +939,6 @@ hold ambiguous adim.pinduoduo.com
 hold ambiguous adintl.cn
 hold ambiguous adjb.5nd.com
 hold ambiguous adjust.cn
-hold ambiguous adjust.com
 hold ambiguous adl.kkguan.com
 hold ambiguous adlaunch.moji.com
 hold ambiguous adlink-api.huan.tv
@@ -1026,13 +972,11 @@ hold ambiguous adsfileretry.service.kugou.com
 hold ambiguous adsfs-in.oppomobile.com
 hold ambiguous adsfs-sdkconfig.heytapimage.com
 hold ambiguous adsfs.heytapimage.com
-hold ambiguous adsfs.oppomobile.com
 hold ambiguous adsgroup.qq.com
 hold ambiguous adshare.toutiao.com
 hold ambiguous adshmct.qq.com
 hold ambiguous adshownew.it168.com
 hold ambiguous adsmart.konka.com
-hold ambiguous adsmartget.datads.cn
 hold ambiguous adsmis.duxiaoman.com
 hold ambiguous adsmoloco.com
 hold ambiguous adsrich.qq.com
@@ -1052,7 +996,6 @@ hold ambiguous advertpay.vip.xunlei.com
 hold ambiguous advmob.cn
 hold ambiguous adwbs.ximalaya.com
 hold ambiguous adxmi.com
-hold ambiguous adxstatic.vivo.com.cn
 hold ambiguous adzp.cn
 hold ambiguous ae.bdstatic.com
 hold ambiguous aem.dentsuchina.cn
@@ -1099,41 +1042,9 @@ hold ambiguous ap.dongdianqiu.com
 hold ambiguous ap.dongqiudi.com
 hold ambiguous apd-pcdnwxnat.teg.tencent-cloud.net
 hold ambiguous apd-pcdnwxstat.teg.tencent-cloud.net
-hold ambiguous api-access.pangolin-sdk-toutiao-b.com
-hold ambiguous api-access.pangolin-sdk-toutiao.com
-hold ambiguous api-access.pangolin-sdk-toutiao1.com
-hold ambiguous api-access.pangolin-sdk-toutiao2.com
-hold ambiguous api-access.pangolin-sdk-toutiao3.com
-hold ambiguous api-access.pangolin-sdk-toutiao4.com
-hold ambiguous api-access.pangolin-sdk-toutiao5.com
 hold ambiguous api-gd.hiaiabc.com
 hold ambiguous api-htp.beizi.biz
 hold ambiguous api-z.weidian.com
-hold ambiguous api.afdback.ppsimg.com
-hold ambiguous api.aqyad.com
-hold ambiguous api.brs.intl.miui.com
-hold ambiguous api.dewmobile.net
-hold ambiguous api.e.kuaishou.com
-hold ambiguous api.fu.xcultur.com
-hold ambiguous api.htp.hubcloud.com.cn
-hold ambiguous api.hzsanjiaomao.com
-hold ambiguous api.installer.xiaomi.com
-hold ambiguous api.itaoxiaoshuo.com
-hold ambiguous api.jietuhb.com
-hold ambiguous api.kingdata.ksyun.com
-hold ambiguous api.kwaizt.com
-hold ambiguous api.mp.uc.cn
-hold ambiguous api.newsfeed.intl.miui.com
-hold ambiguous api.open.oppomobile.com
-hold ambiguous api.pingstart.com
-hold ambiguous api.qttunion.com
-hold ambiguous api.qvpublish.com
-hold ambiguous api.shanghailingye.cn
-hold ambiguous api.ssp.xcultur.com
-hold ambiguous api.touch-moblie.com
-hold ambiguous api.ts.feedback.qy.net
-hold ambiguous api.yfanads.com
-hold ambiguous api.youtu.qq.com
 hold ambiguous api5-normal-quic-lf.ixigua.com
 hold ambiguous apidns.kwd.inkuai.com
 hold ambiguous apilog-web.acfun.cn
@@ -1142,10 +1053,7 @@ hold ambiguous apiyd.my91app.com
 hold ambiguous aplus.alibaba.com
 hold ambiguous apmplus.volces.com
 hold ambiguous app-monitor.ele.me
-hold ambiguous app.aplus.pptv.com
-hold ambiguous app.moji001.com
 hold ambiguous appc.baidu.com
-hold ambiguous appcfg.v.qq.com
 hold ambiguous applk.cn
 hold ambiguous applogapi.autohome.com.cn
 hold ambiguous applogios.uc.cn
@@ -1231,7 +1139,6 @@ hold ambiguous boardx.huanqiu.com
 hold ambiguous boitim.oss-eu-west-2.aliyuncs.com
 hold ambiguous boost-cmp.hismarttv.com
 hold ambiguous bootpreload.uve.weibo.com
-hold ambiguous brandadsstatic.vivo.com.cn
 hold ambiguous brandshow.58.com
 hold ambiguous brc.aigrammar.net
 hold ambiguous brc.englishdict.cc
@@ -1287,14 +1194,6 @@ hold ambiguous cddp-track.aligames.com
 hold ambiguous cdgtw3.guapaijia.com
 hold ambiguous cdn-f.adsmoloco.com
 hold ambiguous cdn-plugin-sync-upgrade-juui.hismarttv.com
-hold ambiguous cdn.aiclk.com
-hold ambiguous cdn.chinaliftoff-creatives.io
-hold ambiguous cdn.hpplay.com.cn
-hold ambiguous cdn.iads.unitychina.cn
-hold ambiguous cdn.liftoff-creatives.io
-hold ambiguous cdn.moji002.com
-hold ambiguous cdn.xiaoduoai.com
-hold ambiguous cdn.ynuf.aliapp.org
 hold ambiguous cdn2.moji002.com
 hold ambiguous cdnjs.z-face.cn
 hold ambiguous cdnlog.zhenai.com
@@ -1303,7 +1202,6 @@ hold ambiguous cee1.iteye.com
 hold ambiguous cfg.imtt.qq.com
 hold ambiguous chanet.com.cn
 hold ambiguous channel.m.163.com
-hold ambiguous chat1.jd.com
 hold ambiguous chemdraw.com.cn
 hold ambiguous chenshengyu.cn
 hold ambiguous cherry.le.com
@@ -1357,11 +1255,7 @@ hold ambiguous collect.kugou.com
 hold ambiguous collect.vans.com.cn
 hold ambiguous collector2c.zhihuishu.com
 hold ambiguous comm.app.autohome.com.cn
-hold ambiguous commdata.v.qq.com
 hold ambiguous conf.hpplay.cn
-hold ambiguous config.chsmarttv.com
-hold ambiguous config.inmobi.com
-hold ambiguous config.unityads.unity3d.com
 hold ambiguous conv.youdao.com
 hold ambiguous coral-task.uc.cn
 hold ambiguous corp.meitu.com
@@ -1439,7 +1333,6 @@ hold ambiguous ddapp.cn
 hold ambiguous de.as.pptv.com
 hold ambiguous de.pandora.xiaomi.com
 hold ambiguous de.tynt.com
-hold ambiguous deeplink.locokids.cn
 hold ambiguous delivery.wasu.cn
 hold ambiguous derbysoftsec.com
 hold ambiguous dev.iyuba.cn
@@ -1659,7 +1552,6 @@ hold ambiguous goto.stnts.com
 hold ambiguous goto.www.iciba.com
 hold ambiguous goutong.baidu.com
 hold ambiguous grand.ele.me
-hold ambiguous gromore.pangolin-sdk-toutiao.com
 hold ambiguous grs.hicloud.com
 hold ambiguous gslb.hpplay.cn
 hold ambiguous gslive.edm.globalsources.com
@@ -1669,7 +1561,6 @@ hold ambiguous gsols.edm.globalsources.com
 hold ambiguous gt.duowan.com
 hold ambiguous gt.yy.com
 hold ambiguous gtreus.aliexpress.com
-hold ambiguous gvideo.qpic.cn
 hold ambiguous h-adashx.ut.amap.com
 hold ambiguous h-adashx.ut.uc.cn
 hold ambiguous h1.kukuw.com
@@ -1762,23 +1653,9 @@ hold ambiguous im-x.jd.com
 hold ambiguous image.37wan.cn
 hold ambiguous image.gentags.com
 hold ambiguous image.hpplay.cn
-hold ambiguous images.business.lenovo.com
-hold ambiguous images.h.analog.com
-hold ambiguous images.info.alibabacloud.com
-hold ambiguous images.newsletter.hach.com.cn
-hold ambiguous images.newsletter.larksuite.com
-hold ambiguous images.outbrainimg.com
-hold ambiguous images.service.ubmsinoexpo.com
-hold ambiguous images.smbdirect.lenovo.com
-hold ambiguous images.sohu.com
 hold ambiguous images8.gaotie.cn
 hold ambiguous imdns.hpplay.cn
 hold ambiguous img-c.heytapimage.com
-hold ambiguous img.0279.net
-hold ambiguous img.3sjt.com
-hold ambiguous img.adnyg.com.w.kunlungr.com
-hold ambiguous img.ferlie.net
-hold ambiguous img.yangshengtang123.com
 hold ambiguous img1.126.net
 hold ambiguous img1.hblds.com
 hold ambiguous img11.biyan8.com
@@ -1941,8 +1818,6 @@ hold ambiguous lockview.cn
 hold ambiguous log-api-mn.huxiu.com
 hold ambiguous log-api.cli.im
 hold ambiguous log-api.huxiu.com
-hold ambiguous log-api.pangolin-sdk-toutiao-b.com
-hold ambiguous log-api.pangolin-sdk-toutiao.com
 hold ambiguous log-h5.imdada.cn
 hold ambiguous log-report.com
 hold ambiguous log-sdk.gifshow.com
@@ -2012,7 +1887,6 @@ hold ambiguous madhouse.cn
 hold ambiguous magicwindow.cn
 hold ambiguous mam.netease.com
 hold ambiguous manage.wdfans.cn
-hold ambiguous mapi.m.jd.com
 hold ambiguous market.duowan.com
 hold ambiguous mars.jd.com
 hold ambiguous masdk.3g.qq.com
@@ -2073,7 +1947,6 @@ hold ambiguous mobappconfig.securities.eastmoney.com
 hold ambiguous mobile-electronics.edm.globalsources.com
 hold ambiguous mobile.da.mgtv.com
 hold ambiguous mobile.tradeshow.globalsources.com
-hold ambiguous mobilead.kuwo.cn
 hold ambiguous mobilelog.upqzfile.com
 hold ambiguous mobisage.cn
 hold ambiguous mobwsa.ximalaya.com
@@ -2136,8 +2009,6 @@ hold ambiguous nl-rcd.iqiyi.com
 hold ambiguous nmetrics.samsung.com
 hold ambiguous norma-external-collect.meizu.com
 hold ambiguous notice.game.xiaomi.com
-hold ambiguous notify.pray.com
-hold ambiguous notify.sec.miui.com
 hold ambiguous ntfsformac.cn
 hold ambiguous o-sdk.mediation.unity3d.com
 hold ambiguous o.027eat.com
@@ -2158,13 +2029,6 @@ hold ambiguous online.hnoexpo.com
 hold ambiguous onrt-stsdk.vivo.com.cn
 hold ambiguous oozushirp.com
 hold ambiguous open-set-api.shenshiads.com
-hold ambiguous open.e.kuaishou.cn
-hold ambiguous open.e.kuaishou.com
-hold ambiguous open.kuaishouzt.com
-hold ambiguous open.kwaizt.com
-hold ambiguous open.oneplus.net
-hold ambiguous open.play.cn
-hold ambiguous open.snssdk.com
 hold ambiguous openadapi.fancydsp.com
 hold ambiguous openapi-news.meizu.com
 hold ambiguous openjmacs.m.taobao.com
@@ -2203,7 +2067,6 @@ hold ambiguous p4-be-pack-sign.pglstatp-toutiao.com
 hold ambiguous p4psearch.china.alibaba.com
 hold ambiguous p5-be-pack-sign.pglstatp-toutiao.com
 hold ambiguous p6-be-pack-sign.pglstatp-toutiao.com
-hold ambiguous pagead2.googleadservices.com
 hold ambiguous pagead2.googlesyndication.com
 hold ambiguous paimgcdn-feed.baidu.com
 hold ambiguous panda.kdnet.net
@@ -2212,7 +2075,6 @@ hold ambiguous paopao.iqiyi.com
 hold ambiguous partner.toutiao.com
 hold ambiguous paster-cmp.hismarttv.com
 hold ambiguous patriot.cs.pp.cn
-hold ambiguous pay.sboot.cn
 hold ambiguous pb.hd.sohu.com
 hold ambiguous pb.sogou.com
 hold ambiguous pb3.pstatp.com
@@ -2259,6 +2121,7 @@ hold ambiguous prt-stsdk.vivo.com.cn
 hold ambiguous ptengine.cn
 hold ambiguous pub.funshion.com
 hold ambiguous pub.se.360.cn
+hold ambiguous public.gdtimg.com
 hold ambiguous publish-pic-cpu.baidu.com
 hold ambiguous pubstr.acs.org
 hold ambiguous puma-api.iqiyi.com
@@ -2294,6 +2157,7 @@ hold ambiguous qreport.qunar.com
 hold ambiguous quanrunze.com.cn
 hold ambiguous qyxiangr.com
 hold ambiguous qyxrwl.com
+hold ambiguous qzs.gdtimg.com
 hold ambiguous r.browser.miui.com
 hold ambiguous r.mail.163.com
 hold ambiguous rabc1.iteye.com
@@ -2328,6 +2192,7 @@ hold ambiguous res2.hubcloud.com.cn
 hold ambiguous res3.hubcloud.com.cn
 hold ambiguous resource-cmp.hismarttv.com
 hold ambiguous resource.baomihua.com
+hold ambiguous review.gdtimg.com
 hold ambiguous revive.outin.cn
 hold ambiguous richh.cn
 hold ambiguous river.zhidao.baidu.com
@@ -2381,17 +2246,6 @@ hold ambiguous sdfp.snssdk.com
 hold ambiguous sdk-ab-config.qquanquan.com
 hold ambiguous sdk-cache.video.ptqy.gitv.tv
 hold ambiguous sdk-track.66mobi.com
-hold ambiguous sdk.1rtb.net
-hold ambiguous sdk.adhuanxiao.com
-hold ambiguous sdk.aqyad.com
-hold ambiguous sdk.beizi.biz
-hold ambiguous sdk.cferw.com
-hold ambiguous sdk.e.qq.com
-hold ambiguous sdk.hzsanjiaomao.com
-hold ambiguous sdk.hzzfcm.com
-hold ambiguous sdk.m.youku.com
-hold ambiguous sdk.markmedia.com.cn
-hold ambiguous sdk.zhangyuyidong.cn
 hold ambiguous sdkapi.cloooud.com
 hold ambiguous sdkapp.mobile.sina.cn
 hold ambiguous sdkapp.uve.weibo.com
@@ -2418,8 +2272,6 @@ hold ambiguous sensors.ibreader.com
 hold ambiguous sentry-monitor-new.zdmimg.com
 hold ambiguous server.m.pp.cn
 hold ambiguous serveraddr.service.kugou.com
-hold ambiguous service.changhong.upgrade2.huan.tv
-hold ambiguous service.vmos.cn
 hold ambiguous sestat.baidu.com
 hold ambiguous sf16-static.i18n-pglstatp.com
 hold ambiguous sf3-fe-tos.pglstatp-toutiao.com
@@ -2446,7 +2298,6 @@ hold ambiguous slb-p2p.vcloud.ks-live.com
 hold ambiguous slotabrosdev.zharev.com
 hold ambiguous slotabrosuat.zharev.com
 hold ambiguous smad.ms.zhangyue.net
-hold ambiguous smartad.10010.com
 hold ambiguous smetrics.abercrombie.cn
 hold ambiguous smetrics.alfalaval.cn
 hold ambiguous smetrics.beatsbydre.com.cn
@@ -2470,7 +2321,6 @@ hold ambiguous smetrics.solidigmtech.com.cn
 hold ambiguous smetrics.solidigmtechnology.cn
 hold ambiguous smetrics.visitsingapore.com.cn
 hold ambiguous smkt.edm.globalsources.com
-hold ambiguous sms.info.smart.com
 hold ambiguous smuc.cnnfootballclub.com
 hold ambiguous sngapm.qq.com
 hold ambiguous so.auto999.cn
@@ -2530,12 +2380,6 @@ hold ambiguous stat.youpin.mi.com
 hold ambiguous stat.zol.com.cn
 hold ambiguous static-s.iqiyi.com
 hold ambiguous static-ssp.yidianzixun.com
-hold ambiguous static.app.m.letv.com
-hold ambiguous static.fengkongcloud.com
-hold ambiguous static.flv.uuzuonline.com
-hold ambiguous static.g.iqiyi.com
-hold ambiguous static.gaomaer.cn
-hold ambiguous static.ichehome.com
 hold ambiguous statichf.shihuocdn.cn
 hold ambiguous statics.woozooo.com
 hold ambiguous statis1.mama.cn
@@ -2745,7 +2589,6 @@ hold ambiguous up.qingdaonews.com
 hold ambiguous up.wps.kingsoft.com
 hold ambiguous up4.ucweb.com
 hold ambiguous upc.zztfly.com
-hold ambiguous upgrade.xl9.xunlei.com
 hold ambiguous uranus.jd.com
 hold ambiguous us.l.qq.com
 hold ambiguous usejj.makepolo.cn
@@ -2774,8 +2617,6 @@ hold ambiguous vd6.l.qq.com
 hold ambiguous vda.17173.com
 hold ambiguous vi.l.qq.com
 hold ambiguous video-dsp.pddpic.com
-hold ambiguous video.dispatch.tc.qq.com
-hold ambiguous video.market.xiaomi.com
 hold ambiguous video231.oss-cn-beijing.aliyuncs.com
 hold ambiguous vipgslb.hpplay.cn
 hold ambiguous virusinfo-cloudscan-cn.heytapmobi.com
@@ -2809,7 +2650,6 @@ hold ambiguous wan.youku.com
 hold ambiguous wbapp.mobile.sina.cn
 hold ambiguous wbpctips.mobile.sina.cn
 hold ambiguous wcp.taobao.com
-hold ambiguous web.novogene.com
 hold ambiguous webanalytics.logitech.com.cn
 hold ambiguous webanalytics.logitechg.com.cn
 hold ambiguous webstat.qiumibao.com
@@ -2844,8 +2684,6 @@ hold ambiguous ws.tapjoyads.com
 hold ambiguous wsds.cn
 hold ambiguous wumii.cn
 hold ambiguous wv.inner-active.mobi
-hold ambiguous www.claiks.com
-hold ambiguous www.ttyyuuoo.com
 hold ambiguous www2.info.renesas.cn
 hold ambiguous www999999asgasg-1327129302.cos.ap-chengdu.myqcloud.com
 hold ambiguous www999999safagqwhg-1327129302.cos.ap-chengdu.myqcloud.com
@@ -2937,6 +2775,95 @@ hold ambiguous zqmhl8lgj.com
 hold ambiguous zuowen.hydcd.com
 hold ambiguous zwlpdo.cn
 hold ambiguous zx.docin.com
+hold base 51y5.net
+hold base ad.12306.cn
+hold base ad.weixin.qq.com
+hold base adbkwai.com
+hold base adkwai.com
+hold base ads.yandex
+hold base ads.youtube.com
+hold base adservice.google.com
+hold base adukwai.com
+hold base advertising.apple.com
+hold base analytics-alv.google.com
+hold base api-adservices.apple.com
+hold base api.amplitude.com
+hold base api.eu.amplitude.com
+hold base api2.amplitude.com
+hold base aspect-upush.umeng.com
+hold base atm.youku.com
+hold base badjs.weixinbridge.com
+hold base beizi.biz
+hold base byteadverts.com
+hold base cdn.amplitude.com
+hold base cdn.banclip.com
+hold base cdn.eu.amplitude.com
+hold base china-caa.org
+hold base chinaciaf.org
+hold base clickstream.sberbank.ru
+hold base cloudpush.iqiyi.com
+hold base cnaa123.com
+hold base config.uca.cloud.unity3d.com
+hold base cpro.baidustatic.com
+hold base csjplatform.com
+hold base ctobsnssdk.com
+hold base drmcmm.baidu.com
+hold base dt.dbankcloud.ru
+hold base duiwai.baidu.com
+hold base dup.baidustatic.com
+hold base fcmatch.google.com
+hold base fenxi.com
+hold base gdtimg.com
+hold base go2.global
+hold base googleadapis.l.google.com
+hold base googleadservices.com
+hold base graph.instagram.com
+hold base gz-data.com
+hold base gzads.com
+hold base iad.apple.com
+hold base iadsdk.apple.com
+hold base ipinyou.com
+hold base iwanad.baidu.com
+hold base kurogames-ads.com
+hold base kuyun.com
+hold base logupdate.avlyun.sec.miui.com
+hold base mail-ads.google.com
+hold base marketingplatform.google.com
+hold base mediav.com
+hold base mobileads.google.com
+hold base mpush.qq.com
+hold base mvad.com
+hold base optaim.com
+hold base p4p.sina.com.cn
+hold base pagead.l.google.com
+hold base pangolin-dsp-toutiao-b.com
+hold base pangolin-dsp-toutiao.com
+hold base pangolin-sdk-toutiao-b.com
+hold base pangolin-sdk-toutiao.com
+hold base pangolin-sdk-toutiao1.com
+hold base panplayable-toutiao-b.com
+hold base panplayable-toutiao.com
+hold base partnerad.l.google.com
+hold base passport-log.youku.com
+hold base pglstatp-toutiao-b.com
+hold base pglstatp-toutiao.com
+hold base push.qq.com
+hold base qhupdate.com
+hold base reyun.com
+hold base spcode.baidu.com
+hold base stat.youku.com
+hold base static.hotjar.com
+hold base static.javhd.com
+hold base static.sensorsdata.cn
+hold base tencentads.com
+hold base ubmcvideo.baidustatic.com
+hold base ugdtimg.com
+hold base unioncom.cc
+hold base v6-adashx.ut.cainiao.com
+hold base yfanads.com
+hold base zhugeapi.com
+hold base zhugeapi.net
+hold base zhugeio.com
 hold brand 2google.com
 hold brand 51google.com
 hold brand cdnchatgpt.com
@@ -2987,6 +2914,7 @@ hold risk 51.la
 hold risk 51240.com
 hold risk 51link.com
 hold risk 51taifu.com
+hold risk 51y5.net
 hold risk 51yes.com
 hold risk 52xiyou.com
 hold risk 53kf.com
@@ -3025,10 +2953,14 @@ hold risk abbyychina.com
 hold risk abstractedauthority.com
 hold risk ad-download.hismarttv.com
 hold risk ad-survey.com
+hold risk ad.12306.cn
 hold risk ad7.com
 hold risk adanxing.com
+hold risk adbkwai.com
 hold risk adfunlink.com
 hold risk adinall.com
+hold risk adjust.com
+hold risk adkwai.com
 hold risk admarvel.s3.amazonaws.com
 hold risk admin5.com
 hold risk admin6.com
@@ -3037,15 +2969,18 @@ hold risk adpush.cn
 hold risk adpushup.com
 hold risk adquan.com
 hold risk ads.google.cn
+hold risk ads.youtube.com
 hold risk adsame.com
 hold risk adsdk.microsoft.com
 hold risk adsense.google.cn
+hold risk adservice.google.com
 hold risk adsmogo.com
 hold risk adsmogo.net
 hold risk adtago.s3.amazonaws.com
 hold risk adtechvideo.s3.amazonaws.com
 hold risk adups.com
 hold risk adutp.com
+hold risk advertising.apple.com
 hold risk advice-ads.s3.amazonaws.com
 hold risk adview.com
 hold risk adwetec.com
@@ -3067,6 +3002,7 @@ hold risk allyes.com
 hold risk almightypush.com
 hold risk ametrics.web.dnbbank.no
 hold risk ams-pageview-public.s3.amazonaws.com
+hold risk analytics-alv.google.com
 hold risk analytics-prod-alb-292764149.us-west-2.elb.amazonaws.com
 hold risk analytics.data.lloydsbankinggroup.com
 hold risk analytics.google.com
@@ -3076,20 +3012,78 @@ hold risk analyticsengine.s3.amazonaws.com
 hold risk anubis-client-site.vercel.app
 hold risk anythinktech.com
 hold risk apd-pcdnwxlogin.teg.tencent-cloud.net
+hold risk api-adservices.apple.com
 hold risk api-push.meizu.com
+hold risk api.ad.xiaomi.com
+hold risk api.afdback.ppsimg.com
+hold risk api.amplitude.com
 hold risk api.anythinktech.com
+hold risk api.appsflyer.com
+hold risk api.aqyad.com
+hold risk api.bitp.it
+hold risk api.branch.io
+hold risk api.brs.intl.miui.com
+hold risk api.country.is
+hold risk api.croct.io
+hold risk api.cupid.iqiyi.com
+hold risk api.dewmobile.net
+hold risk api.e.kuaishou.com
+hold risk api.eu.amplitude.com
+hold risk api.fu.xcultur.com
+hold risk api.htp.hubcloud.com.cn
+hold risk api.hzsanjiaomao.com
+hold risk api.installer.xiaomi.com
+hold risk api.itaoxiaoshuo.com
+hold risk api.jietuhb.com
+hold risk api.kingdata.ksyun.com
+hold risk api.kwaizt.com
+hold risk api.mp.uc.cn
+hold risk api.myadsget.com
+hold risk api.newsfeed.intl.miui.com
+hold risk api.open.oppomobile.com
+hold risk api.pingstart.com
+hold risk api.qttunion.com
+hold risk api.qvpublish.com
+hold risk api.sae.systems
+hold risk api.shanghailingye.cn
+hold risk api.ssp.xcultur.com
+hold risk api.touch-moblie.com
+hold risk api.trackship.shipengine.com
+hold risk api.ts.feedback.qy.net
+hold risk api.viglink.com
+hold risk api.visitorapi.com
+hold risk api.yfanads.com
+hold risk api.youtu.qq.com
+hold risk api168168.com
+hold risk api2.amplitude.com
+hold risk api2.e.kuaishou.com
+hold risk app.aplus.pptv.com
+hold risk app.koah.ai
+hold risk app.moji001.com
+hold risk app.odusports.com
+hold risk app.optibase.io
+hold risk app.pittsburghpanthers.com
+hold risk app.response.intergraph.com
+hold risk app.ticketleader.ca
+hold risk app.tulsahurricane.com
 hold risk app.update.lenovo.com
+hold risk app.wvusports.com
+hold risk appcfg.v.qq.com
 hold risk appcpa.net
 hold risk appjiagu.com
 hold risk aqyad.com
 hold risk argeerskubanka.com
 hold risk ascpqnj-oam.global.ssl.fastly.net
+hold risk aspect-upush.umeng.com
+hold risk assets.9gtb.com
+hold risk assets.sheetmusicplus.com
 hold risk at.norisbank.de
 hold risk atpanel.com
 hold risk auth.wosms.cn
 hold risk authoritativepaulbasic.com
 hold risk authoritieswoundjoint.com
 hold risk babes-mansion.s3.amazonaws.com
+hold risk badjs.weixinbridge.com
 hold risk baidustatic.com
 hold risk baifendian.com
 hold risk bankerconcludeshare.com
@@ -3101,6 +3095,7 @@ hold risk bannerbank.ru
 hold risk bartender.cc
 hold risk bat.bing.com
 hold risk bcdn-16c9d93d.bankofscotland.co.uk
+hold risk beizi.biz
 hold risk betterzipcn.com
 hold risk beyondcompare.cc
 hold risk bianxian.com
@@ -3125,25 +3120,59 @@ hold risk bzrcdn.openai.com
 hold risk c.bing.com
 hold risk caomeixz7.xyz
 hold risk cartx.cloud
+hold risk cdn.9gtb.com
+hold risk cdn.aiclk.com
+hold risk cdn.amplitude.com
+hold risk cdn.c-i.as
+hold risk cdn.chinaliftoff-creatives.io
+hold risk cdn.dfsdk.com
+hold risk cdn.eaec.fpfis.tech.ec.europa.eu
+hold risk cdn.hpplay.com.cn
+hold risk cdn.kelpo.cloud
+hold risk cdn.krxd.net
+hold risk cdn.ktbch.cloud
+hold risk cdn.liftoff-creatives.io
+hold risk cdn.ltba.io
+hold risk cdn.mcnn.pl
+hold risk cdn.moji002.com
+hold risk cdn.polarbyte.com
+hold risk cdn.prod.euid.eu
+hold risk cdn.seonintelligence.com
+hold risk cdn.sy-d.io
+hold risk cdn.tanx.com
+hold risk cdn.usefathom.com
+hold risk cdn.viglink.com
+hold risk cdn.visits.dqapis.com
+hold risk cdn.xiaoduoai.com
+hold risk cdn.yld.is
+hold risk cdn.ynuf.aliapp.org
 hold risk cdnmaster.com
 hold risk cdu.cc
 hold risk chance-ad.com
+hold risk chat1.jd.com
+hold risk chinaciaf.org
 hold risk chiq-cloud.com
 hold risk chshcms.net
 hold risk clarium.global.ssl.fastly.net
 hold risk click.lenovo.com
+hold risk clickstream.sberbank.ru
 hold risk cloooud.com
 hold risk cloudfront-labs.amazonaws.com
 hold risk cm.passport.iqiyi.com
+hold risk cnaa123.com
 hold risk cnlink8.com
 hold risk cnzz.com
 hold risk cnzz.net
 hold risk collect.alipay.com
 hold risk collect.verify.lnearn.com
 hold risk collector.github.com
+hold risk commdata.v.qq.com
 hold risk commerce.bing.com
 hold risk confiant-integrations.global.ssl.fastly.net
+hold risk config.chsmarttv.com
 hold risk config.cmpassport.com
+hold risk config.inmobi.com
+hold risk config.unityads.unity3d.com
 hold risk constantlyauthoritativegradually.com
 hold risk content22.citibank.com.sg
 hold risk content22.citibankonline.com
@@ -3152,13 +3181,16 @@ hold risk copilot-telemetry.githubusercontent.com
 hold risk coreldrawchina.com
 hold risk cpatrk.net
 hold risk cpc.cc
+hold risk cpro.baidustatic.com
 hold risk cr-nielsen.com
 hold risk crashlyticsreports-pa.googleapis.com
 hold risk crossoverchina.com
 hold risk cs.bankmillennium.pl
 hold risk cs02-pps-drcn.dbankcdn.com
 hold risk csbew.com
+hold risk csjplatform.com
 hold risk cstwpush.com
+hold risk ctobsnssdk.com
 hold risk ctrmi.com
 hold risk d10ce3z4vbhcdd.cloudfront.net
 hold risk d10lumateci472.cloudfront.net
@@ -4077,6 +4109,7 @@ hold risk ddxwjtou7avz0.cloudfront.net
 hold risk de2nsnw1i3egd.cloudfront.net
 hold risk de5zarwna0j2q.cloudfront.net
 hold risk dea9webxhb7gu.cloudfront.net
+hold risk deeplink.locokids.cn
 hold risk defppmasu35cw.cloudfront.net
 hold risk deguxtdhf6d01.cloudfront.net
 hold risk deisd5o6v8rgq.cloudfront.net
@@ -4229,6 +4262,7 @@ hold risk dsh7ky7308k4b.cloudfront.net
 hold risk dsnymrk0k4p3v.cloudfront.net
 hold risk dsp.com
 hold risk dsuyzexj3sqn9.cloudfront.net
+hold risk dt.dbankcloud.ru
 hold risk dt3y1f1i1disy.cloudfront.net
 hold risk dtmm9h2satghl.cloudfront.net
 hold risk dtpbt6teapmm3.cloudfront.net
@@ -4297,8 +4331,10 @@ hold risk events-drcn.op.dbankcloud.cn
 hold risk fancyapi.com
 hold risk fancydsp.com
 hold risk fastapi.net
+hold risk fcmatch.google.com
 hold risk fcmatch.youtube.com
 hold risk feitian001.com
+hold risk fenxi.com
 hold risk firebaselogging-pa.googleapis.com
 hold risk fkrkkmxsqeb5bj9r.s3.amazonaws.com
 hold risk flstudiochina.com
@@ -4307,6 +4343,7 @@ hold risk fotao9.com
 hold risk foxpush.com
 hold risk fugetech.com
 hold risk galaxypush.com
+hold risk gdtimg.com
 hold risk gentags.net
 hold risk gepush.com
 hold risk getpush.net
@@ -4319,6 +4356,7 @@ hold risk giocdn.com
 hold risk glassbox-hlx-igw.bankofamerica.com
 hold risk gnawpush.com
 hold risk go-g3t-push.net
+hold risk googleadservices.com
 hold risk gouwubang.com
 hold risk gridsum.com
 hold risk gridsumdissector.com
@@ -4329,10 +4367,12 @@ hold risk gtrk.s3.amazonaws.com
 hold risk guangzhuiyuan.com
 hold risk guitarpro.cc
 hold risk guomob.com
+hold risk gvideo.qpic.cn
 hold risk gw-dv.vip
 hold risk gw5.push.mcp.weibo.cn
 hold risk gw6.push.mcp.weibo.cn
 hold risk gwallet.com
+hold risk gz-data.com
 hold risk gzcl999.com
 hold risk gzpinda.com
 hold risk hanlanad.com
@@ -4351,15 +4391,36 @@ hold risk httpdns.pro
 hold risk httpdns.push.oppomobile.com
 hold risk hwpub-s01-drcn.cloud.dbankcloud.cn
 hold risk hypers.com
+hold risk iad.apple.com
 hold risk iadcontent.apple.com
 hold risk iadmoo.apple.com
+hold risk iadsdk.apple.com
 hold risk ibwm5lynb6.com
 hold risk id6.me
 hold risk idmchina.net
 hold risk ietheivaicai.com
 hold risk ifawj9hvvl.com
 hold risk igexin.com
+hold risk images.business.lenovo.com
+hold risk images.frbusiness.samsung.com
+hold risk images.h.analog.com
+hold risk images.info.alibabacloud.com
+hold risk images.it.business.samsung.com
+hold risk images.kika.de
+hold risk images.newsletter.hach.com.cn
+hold risk images.newsletter.larksuite.com
+hold risk images.outbrainimg.com
+hold risk images.partnersupport.samsung.com
+hold risk images.service.ubmsinoexpo.com
+hold risk images.smbdirect.lenovo.com
+hold risk images.sohu.com
+hold risk images.ssbusiness.samsung.com
 hold risk imageter.com
+hold risk img.0279.net
+hold risk img.3sjt.com
+hold risk img.adnyg.com.w.kunlungr.com
+hold risk img.ferlie.net
+hold risk img.yangshengtang123.com
 hold risk imindmap.cc
 hold risk imtmp.net
 hold risk in-page-push.com
@@ -4367,6 +4428,7 @@ hold risk inad.com
 hold risk inpagepush.com
 hold risk inping.com
 hold risk installupdate.online
+hold risk ipinyou.com
 hold risk irs01.com
 hold risk irs03.com
 hold risk iscrv.com
@@ -4397,6 +4459,7 @@ hold risk koowo.com
 hold risk kouclo.com
 hold risk kuguopush.com
 hold risk kuk8.com
+hold risk kuyun.com
 hold risk kwpush.kuwo.cn
 hold risk ky595images.com
 hold risk lalapush.com
@@ -4406,6 +4469,8 @@ hold risk leshu.com
 hold risk linezing.com
 hold risk linkhaitao.com
 hold risk litchiads.com
+hold risk live.alljobs.co.il
+hold risk live.exchangesolutions.com
 hold risk lkme.cc
 hold risk lnk0.com
 hold risk log-185a61e7.bendigobank.com.au
@@ -4416,18 +4481,23 @@ hold risk log1.cmpassport.com
 hold risk logoshejishi.com
 hold risk logs.dynamicauth.com
 hold risk logs.openbank.com
+hold risk logupdate.avlyun.sec.miui.com
 hold risk looyu.com
 hold risk lrswl.com
 hold risk ltdzz.com
+hold risk mail-ads.google.com
 hold risk makeding.com
 hold risk manyou.com
+hold risk mapi.m.jd.com
 hold risk master-push.com
 hold risk mazarine-ap.com
 hold risk mbaobao.com
+hold risk mediav.com
 hold risk medproad.com
 hold risk megajoy.com
 hold risk meiqia.com
 hold risk metrics.caixabank.es
+hold risk metrics.mzstatic.com
 hold risk metrics1.citibankonline.com
 hold risk miaozhen.com
 hold risk microad-cn.com
@@ -4443,6 +4513,7 @@ hold risk mobile.events.data.microsoft.com
 hold risk moquanad.com
 hold risk mostauthor.com
 hold risk msadsscale.microsoft.com
+hold risk mvad.com
 hold risk mycleanmymac.com
 hold risk nawpush.com
 hold risk netlify-rum.netlify.app
@@ -4452,6 +4523,8 @@ hold risk newspush.sinajs.cn
 hold risk nitrous-analytics.s3.amazonaws.com
 hold risk notes-analytics-events.apple.com
 hold risk notifpush.com
+hold risk notify.pray.com
+hold risk notify.sec.miui.com
 hold risk nq6jitu4y.com
 hold risk ntfsformac.cc
 hold risk o9tt6h08li.execute-api.eu-west-1.amazonaws.com
@@ -4459,17 +4532,34 @@ hold risk oadz.com
 hold risk ogads-pa.clients6.google.com
 hold risk ogads-pa.googleapis.com
 hold risk oneapm.com
+hold risk onelinksmartscript.appsflyer.com
 hold risk open-uc.cn
+hold risk open.e.kuaishou.cn
+hold risk open.e.kuaishou.com
+hold risk open.kuaishouzt.com
+hold risk open.kwaizt.com
+hold risk open.oneplus.net
+hold risk open.play.cn
+hold risk open.snssdk.com
 hold risk openinstall.io
 hold risk optimisation.data.lloydsbankinggroup.com
 hold risk optimix.asia
 hold risk outdobankmen.com
 hold risk p2pupdate.gamedl.qq.com
 hold risk pacontainer.s3.amazonaws.com
+hold risk pagead.l.google.com
+hold risk pagead2.googleadservices.com
 hold risk pagechoice.com
 hold risk pagechoice.net
+hold risk pangolin-sdk-toutiao-b.com
+hold risk pangolin-sdk-toutiao.com
+hold risk pangolin-sdk-toutiao1.com
+hold risk partner.googleadservices.com
+hold risk partnerad.l.google.com
+hold risk pay.sboot.cn
 hold risk peltishpushful.com
 hold risk penxiangge.com
+hold risk pglstatp-toutiao.com
 hold risk photozoomchina.com
 hold risk po1c0tw4b2.com
 hold risk pop800.com
@@ -4536,6 +4626,7 @@ hold risk pushub.net
 hold risk pushy.ai
 hold risk qchannel03.cn
 hold risk qcjslm.com
+hold risk qhupdate.com
 hold risk qiyou.com
 hold risk qsearch-a.akamaihd.net
 hold risk qujishu.com
@@ -4554,6 +4645,22 @@ hold risk s0p6s02x28.com
 hold risk safebrowsing.urlsec.qq.com
 hold risk saxysec.com
 hold risk scanverify.com
+hold risk sdk.1rtb.net
+hold risk sdk.51.la
+hold risk sdk.ad.smaato.net
+hold risk sdk.adhuanxiao.com
+hold risk sdk.adx.adwangmai.com
+hold risk sdk.appsflyer.com
+hold risk sdk.aqyad.com
+hold risk sdk.beizi.biz
+hold risk sdk.cferw.com
+hold risk sdk.e.qq.com
+hold risk sdk.hzsanjiaomao.com
+hold risk sdk.hzzfcm.com
+hold risk sdk.m.youku.com
+hold risk sdk.markmedia.com.cn
+hold risk sdk.mobads.adwangmai.com
+hold risk sdk.zhangyuyidong.cn
 hold risk sdk4push.com
 hold risk sdkauth.hpplay.cn
 hold risk sdownload.stargame.com
@@ -4565,6 +4672,10 @@ hold risk security.browser.miui.com
 hold risk securityannex.net
 hold risk sendwebpush.com
 hold risk sensorsdata.cn
+hold risk service.athlon.com
+hold risk service.changhong.upgrade2.huan.tv
+hold risk service.techzine.eu
+hold risk service.vmos.cn
 hold risk sharesdk.cn
 hold risk shenshiads.com
 hold risk shuiguo.com
@@ -4585,6 +4696,8 @@ hold risk smetrics.icicibank.com
 hold risk smetrics.sbishinseibank.co.jp
 hold risk smetrics.usbank.com
 hold risk smetrics.worldbank.org
+hold risk sms.ads.oppomobile.com
+hold risk sms.info.smart.com
 hold risk smucdn.com
 hold risk social-touch.com
 hold risk softbank126023203236.bbtec.net
@@ -4596,6 +4709,19 @@ hold risk spst2.com
 hold risk sstats.portauthorityclothing.com
 hold risk star8.net
 hold risk stat.download.xunlei.com
+hold risk static.ad.libimseti.cz
+hold risk static.ads-twitter.com
+hold risk static.adzerk.net
+hold risk static.app.m.letv.com
+hold risk static.chartbeat.com
+hold risk static.doubleclick.net
+hold risk static.fengkongcloud.com
+hold risk static.flv.uuzuonline.com
+hold risk static.g.iqiyi.com
+hold risk static.gaomaer.cn
+hold risk static.gimii.fr
+hold risk static.ichehome.com
+hold risk static.tradetracker.net
 hold risk staticfile.net
 hold risk staticfile.org
 hold risk stats.pusher.com
@@ -4605,6 +4731,7 @@ hold risk swa.asnbank.nl
 hold risk swarmpush.com
 hold risk synacast.com
 hold risk szbdyd.com
+hold risk t.appsflyer.com
 hold risk t.mydialoginsight.com
 hold risk talkingdata.com
 hold risk talkingdata.net
@@ -4612,6 +4739,7 @@ hold risk tanv.com
 hold risk tapdb.net
 hold risk target.pandasecurity.com
 hold risk tddmp.com
+hold risk tencentads.com
 hold risk tencentmind.com
 hold risk thefatherofsalmon.com
 hold risk tianmidian.com
@@ -4621,6 +4749,7 @@ hold risk tilt.bankofamerica.com
 hold risk tingyun.com
 hold risk tipsembankment.com
 hold risk tk.anythinktech.com
+hold risk token.rubiconproject.com
 hold risk tongjiniao.com
 hold risk touclick.com
 hold risk toushibao.com
@@ -4639,6 +4768,7 @@ hold risk twzui6.com
 hold risk u7u9.com
 hold risk ubixioe.com
 hold risk ucfly.com
+hold risk ugdtimg.com
 hold risk uhabo.com
 hold risk ujian.cc
 hold risk umeng.com
@@ -4654,12 +4784,15 @@ hold risk update0.aiclk.com
 hold risk updatepage.kuwo.cn
 hold risk updates.gaylordhotels.com
 hold risk upgrade-update.hismarttv.com
+hold risk upgrade.xl9.xunlei.com
 hold risk ups.ksmobile.net
 hold risk ushaqi.com
 hold risk uuzu.com
 hold risk uyunad.com
 hold risk vamaker.com
 hold risk verify.safesigned.com
+hold risk video.dispatch.tc.qq.com
+hold risk video.market.xiaomi.com
 hold risk videojj.com
 hold risk vipauth.hpplay.cn
 hold risk visor.sberbank.ru
@@ -4673,6 +4806,12 @@ hold risk waxapushlite.com
 hold risk weather-analytics-events.apple.com
 hold risk weather-community-drcn.weather.dbankcloud.cn
 hold risk web-ivcbrasil-tag.s3.us-west-2.amazonaws.com
+hold risk web.51.la
+hold risk web.comunicazioni.iol.it
+hold risk web.northwestern.nm.org
+hold risk web.novogene.com
+hold risk web.redazione.milanofinanza.it
+hold risk web.x.ilpost.it
 hold risk webdissector.com
 hold risk webpushs.com
 hold risk webpushstat-sgp.engagelab.com
@@ -4698,6 +4837,8 @@ hold risk wumii.com
 hold risk wup-185a61e7.bendigobank.com.au
 hold risk ww2.imgwallet.com
 hold risk www-google-analytics.l.google.com
+hold risk www.claiks.com
+hold risk www.ttyyuuoo.com
 hold risk xbtw.com
 hold risk xcultur.com
 hold risk xdrig.com
@@ -4712,6 +4853,7 @@ hold risk xy.com
 hold risk xycdn.com
 hold risk yccdn.com
 hold risk ydpushserver.youdao.com
+hold risk yfanads.com
 hold risk yidu.cc
 hold risk yihubaiying.com
 hold risk yijifen.com
@@ -4730,6 +4872,9 @@ hold risk zamplus.com
 hold risk zhantai.com
 hold risk zhanzhang.net
 hold risk zhiziyun.com
+hold risk zhugeapi.com
+hold risk zhugeapi.net
+hold risk zhugeio.com
 hold risk zoossoft.net
 hold risk zsjxwj.com
 review Gaming 100classicbooks.com
