@@ -110,3 +110,19 @@ class Routing(unittest.TestCase):
         t = b.resolve()
         self.assertEqual(t[b.hit("push.qq.com", t)], "ChinaDomain")
         self.assertEqual(t[b.hit("login.chatgpt.com", t)], "AI")
+
+    def test_unity_ads_and_configuration(self):
+        for name in ("unityads.unity.cn","unityads.unitychina.cn","unityads.unity3d.com","config.unityads.unity3d.com","webview.unityads.unity3d.com"):
+            self.assertTrue(b.protected_block(name), name)
+        for name in b.verified_sdk:
+            self.assertFalse(b.protected_block(name),name)
+
+    def test_download_scope(self):
+        for x in ("dl.delivery.mp.microsoft.com","download.windowsupdate.com","swcdn.apple.com","xboxlive.cn"):
+            self.put("ChinaDomain",x)
+        self.put("Gaming","xboxlive.com")
+        t=b.resolve()
+        self.assertEqual(t[b.hit("assets1.xboxlive.cn",t)],"ChinaDomain")
+        self.assertEqual(t[b.hit("assets1.xboxlive.com",t)],"Gaming")
+        for name in ("copilot.microsoft.com","login.live.com","appleid.apple.com","apple-relay.apple.com"):
+            self.assertIsNone(b.hit(name,t))

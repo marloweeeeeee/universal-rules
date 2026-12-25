@@ -63,3 +63,16 @@ production.museai.com
 hatch.ecto1.ai
 meta-agents-apps.workers.dev
 muse.ai
+# SDK configuration, embedded UI and mediation must be reachable.
+config.unityads.unity3d.com
+configv2.unityads.unity3d.com
+publisher-config.unityads.unity3d.com
+webview.unityads.unity3d.com
+config.unityads.unitychina.cn
+config.unityads.unity.cn
+o-sdk.mediation.unity3d.com
+# Downloads and online accounts
+assets1.xboxlive.cn
+login.live.com
+login.microsoftonline.com
+account.apple.com

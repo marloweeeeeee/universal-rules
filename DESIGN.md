@@ -48,3 +48,19 @@
 - 基础库须有外部名单旁证。新增候选要求 anti-AD 与另一个来源交叉命中。七项额外广告主机需四源精确收录。穿山甲仅对交叉收录的特定接口放行进入候选。多源可能引用相同数据，仍有误判可能。
 - 上游和增补统一执行功能保护。Reject 禁止关键词与 IP 规则。保护表适用于本仓库输出，无法限制客户端内置拦截。全域屏蔽会影响同主机正常功能时，保留正常请求优先。
 - 真机重点复查 QQ 与微信消息、支付、应用更新、视频拖动和外链跳转。遇到异常先查命中来源。保存必要的公开域名，别提交请求路径、账号或日志。
+
+## v1.0 · 下载与广告 SDK
+
+### 直连边界
+
+在 add/ChinaDomain.suffix 中维护 17 个明确的下载和静态资源后缀。它们在上游筛选之后加入。仅选择应用包、商店图片、系统更新与恢复、Office 安装和 Visual Studio 下载。Apple Intelligence、登录、Copilot 和其他共享入口没有全域加入。规则控制路由，不保证每个运营商或地区都有 CDN 命中。iOS 在家用直连模式时，仍由网关决定路径。
+
+- [Apple 网络需求](https://support.apple.com/101555) 对照 [apple.china.conf](https://github.com/felixonmars/dnsmasq-china-list/blob/master/apple.china.conf)、[DLC Apple](https://github.com/v2fly/domain-list-community/blob/master/data/apple) 和 [App Store 下载样本](https://github.com/iSteal-it/script/blob/main/appleCDN.list)。iosapps 与 osxapps 是分发主机，不涵盖整个 itunes.apple.com。
+- [微软分发优化](https://learn.microsoft.com/windows/deployment/do/waas-delivery-optimization-faq)、[DLC Microsoft](https://github.com/v2fly/domain-list-community/blob/master/data/microsoft) 与 [国内加速表](https://github.com/felixonmars/dnsmasq-china-list/blob/master/accelerated-domains.china.conf) 对照。保留特定更新分发后缀，不改变账号路由。
+- [Xbox 国内下载](https://github.com/skydevil88/XboxDownload) 的 assets1.xboxlive.cn 已由 xboxlive.cn 覆盖。国际 xboxlive.com 仍属游戏，不改 DNS，不强制重定向。保持原有下载策略。
+
+### SDK 取舍
+
+- 移除 Unity Ads 三个整域拒绝，保护配置、初始化相关入口与 WebView。只收 anti-AD 与 AWAvenue 都列出的 adserver、auction 和腾讯 pgdt.ugdtimg.com，每次构建复查。配置恢复可能使部分广告重新出现。
+- 穿山甲、百度、快手、Google 广告已有部分覆盖。未扩大到整家厂商。Mintegral、Mobvista 的共享主域证据不足，暂缓。
+- 回归检查验证明确下载主机的归属，确保登录与 AI 样本既没有被直连也没有被拒绝。真实效果需用 Store 下载、系统更新、应用冷启动、游戏登录和激励视频回放确认。广告被应用设为奖励条件时，拦截后奖励可能无法领取。

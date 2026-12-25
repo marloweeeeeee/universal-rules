@@ -96,6 +96,12 @@ functional = re.compile(
 )
 
 
+verified_sdk = {
+    "auction.unityads.unity3d.com",
+    "adserver.unityads.unity3d.com",
+    "pgdt.ugdtimg.com",
+}
+
 def protected_block(x):
     return (
         x in safe_parents
@@ -212,13 +218,16 @@ def enrich():
     for x in existing.copy():
         if (
             unsafe(x)
+            or (x in verified_sdk and not (x in anti and x in awa))
             or protected_block(x)
             or x in cn_parents
             or not (hit(x, anti) or hit(x, light) or hit(x, awa) or hit(x, lite))
         ):
             existing.remove(x)
             audit.add("hold base " + x)
+    # Explicit ad-serving hosts only. SDK bootstrap and shared CDNs stay protected.
     confirmed = reviewed_ads & anti & light & awa & lite
+    confirmed.update(verified_sdk & anti & awa)
     # Keep only individually corroborated requests when the CDN root is shared.
     confirmed.update(
         x
@@ -228,6 +237,9 @@ def enrich():
         )
     )
     for x in sorted(candidates):
+        if x in verified_sdk and x not in confirmed:
+            audit.add("hold sdk " + x)
+            continue
         if x in existing:
             continue
         if unsafe(x) or protected_block(x) or x in cn_parents:
@@ -427,7 +439,19 @@ def resolve():
     return taken
 
 
+def check_downloads(taken):
+    # Domain identity is tested separately from client-specific IP fallback.
+    targets = "iosapps.itunes.apple.com osxapps.itunes.apple.com swcdn.apple.com oscdn.apple.com updates.cdn-apple.com updates-http.cdn-apple.com apps.mzstatic.com download.windowsupdate.com dl.delivery.mp.microsoft.com download.visualstudio.microsoft.com b.c2r.ts.cdn.office.net f.c2r.ts.cdn.office.net assets1.xboxlive.cn".split()
+    targets += [f"is{i}-ssl.mzstatic.com" for i in range(1,6)]
+    for host in targets:
+        check(taken.get(hit(host,taken))=="ChinaDomain",host)
+    for host in "apple.com itunes.apple.com apps.apple.com appleid.apple.com guzzoni.apple.com apple-relay.apple.com apple-relay.cloudflare.com icloud.com apple-cloudkit.com apple-dns.net mzstatic.com cdn-apple.com microsoft.com delivery.mp.microsoft.com office.net windowsupdate.com login.live.com login.microsoftonline.com copilot.microsoft.com copilot.cloud.microsoft bing.com xboxlive.com".split():
+        check(taken.get(hit(host,taken)) not in ("Reject","ChinaDomain"),host)
+    for host in "config.unityads.unity3d.com config.unityads.unitychina.cn config.unityads.unity.cn webview.unityads.unity3d.com".split():
+        check(taken.get(hit(host,taken))!="Reject",host)
+
 def validate(taken):
+    check_downloads(taken)
     final_block_check()
     tests = {
         "AI": "chatgpt.com openai.com claude.ai gemini.google.com generativelanguage.googleapis.com grok.com x.ai perplexity.ai cursor.com sora.com",
@@ -559,10 +583,6 @@ def emit():
     print(counts)
     base = P("previous/counts.json")
     old = json.loads((base if base.exists() else P("baseline.json")).read_text())
-    approved = json.loads(P("baseline.json").read_text())
-    if old.get("ChinaDomain.suffix") == 8105 and old.get("Reject.suffix") == 691:
-        for k in ("ChinaDomain.suffix", "Reject.suffix"):
-            old[k] = approved[k]
     for name, n in old.items():
         diff = abs(counts.get(name, 0) - n)
         if diff > n * 0.05:
