@@ -1,0 +1,77 @@
+import datetime, hashlib, json, subprocess, sys, concurrent.futures
+from pathlib import Path
+
+sources = {
+    "dlc": ("v2fly/domain-list-community", "master", ""),
+    "facebook": ("Loyalsoldier/geoip", "release", "text/facebook.txt"),
+    "telegram": ("Loyalsoldier/geoip", "release", "text/telegram.txt"),
+    "official": ("Loyalsoldier/geoip", "release", "comparison"),
+    "china": ("gaoyifan/china-operator-ip", "ip-lists", "china.txt"),
+    "china6": ("gaoyifan/china-operator-ip", "ip-lists", "china6.txt"),
+}
+
+
+def get(url):
+    return subprocess.check_output(
+        [
+            "curl",
+            "--retry",
+            "3",
+            "--retry-all-errors",
+            "--max-time",
+            "90",
+            "--max-filesize",
+            "12000000",
+            "-fsSL",
+            url,
+        ]
+    )
+
+
+cache = Path(".cache")
+cache.mkdir(exist_ok=True)
+locked = "--locked" in sys.argv
+lock = json.loads(Path(sys.argv[1]).read_text()) if locked else {}
+
+
+def ref(pair):
+    repo, branch = pair
+    sha = json.loads(get(f"https://api.github.com/repos/{repo}/commits/{branch}"))[
+        "sha"
+    ]
+    return pair, (sha, stamp)
+
+
+def fetch(key):
+    repo, branch, path = sources[key]
+    sha, date = lock[key][:2] if locked else refs[repo, branch]
+    if key == "official":
+        sha = "live"
+    url = (
+        f"https://raw.githubusercontent.com/{repo}/{sha}/{path}"
+        if path
+        else f"https://codeload.github.com/{repo}/tar.gz/{sha}"
+    )
+    target = cache / key
+    if key == "official":
+        url = "https://core.telegram.org/resources/cidr.txt"
+    if (
+        locked
+        and target.exists()
+        and hashlib.sha256(target.read_bytes()).hexdigest() != lock[key][2]
+    ):
+        target.unlink()
+    data = target.read_bytes() if locked and target.exists() else get(url)
+    record = [sha, date, hashlib.sha256(data).hexdigest()]
+    if locked and record != lock[key]:
+        raise ValueError(key)
+    target.write_bytes(data)
+    return key, record
+
+
+stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+with concurrent.futures.ThreadPoolExecutor(5) as pool:
+    if not locked:
+        refs = dict(pool.map(ref, {v[:2] for v in sources.values()}))
+    result = dict(pool.map(fetch, sources))
+(cache / "lock.json").write_text(json.dumps(result, indent=2) + "\n")

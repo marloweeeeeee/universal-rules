@@ -1,0 +1,64 @@
+name: Daily rules
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dist
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          if git show-ref --verify --quiet refs/remotes/origin/dist; then
+            git worktree add --detach previous origin/dist
+            test -s previous/counts.json
+          fi
+          bash core.sh
+          python3 sync.py
+          MIHOMO=.cache/mihomo python3 build.py
+          python3 verify.py
+          cp -r .cache/official candidate/telegram-source.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified
+          path: candidate/
+          retention-days: 3
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified
+          path: /tmp/verified
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          if git show-ref --verify --quiet refs/remotes/origin/dist; then
+            git switch -c dist origin/dist
+            git rm -rq .
+          else
+            git switch --orphan dist
+          fi
+          cp -r /tmp/verified/. .
+          git add .
+          if git diff --cached --quiet -- text mihomo licenses NOTICE.md example-mrs.yaml example-yaml.yaml; then exit 0; fi
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Sync rules from $GITHUB_SHA"
+          git push origin HEAD:dist

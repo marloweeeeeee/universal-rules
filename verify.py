@@ -1,0 +1,51 @@
+"""Round-trip both text encodings independently; verify MRS in the core."""
+
+from pathlib import Path
+import json
+from build import check, groups, out, hit
+from ipaddress import ip_network
+
+owners = {}
+prefixes = []
+for group in groups:
+    expected = set()
+    for f in (out / "text").glob(group + ".*"):
+        kind = f.suffix[1:]
+        for item in f.read_text().splitlines():
+            expected.add((kind, item))
+            if kind == "suffix":
+                check(item not in owners, item)
+                owners[item] = group
+            elif kind.startswith("ipv"):
+                net = ip_network(item)
+                prefixes.append(
+                    (net.version, int(net.network_address), int(net.broadcast_address))
+                )
+    rows = (out / f"anywhere/{group}.arrs").read_text().splitlines()
+    check(rows[1] == "name = " + group, group)
+    arr = [
+        (("ipv4", "ipv6", "suffix", "keyword")[int(c)], x)
+        for c, x in (r.split(", ", 1) for r in rows[2:])
+    ]
+    yaml = []
+    for f in (out / "mihomo").glob(group + "-*.yaml"):
+        for line in f.read_text().splitlines()[1:]:
+            x = json.loads(line.removeprefix("  - "))
+            if x.startswith("+."):
+                yaml.append(("suffix", x[2:]))
+            elif x.startswith("DOMAIN-KEYWORD,"):
+                yaml.append(("keyword", x.split(",")[1]))
+            else:
+                yaml.append(("ipv" + str(ip_network(x).version), x))
+    check(
+        set(yaml) == set(arr) == expected and len(yaml) == len(arr) == len(expected),
+        group,
+    )
+for x, g in owners.items():
+    ancestor = hit(x.split(".", 1)[1], owners)
+    if ancestor:
+        check((g, owners[ancestor]) == ("Reject", "ChinaDomain"), (x, ancestor))
+prefixes.sort()
+for a, b in zip(prefixes, prefixes[1:]):
+    check(a[0] != b[0] or a[2] < b[1], (a, b))
+print("Verified", len(owners), "suffixes,", len(prefixes), "networks")
