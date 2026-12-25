@@ -1,0 +1,510 @@
+compare telegram 2001:b28:f23c::/47
+compare telegram 91.108.16.0/21
+compare telegram 91.108.8.0/21
+compare telegram 95.161.64.0/20
+drop ChinaDomain account.xiaomi.com ChinaDomain xiaomi.com
+drop ChinaDomain aegis.qq.com ChinaDomain qq.com
+drop ChinaDomain aiqicha.baidu.com ChinaDomain baidu.com
+drop ChinaDomain bj.file.myqcloud.com ChinaDomain myqcloud.com
+drop ChinaDomain bjyouth.gov.cn ChinaDomain gov.cn
+drop ChinaDomain caac.gov.cn ChinaDomain gov.cn
+drop ChinaDomain cd.file.myqcloud.com ChinaDomain myqcloud.com
+drop ChinaDomain chatterfly.tencent.com ChinaDomain tencent.com
+drop ChinaDomain cloud.189.cn ChinaDomain 189.cn
+drop ChinaDomain cn-ha.mqtt.io.mi.com ChinaDomain mi.com
+drop ChinaDomain cosbj.myqcloud.com ChinaDomain myqcloud.com
+drop ChinaDomain coscd.myqcloud.com ChinaDomain myqcloud.com
+drop ChinaDomain cosgz.myqcloud.com ChinaDomain myqcloud.com
+drop ChinaDomain cossh.myqcloud.com ChinaDomain myqcloud.com
+drop ChinaDomain costj.myqcloud.com ChinaDomain myqcloud.com
+drop ChinaDomain csgo.wmsj.cn ChinaDomain wmsj.cn
+drop ChinaDomain data.pharmacodia.com ChinaDomain pharmacodia.com
+drop ChinaDomain dota2.wmsj.cn ChinaDomain wmsj.cn
+drop ChinaDomain frontier-lark-lb-v3.lf.bytelb.net ChinaDomain bytelb.net
+drop ChinaDomain gfbzb.gov.cn ChinaDomain gov.cn
+drop ChinaDomain gouhuo.qq.com ChinaDomain qq.com
+drop ChinaDomain gz.file.myqcloud.com ChinaDomain myqcloud.com
+drop ChinaDomain ha.api.io.mi.com ChinaDomain mi.com
+drop ChinaDomain hunyuan.tencent.com ChinaDomain tencent.com
+drop ChinaDomain kg.qq.com ChinaDomain qq.com
+drop ChinaDomain larkoffice.com.bytedns1.com ChinaDomain bytedns1.com
+drop ChinaDomain marvis.qq.com ChinaDomain qq.com
+drop ChinaDomain mimo.mi.com ChinaDomain mi.com
+drop ChinaDomain mimo.xiaomi.com ChinaDomain xiaomi.com
+drop ChinaDomain music.qq.com ChinaDomain qq.com
+drop ChinaDomain ntp.neu.edu.cn ChinaDomain edu.cn
+drop ChinaDomain pan.baidu.com ChinaDomain baidu.com
+drop ChinaDomain pan.quark.cn ChinaDomain quark.cn
+drop ChinaDomain pan.xunlei.com ChinaDomain xunlei.com
+drop ChinaDomain qgzb.gov.cn ChinaDomain gov.cn
+drop ChinaDomain qianwen.aliyun.com ChinaDomain aliyun.com
+drop ChinaDomain roblox.qq.com ChinaDomain qq.com
+drop ChinaDomain roco.qq.com ChinaDomain qq.com
+drop ChinaDomain sh.file.myqcloud.com ChinaDomain myqcloud.com
+drop ChinaDomain steampowered.com.8686c.com ChinaDomain 8686c.com
+drop ChinaDomain steamstatic.com.8686c.com ChinaDomain 8686c.com
+drop ChinaDomain tieba.baidu.com ChinaDomain baidu.com
+drop ChinaDomain tj.file.myqcloud.com ChinaDomain myqcloud.com
+drop ChinaDomain tongyi.aliyun.com ChinaDomain aliyun.com
+drop ChinaDomain uu.163.com ChinaDomain 163.com
+drop ChinaDomain wenxin.baidu.com ChinaDomain baidu.com
+drop ChinaDomain xinghuo.xfyun.cn ChinaDomain xfyun.cn
+drop ChinaDomain y.qq.com ChinaDomain qq.com
+drop ChinaDomain yuanbao.tencent.com ChinaDomain tencent.com
+drop ChinaDomain yuanqi.tencent.com ChinaDomain tencent.com
+drop ChinaDomain yun.139.com ChinaDomain 139.com
+drop ChinaDomain yunpan.aliyun.com ChinaDomain aliyun.com
+drop ChinaDomain zbbm.gov.cn ChinaDomain gov.cn
+drop Meta ai.meta.com Meta meta.com
+drop Meta aidemos.meta.com Meta meta.com
+drop Reject ads.youtube.com Streaming youtube.com
+drop Reject analytics.facebook.com Meta facebook.com
+drop Reject graph-fallback.instagram.com Meta instagram.com
+drop Reject graph.instagram.com Meta instagram.com
+drop Reject pixel.facebook.com Meta facebook.com
+drop Streaming star.api.edge.bamgrid.com Streaming bamgrid.com
+drop Streaming star.connections.edge.bamgrid.com Streaming bamgrid.com
+drop Streaming star.content.edge.bamgrid.com Streaming bamgrid.com
+drop Streaming star.playback.edge.bamgrid.com Streaming bamgrid.com
+exception Reject before ChinaDomain 12306.cn
+exception Reject before ChinaDomain 126.net
+exception Reject before ChinaDomain 127.net
+exception Reject before ChinaDomain 163.com
+exception Reject before ChinaDomain 360.cn
+exception Reject before ChinaDomain 360buy.com
+exception Reject before ChinaDomain 36kr.com
+exception Reject before ChinaDomain ali213.net
+exception Reject before ChinaDomain alibaba.com
+exception Reject before ChinaDomain alibabadns.com
+exception Reject before ChinaDomain alicdn.com
+exception Reject before ChinaDomain alimama.cn
+exception Reject before ChinaDomain aliyun.com
+exception Reject before ChinaDomain amap.com
+exception Reject before ChinaDomain baidu.com
+exception Reject before ChinaDomain baidustatic.com
+exception Reject before ChinaDomain bcebos.com
+exception Reject before ChinaDomain bdimg.com
+exception Reject before ChinaDomain bdstatic.com
+exception Reject before ChinaDomain bdurl.net
+exception Reject before ChinaDomain cainiao.com
+exception Reject before ChinaDomain cctv.com
+exception Reject before ChinaDomain chelaile.net.cn
+exception Reject before ChinaDomain cn-hangzhou.aliyuncs.com
+exception Reject before ChinaDomain cnzz.com
+exception Reject before ChinaDomain cpatrk.net
+exception Reject before ChinaDomain csdn.net
+exception Reject before ChinaDomain duokanbox.com
+exception Reject before ChinaDomain ele.me
+exception Reject before ChinaDomain focus.cn
+exception Reject before ChinaDomain gamersky.com
+exception Reject before ChinaDomain gtimg.cn
+exception Reject before ChinaDomain hiido.com
+exception Reject before ChinaDomain hpplay.cn
+exception Reject before ChinaDomain hunantv.com
+exception Reject before ChinaDomain hwwt8.com
+exception Reject before ChinaDomain iqiyi.com
+exception Reject before ChinaDomain jd.com
+exception Reject before ChinaDomain kglink.cn
+exception Reject before ChinaDomain kuaishou.cn
+exception Reject before ChinaDomain kuaishou.com
+exception Reject before ChinaDomain kugou.com
+exception Reject before ChinaDomain leiniao.com
+exception Reject before ChinaDomain letv.com
+exception Reject before ChinaDomain mcdonalds.com.cn
+exception Reject before ChinaDomain mgtv.com
+exception Reject before ChinaDomain mi.com
+exception Reject before ChinaDomain mihoyo.com
+exception Reject before ChinaDomain miui.com
+exception Reject before ChinaDomain moji.com
+exception Reject before ChinaDomain my7v.com
+exception Reject before ChinaDomain pstatp.com
+exception Reject before ChinaDomain qingting.fm
+exception Reject before ChinaDomain qiyi.com
+exception Reject before ChinaDomain qmai.cn
+exception Reject before ChinaDomain qq.com
+exception Reject before ChinaDomain qtfm.cn
+exception Reject before ChinaDomain quark.cn
+exception Reject before ChinaDomain sensorsdata.cn
+exception Reject before ChinaDomain shuxinyc.com
+exception Reject before ChinaDomain sina.cn
+exception Reject before ChinaDomain sina.com
+exception Reject before ChinaDomain sina.com.cn
+exception Reject before ChinaDomain sinaimg.cn
+exception Reject before ChinaDomain sinajs.cn
+exception Reject before ChinaDomain snssdk.com
+exception Reject before ChinaDomain sogou.com
+exception Reject before ChinaDomain sogoucdn.com
+exception Reject before ChinaDomain sohu.com
+exception Reject before ChinaDomain taobao.com
+exception Reject before ChinaDomain tencent.com
+exception Reject before ChinaDomain tencentmusic.com
+exception Reject before ChinaDomain toutiao.com
+exception Reject before ChinaDomain uc.cn
+exception Reject before ChinaDomain umeng.com
+exception Reject before ChinaDomain umengcloud.com
+exception Reject before ChinaDomain umetrip.com
+exception Reject before ChinaDomain umetrip.com.cn
+exception Reject before ChinaDomain umtrack.com
+exception Reject before ChinaDomain unity.cn
+exception Reject before ChinaDomain unitychina.cn
+exception Reject before ChinaDomain weibo.com
+exception Reject before ChinaDomain weixinbridge.com
+exception Reject before ChinaDomain xiaodutv.com
+exception Reject before ChinaDomain xiaomi.com
+exception Reject before ChinaDomain xiaomi.net
+exception Reject before ChinaDomain xiaomixiaoai.com
+exception Reject before ChinaDomain ximalaya.com
+exception Reject before ChinaDomain xmcdn.com
+exception Reject before ChinaDomain ykimg.com
+exception Reject before ChinaDomain youdao.com
+exception Reject before ChinaDomain youku.com
+exception Reject before ChinaDomain zhihu.com
+exception Reject before ChinaDomain zijieapi.com
+exception Reject before ChinaDomain zybang.com
+tld ChinaDomain alibaba
+tld ChinaDomain alipay
+tld ChinaDomain anquan
+tld ChinaDomain baidu
+tld ChinaDomain citic
+tld ChinaDomain icbc
+tld ChinaDomain shouji
+tld ChinaDomain sina
+tld ChinaDomain sohu
+tld ChinaDomain taobao
+tld ChinaDomain tmall
+tld ChinaDomain unicom
+tld ChinaDomain weibo
+tld ChinaDomain xn--8y0a063a
+tld ChinaDomain xn--9krt00a
+tld ChinaDomain xn--fiq64b
+tld ChinaDomain yun
+tld Gaming playstation
+tld Gaming xbox
+tld Streaming youtube
+unsupported AI full:aicode.clients.google.com
+unsupported AI full:aicode.clients6.google.com
+unsupported AI full:aicode.googleapis.com
+unsupported AI full:aida.googleapis.com
+unsupported AI full:aisandbox-pa.googleapis.com
+unsupported AI full:alkalicore-pa.clients.google.com
+unsupported AI full:alkalicore-pa.clients6.google.com
+unsupported AI full:alkalimakersuite-pa.clients.google.com
+unsupported AI full:alkalimakersuite-pa.clients6.google.com
+unsupported AI full:alkalimakersuiteapplets.pa.clients.google.com
+unsupported AI full:alkalimakersuiteapplets.pa.clients6.google.com
+unsupported AI full:antigravity-pa.googleapis.com
+unsupported AI full:antigravity.googleapis.com
+unsupported AI full:antigravity.static.usercontent.goog
+unsupported AI full:appsgenaiserver-pa.clients.google.com
+unsupported AI full:appsgenaiserver-pa.clients6.google.com
+unsupported AI full:appsgenaiserver-pa.googleapis.com
+unsupported AI full:browser-intake-datadoghq.com
+unsupported AI full:cloudaicompanion.googleapis.com
+unsupported AI full:cloudcode-pa.googleapis.com
+unsupported AI full:daily-cloudcode-pa.googleapis.com
+unsupported AI full:geller-pa.googleapis.com
+unsupported AI full:geminiweb-pa.clients.google.com
+unsupported AI full:geminiweb-pa.clients6.google.com
+unsupported AI full:generativelanguage.googleapis.com
+unsupported AI full:http-intake.logs.us5.datadoghq.com
+unsupported AI full:labstailwind.pa.googleapis.com
+unsupported AI full:notebooklm-pa.googleapis.com
+unsupported AI full:notebooklm.googleapis.com
+unsupported AI full:o1158394.ingest.us.sentry.io
+unsupported AI full:o207216.ingest.sentry.io
+unsupported AI full:o207216.ingest.us.sentry.io
+unsupported AI full:o33249.ingest.sentry.io
+unsupported AI full:o33249.ingest.us.sentry.io
+unsupported AI full:openai.qualtrics.com
+unsupported AI full:openaiapi-site.azureedge.net
+unsupported AI full:openaiassets.blob.core.windows.net
+unsupported AI full:openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
+unsupported AI full:openaicom.imgix.net
+unsupported AI full:openaicomproductionae4b.blob.core.windows.net
+unsupported AI full:ppl-ai-file-upload.s3.amazonaws.com
+unsupported AI full:pplx-res.cloudinary.com
+unsupported AI full:proactivebackend-pa.googleapis.com
+unsupported AI full:production-openaicom-storage.azureedge.net
+unsupported AI full:robinfrontend-pa.googleapis.com
+unsupported AI full:servd-anthropic-website.b-cdn.net
+unsupported AI full:webchannel-alkalimakersuite-pa.clients.google.com
+unsupported AI full:webchannel-alkalimakersuite-pa.clients6.google.com
+unsupported AI regexp:^chatgpt-async-webps-prod-\s+-\d+\.webpubsub\.azure\.com$
+unsupported ChinaDomain full:account-cn.alibabacloud.com
+unsupported ChinaDomain full:ads3-normal-hl.zijieapi.com
+unsupported ChinaDomain full:ads3-normal.zijieapi.com
+unsupported ChinaDomain full:ads5-normal-hl.zijieapi.com
+unsupported ChinaDomain full:ads5-normal.zijieapi.com
+unsupported ChinaDomain full:ai.zhaomi.cn
+unsupported ChinaDomain full:api.alibabacloud.com
+unsupported ChinaDomain full:api.blipsandchitz.me
+unsupported ChinaDomain full:apilog-web.acfun.cn
+unsupported ChinaDomain full:app.moegirl.org.cn
+unsupported ChinaDomain full:cn.alibabacloud.com
+unsupported ChinaDomain full:ctdsb.clouddiffuse.xyz
+unsupported ChinaDomain full:cueme-api.quark.cn
+unsupported ChinaDomain full:end-api.shallow.ink
+unsupported ChinaDomain full:end.shallow.ink
+unsupported ChinaDomain full:geetest.datasink.sensorsdata.cn
+unsupported ChinaDomain full:hellofontpreview.oss-cn-beijing.aliyuncs.com
+unsupported ChinaDomain full:hellowebfonts.oss-cn-beijing.aliyuncs.com
+unsupported ChinaDomain full:hospital.pku.edu.cn
+unsupported ChinaDomain full:izattime.qcomgeo2.com
+unsupported ChinaDomain full:log-sdk.gifshow.com
+unsupported ChinaDomain full:log3-applog-hl.fqnovel.com
+unsupported ChinaDomain full:log3-applog.fqnovel.com
+unsupported ChinaDomain full:log5-applog-hl.fqnovel.com
+unsupported ChinaDomain full:log5-applog.fqnovel.com
+unsupported ChinaDomain full:moocs.unipus.cn
+unsupported ChinaDomain full:ntp.aliyun.com
+unsupported ChinaDomain full:ntp.tencent.com
+unsupported ChinaDomain full:ntp1.aliyun.com
+unsupported ChinaDomain full:ntp1.tencent.com
+unsupported ChinaDomain full:ntp2.aliyun.com
+unsupported ChinaDomain full:ntp2.tencent.com
+unsupported ChinaDomain full:ntp3.aliyun.com
+unsupported ChinaDomain full:ntp3.tencent.com
+unsupported ChinaDomain full:ntp4.aliyun.com
+unsupported ChinaDomain full:ntp4.tencent.com
+unsupported ChinaDomain full:ntp5.aliyun.com
+unsupported ChinaDomain full:ntp5.tencent.com
+unsupported ChinaDomain full:ntp6.aliyun.com
+unsupported ChinaDomain full:ntp7.aliyun.com
+unsupported ChinaDomain full:opencourse.pku.edu.cn
+unsupported ChinaDomain full:p1-juejin.byteimg.com
+unsupported ChinaDomain full:p2-juejin.byteimg.com
+unsupported ChinaDomain full:p3-ad-sign.byteimg.com
+unsupported ChinaDomain full:p3-juejin.byteimg.com
+unsupported ChinaDomain full:p3-novel.byteimg.com
+unsupported ChinaDomain full:p4-juejin.byteimg.com
+unsupported ChinaDomain full:p5-juejin.byteimg.com
+unsupported ChinaDomain full:p6-ad-sign.byteimg.com
+unsupported ChinaDomain full:p6-juejin.byteimg.com
+unsupported ChinaDomain full:p6-novel.byteimg.com
+unsupported ChinaDomain full:p7-juejin.byteimg.com
+unsupported ChinaDomain full:p8-juejin.byteimg.com
+unsupported ChinaDomain full:p9-ad-sign.byteimg.com
+unsupported ChinaDomain full:p9-juejin.byteimg.com
+unsupported ChinaDomain full:rtlog3-applog-hl.fqnovel.com
+unsupported ChinaDomain full:rtlog3-applog.fqnovel.com
+unsupported ChinaDomain full:rtlog5-applog-hl.fqnovel.com
+unsupported ChinaDomain full:rtlog5-applog.fqnovel.com
+unsupported ChinaDomain full:ss.bjmu.edu.cn
+unsupported ChinaDomain full:status.alibabacloud.com
+unsupported ChinaDomain full:storage.moegirl.org.cn
+unsupported ChinaDomain full:study.163.com
+unsupported ChinaDomain full:time.amazonaws.cn
+unsupported ChinaDomain full:time.izatcloud.net
+unsupported ChinaDomain full:time.xtracloud.net
+unsupported ChinaDomain full:wlog.kuaishou.com
+unsupported ChinaDomain full:xtratime.qcomgeo2.com
+unsupported ChinaDomain full:ykimg.alicdn.com
+unsupported ChinaDomain regexp:.+\.awsdns-cn-[0-9][0-9]\.(biz|com|net|top)$
+unsupported ChinaDomain regexp:.+\.awsdns-cn-[0-9][a-e0-9]\.cn$
+unsupported ChinaDomain regexp:^.+-mihayo\.akamaized\.net$
+unsupported Gaming full:a4e8s8k3.map2.ssl.hwcdn.net
+unsupported Gaming full:alibaba.cdn.steampipe.steamcontent.com
+unsupported Gaming full:f3b7q2p3.ssl.hwcdn.net
+unsupported Gaming full:lv.queniujq.cn
+unsupported Gaming full:prodforza.blob.core.windows.net
+unsupported Gaming full:steambroadcast.akamaized.net
+unsupported Gaming full:steamcdn-a.akamaihd.net
+unsupported Gaming full:steamcloudsweden.blob.core.windows.net
+unsupported Gaming full:steamcommunity-a.akamaihd.net
+unsupported Gaming full:steamcommunity-a.akamaihd.net.edgesuite.net
+unsupported Gaming full:steammobile.akamaized.net
+unsupported Gaming full:steampipe-kr.akamaized.net
+unsupported Gaming full:steampipe-partner.akamaized.net
+unsupported Gaming full:steampipe.akamaized.net
+unsupported Gaming full:steamstore-a.akamaihd.net
+unsupported Gaming full:steamugcquincy.blob.core.windows.net
+unsupported Gaming full:steamusercontent-a.akamaihd.net
+unsupported Gaming full:steamuserimages-a.akamaihd.net
+unsupported Gaming full:steamvideo-a.akamaihd.net
+unsupported Gaming full:xz.pphimalayanrt.com
+unsupported Meta full:developers.facebook.com
+unsupported Meta full:fbcdn-a.akamaihd.net
+unsupported Reject full:1l-hit.mail.ru
+unsupported Reject full:1l-hit.vkplay.ru
+unsupported Reject full:ad-channel.diwodiwo.xyz
+unsupported Reject full:ad-display.diwodiwo.xyz
+unsupported Reject full:ad.ozone.ru
+unsupported Reject full:ad4.mail.ru
+unsupported Reject full:adblogger.vk.com
+unsupported Reject full:adblogger.vk.ru
+unsupported Reject full:adeventtracker.spotify.com
+unsupported Reject full:adfstat.yandex.ru
+unsupported Reject full:ads-gate.wildberries.ru
+unsupported Reject full:ads-img.mozilla.org
+unsupported Reject full:ads-integration.rustore.ru
+unsupported Reject full:ads-media.wildberries.ru
+unsupported Reject full:ads.dahlmessenger.com
+unsupported Reject full:ads.icq.com
+unsupported Reject full:ads.mozilla.org
+unsupported Reject full:ads.rustore.ru
+unsupported Reject full:ads.vk.com
+unsupported Reject full:ads.vk.ru
+unsupported Reject full:ads.wildberries.ru
+unsupported Reject full:ads.x5.ru
+unsupported Reject full:ads.x5media.ru
+unsupported Reject full:ads.yandex.com
+unsupported Reject full:ads.yango.com
+unsupported Reject full:ads3-normal-hl.zijieapi.com
+unsupported Reject full:ads3-normal.zijieapi.com
+unsupported Reject full:ads5-normal-hl.zijieapi.com
+unsupported Reject full:ads5-normal.zijieapi.com
+unsupported Reject full:adsapp.dahlmessenger.com
+unsupported Reject full:adsapp.stage.telega.info
+unsupported Reject full:adsapp.telega.info
+unsupported Reject full:adsdk.yandex.ru
+unsupported Reject full:adstudio-assets.scdn.co
+unsupported Reject full:adv.ozon.ru
+unsupported Reject full:adv.rustore.ru
+unsupported Reject full:adv.vk.ru
+unsupported Reject full:advert-api-sandbox.wb.ru
+unsupported Reject full:advert-api-sandbox.wildberries.ru
+unsupported Reject full:advert-api.wb.ru
+unsupported Reject full:advert-api.wildberries.ru
+unsupported Reject full:advert-media-api.wb.ru
+unsupported Reject full:advert-media-api.wildberries.ru
+unsupported Reject full:advk.vk.ru
+unsupported Reject full:agency-adv.ozon.ru
+unsupported Reject full:alt-r.my.com
+unsupported Reject full:amc.yandex.ru
+unsupported Reject full:an.mail.ru
+unsupported Reject full:analytics-adv.ozon.ru
+unsupported Reject full:analytics-stage.wildberries.ru
+unsupported Reject full:analytics.google.com
+unsupported Reject full:analytics.mobile.yandex.net
+unsupported Reject full:analytics.vk.ru
+unsupported Reject full:analytics.wildberries.ru
+unsupported Reject full:api-eu.carrotquest.app
+unsupported Reject full:api-eu.carrotquest.io
+unsupported Reject full:api-js.mindbox.ru
+unsupported Reject full:api-ru.carrotquest.app
+unsupported Reject full:api-ru.carrotquest.io
+unsupported Reject full:api-ru.mindbox.cloud
+unsupported Reject full:api-secure.carrotquest.app
+unsupported Reject full:api-secure.carrottrack.app
+unsupported Reject full:api-staging.mindbox.ru
+unsupported Reject full:api.carrotquest.app
+unsupported Reject full:api.carrotquest.io
+unsupported Reject full:api.carrottrack.app
+unsupported Reject full:api.dashly.app
+unsupported Reject full:api.dashlytrack.app
+unsupported Reject full:api.mindbox.cloud
+unsupported Reject full:api.mindbox.ru
+unsupported Reject full:apilog-web.acfun.cn
+unsupported Reject full:b2.mail.ru
+unsupported Reject full:beginners-adv.ozon.ru
+unsupported Reject full:bloodhound.spotify.com
+unsupported Reject full:browser-intake-datadoghq.com
+unsupported Reject full:bs.mail.ru
+unsupported Reject full:clck.yandex.com
+unsupported Reject full:clck.yandex.net
+unsupported Reject full:clck.yango.com
+unsupported Reject full:click.rustore.ru
+unsupported Reject full:disney.my.sentry.io
+unsupported Reject full:error-tracking.megamarket.tech
+unsupported Reject full:google-analytics-suite.ozon.ru
+unsupported Reject full:informer.yandex.ru
+unsupported Reject full:log-sdk.gifshow.com
+unsupported Reject full:log.strm.yandex.ru
+unsupported Reject full:log3-applog-hl.fqnovel.com
+unsupported Reject full:log3-applog.fqnovel.com
+unsupported Reject full:log5-applog-hl.fqnovel.com
+unsupported Reject full:log5-applog.fqnovel.com
+unsupported Reject full:logs.ads.vungle.com
+unsupported Reject full:loyalnost-adv.ozon.ru
+unsupported Reject full:marketing-info.wildberries.ru
+unsupported Reject full:marketplace-sentry.wb.ru
+unsupported Reject full:mc.yandex.com
+unsupported Reject full:mc.yandex.net
+unsupported Reject full:mc.yango.com
+unsupported Reject full:metrics.21-school.ru
+unsupported Reject full:metrika.kontur.ru
+unsupported Reject full:new-adv.ozon.ru
+unsupported Reject full:o207216.ingest.sentry.io
+unsupported Reject full:o207216.ingest.us.sentry.io
+unsupported Reject full:o33249.ingest.sentry.io
+unsupported Reject full:o33249.ingest.us.sentry.io
+unsupported Reject full:o4504926511693824.ingest.sentry.io
+unsupported Reject full:openai.qualtrics.com
+unsupported Reject full:p3-ad-sign.byteimg.com
+unsupported Reject full:p6-ad-sign.byteimg.com
+unsupported Reject full:p9-ad-sign.byteimg.com
+unsupported Reject full:pixel.rustore.ru
+unsupported Reject full:pixel.yandex.com
+unsupported Reject full:prodvizhenie-adv.ozon.ru
+unsupported Reject full:questions-adv.ozon.ru
+unsupported Reject full:r0.mail.ru
+unsupported Reject full:r0.mradx.net
+unsupported Reject full:r1.mail.ru
+unsupported Reject full:reklama.mail.ru
+unsupported Reject full:report.ap.yandex-net.ru
+unsupported Reject full:rs.mail.ru
+unsupported Reject full:rtlog3-applog-hl.fqnovel.com
+unsupported Reject full:rtlog3-applog.fqnovel.com
+unsupported Reject full:rtlog5-applog-hl.fqnovel.com
+unsupported Reject full:rtlog5-applog.fqnovel.com
+unsupported Reject full:sentry-ng.g.smailru.net
+unsupported Reject full:sentry.dev-my.com
+unsupported Reject full:sentry.dev-my.games
+unsupported Reject full:sentry.hetzner.company
+unsupported Reject full:sentry.iptv.rt.ru
+unsupported Reject full:sentry.kontur.host
+unsupported Reject full:sentry.mindbox.ru
+unsupported Reject full:sentry.ozon.ru
+unsupported Reject full:sentry.popmechanic.ru
+unsupported Reject full:sentry.rustore.ru
+unsupported Reject full:sentry.sberauto.com
+unsupported Reject full:sentry.viqeo.tv
+unsupported Reject full:sentry.wb.ru
+unsupported Reject full:sentry.x5.ru
+unsupported Reject full:srch-telemeter10.g.smailru.net
+unsupported Reject full:stacks.vk-portal.net
+unsupported Reject full:stats.avito.ru
+unsupported Reject full:stats.dahlmessenger.com
+unsupported Reject full:stats.dev.telega.info
+unsupported Reject full:stats.rustore.ru
+unsupported Reject full:stats.telega.info
+unsupported Reject full:stats.vk-portal.net
+unsupported Reject full:t.mail.ru
+unsupported Reject full:target.vk.com
+unsupported Reject full:top-staging.mail.ru
+unsupported Reject full:tracing-http.megamarket.tech
+unsupported Reject full:visor.sberbank.ru
+unsupported Reject full:web-analytics.wildberries.ru
+unsupported Reject full:whiteline.mail.ru
+unsupported Reject full:wlog.kuaishou.com
+unsupported Reject full:xapi.ozon.by
+unsupported Reject full:xapi.ozon.com
+unsupported Reject full:xapi.ozon.com.by
+unsupported Reject full:xapi.ozon.com.kz
+unsupported Reject full:xapi.ozon.kz
+unsupported Reject full:xapi.ozon.ru
+unsupported Reject full:xapi.ozonru.me
+unsupported Reject full:xray.mail.ru
+unsupported Reject regexp:^speed\.(coe|open)\.ad\.[a-z]{2,6}\.prod\.hosts\.ooklaserver\.net$
+unsupported Streaming full:adeventtracker.spotify.com
+unsupported Streaming full:adstudio-assets.scdn.co
+unsupported Streaming full:audio-ak-spotify-com.akamaized.net
+unsupported Streaming full:audio4-ak-spotify-com.akamaized.net
+unsupported Streaming full:bloodhound.spotify.com
+unsupported Streaming full:cdn-spotify-experiments.conductrics.com
+unsupported Streaming full:disney.my.sentry.io
+unsupported Streaming full:disneyplus.com.ssl.sc.omtrdc.net
+unsupported Streaming full:espn.api.edge.bamgrid.com
+unsupported Streaming full:espn.hb.omtrdc.net
+unsupported Streaming full:espndotcom.tt.omtrdc.net
+unsupported Streaming full:heads-ak-spotify-com.akamaized.net
+unsupported Streaming full:heads4-ak-spotify-com.akamaized.net
+unsupported Streaming full:hulu.playback.edge.bamgrid.com
+unsupported Streaming full:spotify.map.fastly.net
+unsupported Streaming full:spotify.map.fastlylb.net
+unsupported Streaming full:yt3.googleusercontent.com
+unsupported Streaming regexp:(^|\.)apiproxy-device-prod-nlb-.+\.amazonaws\.com$
+unsupported Streaming regexp:(^|\.)apiproxy-website-nlb-prod-.+\.amazonaws\.com$
+unsupported Streaming regexp:(^|\.)dualstack\.apiproxy-.+\.amazonaws\.com$
+unsupported Streaming regexp:(^|\.)dualstack\.ichnaea-web-.+\.amazonaws\.com$
+unsupported Streaming regexp:^hses[1-7]?\.akamaized\.net$

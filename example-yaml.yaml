@@ -1,0 +1,85 @@
+{
+  "rule-providers": {
+    "AI-domain": {
+      "type": "file",
+      "behavior": "domain",
+      "format": "yaml",
+      "path": "./mihomo/AI-domain.yaml"
+    },
+    "Meta-domain": {
+      "type": "file",
+      "behavior": "domain",
+      "format": "yaml",
+      "path": "./mihomo/Meta-domain.yaml"
+    },
+    "Telegram-domain": {
+      "type": "file",
+      "behavior": "domain",
+      "format": "yaml",
+      "path": "./mihomo/Telegram-domain.yaml"
+    },
+    "Streaming-domain": {
+      "type": "file",
+      "behavior": "domain",
+      "format": "yaml",
+      "path": "./mihomo/Streaming-domain.yaml"
+    },
+    "Gaming-domain": {
+      "type": "file",
+      "behavior": "domain",
+      "format": "yaml",
+      "path": "./mihomo/Gaming-domain.yaml"
+    },
+    "Protect-domain": {
+      "type": "file",
+      "behavior": "domain",
+      "format": "yaml",
+      "path": "./mihomo/Protect-domain.yaml"
+    },
+    "Reject-domain": {
+      "type": "file",
+      "behavior": "domain",
+      "format": "yaml",
+      "path": "./mihomo/Reject-domain.yaml"
+    },
+    "ChinaDomain-domain": {
+      "type": "file",
+      "behavior": "domain",
+      "format": "yaml",
+      "path": "./mihomo/ChinaDomain-domain.yaml"
+    },
+    "Meta-ipcidr": {
+      "type": "file",
+      "behavior": "ipcidr",
+      "format": "yaml",
+      "path": "./mihomo/Meta-ipcidr.yaml"
+    },
+    "Telegram-ipcidr": {
+      "type": "file",
+      "behavior": "ipcidr",
+      "format": "yaml",
+      "path": "./mihomo/Telegram-ipcidr.yaml"
+    },
+    "ChinaIP-ipcidr": {
+      "type": "file",
+      "behavior": "ipcidr",
+      "format": "yaml",
+      "path": "./mihomo/ChinaIP-ipcidr.yaml"
+    }
+  },
+  "rules": [
+    "DOMAIN,google.com,🚀 默认",
+    "RULE-SET,AI-domain,🤖 AI",
+    "RULE-SET,Meta-domain,🤖 AI",
+    "RULE-SET,Telegram-domain,📲 Telegram",
+    "RULE-SET,Streaming-domain,🎬 流媒体",
+    "RULE-SET,Gaming-domain,🎮 游戏",
+    "RULE-SET,Protect-domain,🚀 默认",
+    "RULE-SET,Reject-domain,REJECT",
+    "RULE-SET,ChinaDomain-domain,DIRECT",
+    "RULE-SET,Meta-ipcidr,🤖 AI,no-resolve",
+    "RULE-SET,Telegram-ipcidr,📲 Telegram,no-resolve",
+    "RULE-SET,ChinaIP-ipcidr,DIRECT,no-resolve",
+    "MATCH,🚀 默认"
+  ]
+}
