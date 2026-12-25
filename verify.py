@@ -23,6 +23,14 @@ for group in groups:
                 )
     rows = (out / f"anywhere/{group}.arrs").read_text().splitlines()
     check(rows[1] == "name = " + group, group)
+    if group == "ChinaDomain":
+        second = (out / "anywhere/ChinaDomain-2.arrs").read_text().splitlines()
+        check(
+            second[1] == "name = ChinaDomain-2"
+            and max(len(rows), len(second)) <= 100002,
+            group,
+        )
+        rows += second[2:]
     arr = [
         (("ipv4", "ipv6", "suffix", "keyword")[int(c)], x)
         for c, x in (r.split(", ", 1) for r in rows[2:])

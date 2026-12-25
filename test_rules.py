@@ -55,3 +55,21 @@ class Routing(unittest.TestCase):
         t = b.resolve()
         self.assertEqual(t, {"muse.ai": "Meta"})
         self.assertIsNone(b.hit("notmuse.ai", t))
+
+    def test_public_services(self):
+        for d in [
+            "foo.githubusercontent.com",
+            "api.openai.com",
+            "foo.workers.dev",
+            "youtube.com",
+            "gemini.google.com",
+        ]:
+            self.put("ChinaDomain", d)
+        self.assertFalse(b.resolve())
+
+    def test_nested_ad(self):
+        self.put("ChinaDomain", "baidustatic.com")
+        self.put("Reject", "cpro.baidustatic.com")
+        t = b.resolve()
+        self.assertEqual(t[b.hit("cpro.baidustatic.com", t)], "Reject")
+        self.assertEqual(t[b.hit("image.baidustatic.com", t)], "ChinaDomain")

@@ -69,6 +69,134 @@ families = {
 }
 
 
+# Every new advertising host must be present in anti-AD and one other
+# aggregator. Lite already consumes AWAvenue; their votes are not independent.
+sensitive = re.compile(
+    r"(login|oauth|passport|captcha|payment|wallet|verify|download|update|bank|security|push|auth|qrcode|weixin|wechat|alipay|unionpay|safebrowsing|riskcontrol|safecenter|bootcdn|bootcss|baidustatic|publicsuffix|jsdelivr)"
+)
+adlabel = re.compile(
+    r"(^|[.-])(ad|ads|adx|adservice|adserver|adlog|adtrack|adpush|adstat|adapi|admob|adnet|advert|advertising|advertisement|analytics|telemetry|tracking|tracker|clicktrack|appsflyer|beacon|doubleclick|umeng|tanx|mobads|gdt|admaster|adsdk|adsystem|adunion|adview|adclick|adtech|adsmind|adstatic|appads|adimg|adshow|admedia|adcdn|adn|adxlog)([0-9]*[.-]|$)"
+)
+pcdn = {"pcdn.xmcdn.com", "pcdn.yximgs.com", "tpa-hcdn.iqiyi.com"}
+protected = "github.io githubassets.com github.dev jsdelivr.net google.cn googleapis.cn youtube-nocookie.com ytimg.com ggpht.com gmail.com android.com gvt1.com openai.org oaistatic.com oaiusercontent.com bing.com microsoft.com apple.com icloud.com office.com azure.com office.net windows.net aws.amazon.com amazonaws.com fastly.net akamaihd.net cloudflare.com cloudflare.net netlify.app vercel.app".split()
+
+
+def enrich():
+    def lines(key):
+        return (cache / key).read_text().splitlines()
+
+    public = {
+        x.encode("idna").decode() for x in lines("psl") if x and not x.startswith("//")
+    }
+    check(
+        len(public) > 9000 and {"cn", "com.cn", "github.io", "co.uk"} <= public,
+        "public suffix reference",
+    )
+
+    def unsafe(x):
+        return "." not in x or x in public or "*." + x.split(".", 1)[1] in public
+
+    cn = rules["ChinaDomain", "suffix"]
+    core_cn.update(cn)
+    foreign = set()
+    for raw, tags in expand("geolocation-!cn"):
+        if "@cn" in tags or raw.startswith(("keyword:", "regexp:")):
+            continue
+        root = raw.removeprefix("domain:").removeprefix("full:")
+        if "." in root:
+            foreign.add(root)
+    foreign_parents = {p for x in foreign for p in parents(x)}
+    accelerated = set()
+    for row in lines("accelerated"):
+        row = clean(row)
+        if not row:
+            continue
+        m = re.fullmatch(r"server=/([a-z0-9.-]+)/[0-9.]+", row)
+        check(m, row)
+        x = m[1]
+        if re.search(
+            r"(chatgpt|openai|claude|google|youtube|whatsapp|github|facebook|instagram|telegram|jsdelivr)",
+            x,
+        ):
+            audit.add("hold brand " + x)
+            continue
+        if (
+            unsafe(x)
+            or hit(x, protected + guard)
+            or hit(x, foreign)
+            or x in foreign_parents
+        ):
+            audit.add("hold accelerated " + x)
+            continue
+        accelerated.add(domain(x))
+    check(90000 <= len(accelerated) < 160000, "accelerated source size")
+    cn.update(accelerated)
+    for x in cn.copy():
+        if (unsafe(x) and x not in {"edu.cn", "gov.cn", "mil.cn"}) or hit(
+            x, guard + protected
+        ):
+            cn.remove(x)
+            audit.add("hold direct " + x)
+    anti = lines("anti")
+    lite = lines("lite")
+    awa = lines("awa")
+
+    def checked(rows, marker, comment):
+        data = {
+            x.strip().lower() for x in rows if x.strip() and not x.startswith(comment)
+        }
+        total = next(int(x[len(marker) :]) for x in rows if x.startswith(marker))
+        check(
+            sum(1 for x in rows if x.strip() and not x.startswith(comment)) == total,
+            (marker, len(data), total),
+        )
+        return data
+
+    anti = checked(anti, "#TOTAL_LINES=", "#")
+    lite = checked(lite, "! Blocked domains:", "!")
+    awa = checked(awa, "!Total lines:", "!")
+    awa = {x[2:-1] for x in awa if re.fullmatch(r"\|\|[a-z0-9.-]+\^", x)}
+    check(
+        len(anti) > 70000 and len(awa) > 600 and len(lite) > 3500,
+        "truncated ad sources",
+    )
+    light = lines("light")
+    check(not any(x.startswith("@@") for x in light), "review new exceptions")
+    records = checked(
+        [x for x in light if not x.startswith("[")], "! Number of entries:", "!"
+    )
+    light = {x[2:-1] for x in records if re.fullmatch(r"\|\|[a-z0-9.-]+\^", x)}
+    check(len(light) > 70000, "truncated Light")
+    candidates = anti & (lite | awa | light)
+    existing = rules["Reject", "suffix"]
+    cn_parents = {p for x in cn for p in parents(x)}
+    for x in sorted(candidates):
+        if x in existing:
+            continue
+        if (
+            unsafe(x)
+            or sensitive.search(x)
+            or hit(x, guard + protected)
+            or x in cn_parents
+        ):
+            audit.add("hold risk " + x)
+            continue
+        signal = adlabel.search(x) or re.search(
+            r"(^|[.-])(adreq|adload|adtrack|adks|adstextview|addata|adsconfig|adstats|admgr|adpush|adsrv|adserv|adreport|appsflyersdk|applog|appmeasurement|logreport|umengacs|umengjmacs|applovin|growingio|bugly|splashad|commercial|clicktrack|gdtimg|trace|metrics|analysis|tracing|crashreport|statistic|statistics|datacollection|adsmogo|adsp|adslot|adunion|adsense|adchoice|admob|mobads|adsdata)([0-9]*[.-]|$)",
+            x,
+        )
+        if x not in pcdn and not signal:
+            if x in lite or x in awa:
+                audit.add("hold ambiguous " + x)
+            continue
+        existing.add(domain(x))
+    check(pcdn <= existing, "check PCDN sources")
+    print("eligible CN", len(accelerated), "ad corroboration", len(candidates))
+
+
+core_cn = set()
+
+
 def load():
     global files
     with tarfile.open(cache / "dlc") as tar:
@@ -105,6 +233,7 @@ def load():
                     audit.add(f"review Streaming {x}")
                     continue
                 rules[g2, "suffix"].add(domain(x))
+    enrich()
     for key, g in [
         ("official", "Telegram"),
         ("facebook", "Meta"),
@@ -167,6 +296,7 @@ guard = "google.com googleapis.com googleusercontent.com gstatic.com youtube.com
 def resolve():
     taken = {}
     ancestors = set()
+    non_ad = set()
     for g in (
         "AI",
         "Meta",
@@ -185,7 +315,7 @@ def resolve():
                 and x in ancestors
                 and not p
                 and not hit(x, guard)
-                and all(v == "Reject" for d, v in taken.items() if d.endswith("." + x))
+                and x not in non_ad
             ):
                 audit.add("exception Reject before ChinaDomain " + x)
                 ancestors.discard(x)
@@ -210,6 +340,8 @@ def resolve():
             else:
                 taken[x] = g
                 ancestors.update(parents(x))
+                if g != "Reject":
+                    non_ad.update(parents(x))
     for k in ["ipv4", "ipv6"]:
         nets = []
         for g in groups:
@@ -271,6 +403,18 @@ def validate(taken):
             check(
                 any(x in ip.ip_network(y) for y in rules[g, "ipv" + str(x.version)]), x
             )
+    for (
+        x
+    ) in "baidustatic.com bootcdn.cn bootcss.com www.12306.cn login.taobao.com mapi.m.jd.com api.github.com weixin.qq.com alipay.com api.mch.weixin.qq.com fastly.jsdelivr.net graph.instagram.com".split():
+        check(not hit(x, rules["Reject", "suffix"]), x)
+    for (
+        x
+    ) in "dl.steam.clngaa.com client-update.queniuqe.com bootcdn.cn baidustatic.com bootcss.com".split():
+        check(taken.get(hit(x, taken)) == "ChinaDomain", x)
+    for x in pcdn:
+        check(taken.get(hit(x, taken)) == "Reject", x)
+    for x in guard + protected:
+        check(not hit(x, rules["ChinaDomain", "suffix"]), x)
     check(not hit("api.github.com", rules["AI", "suffix"]), "github")
     check(
         not any(
@@ -309,21 +453,32 @@ def emit():
                     providers["domain"].append("+." + x)
                 if code == 3:
                     providers["classical"].append("DOMAIN-KEYWORD," + x)
-        check(0 < len(rows) <= 100000, g)
+        check(rows, g)
         src = {
             "Meta": "v2fly/DLC + Loyalsoldier/geoip CC BY-SA 4.0",
             "Telegram": "v2fly/DLC + core.telegram.org",
             "ChinaIP": "gaoyifan/china-operator-ip",
             "Protect": "local policy",
+            "ChinaDomain": "V2Fly + felixonmars",
+            "Reject": "V2Fly + anti-AD + AWAvenue + 217heidai + HaGeZi (GPL-3.0)",
         }.get(g, "v2fly/DLC")
-        write(
-            f"anywhere/{g}.arrs",
-            [
-                f"# {lock['dlc'][1]} | {src} | overrides | {len(rows)}",
-                f"name = {g}",
-                *rows,
-            ],
-        )
+        parts = {g: []}
+        if g == "ChinaDomain":
+            parts["ChinaDomain-2"] = []
+        for row in rows:
+            x = row[3:]
+            second = g == "ChinaDomain" and x not in core_cn and x[0] in "nopqrstuvwxyz"
+            parts[g + "-2" if second else g].append(row)
+        for title, entries in parts.items():
+            check(0 < len(entries) <= 100000, title)
+            write(
+                f"anywhere/{title}.arrs",
+                [
+                    f"# {lock['dlc'][1]} | {src} | overrides | {len(entries)}",
+                    f"name = {title}",
+                    *entries,
+                ],
+            )
         for behavior, items in providers.items():
             stem = f"mihomo/{g}-{behavior}"
             write(
@@ -347,6 +502,10 @@ def emit():
     print(counts)
     base = P("previous/counts.json")
     old = json.loads((base if base.exists() else P("baseline.json")).read_text())
+    approved = json.loads(P("baseline.json").read_text())
+    if old.get("ChinaDomain.suffix") == 8105 and old.get("Reject.suffix") == 691:
+        for k in ("ChinaDomain.suffix", "Reject.suffix"):
+            old[k] = approved[k]
     for name, n in old.items():
         diff = abs(counts.get(name, 0) - n)
         if diff > n * 0.05:

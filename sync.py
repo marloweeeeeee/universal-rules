@@ -2,6 +2,16 @@ import os, datetime, hashlib, json, subprocess, sys, concurrent.futures
 from pathlib import Path
 
 sources = {
+    "light": ("hagezi/dns-blocklists", "main", "adblock/light.txt"),
+    "accelerated": (
+        "felixonmars/dnsmasq-china-list",
+        "master",
+        "accelerated-domains.china.conf",
+    ),
+    "lite": ("217heidai/adblockfilters", "dist", "adblockdomainlite.txt"),
+    "awa": ("TG-Twilight/AWAvenue-Ads-Rule", "main", "AWAvenue-Ads-Rule.txt"),
+    "anti": ("privacy-protection-tools/anti-AD", "master", "anti-ad-domains.txt"),
+    "psl": ("publicsuffix/list", "main", "public_suffix_list.dat"),
     "dlc": ("v2fly/domain-list-community", "master", ""),
     "facebook": ("Loyalsoldier/geoip", "release", "text/facebook.txt"),
     "telegram": ("Loyalsoldier/geoip", "release", "text/telegram.txt"),

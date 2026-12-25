@@ -2,6 +2,12 @@
 
 Anywhere 与 mihomo 共用的分流数据。节点只在客户端选择。每天北京时间 09:17 构建，全部检查通过才将同一提交原子推送至 dist 与 live。订阅使用 live，dist 用于对照审计。
 
+## 国内直连与去广告
+
+手机只要增强去广告，刷新原有 Reject 即可。国内长尾直连为可选增强，保留内置中国分流，额外启用 ChinaDomain 与 ChinaDomain-2 并都指定 DIRECT。两份合起来才是完整的自维护域名集。第一份包含原核心域名及部分新增域名，第二份按新增域名首字符分流。不要和其他完整国内列表重复订阅。已明确指定动作的内置服务仍优先。广告子域在同一自定义层按更具体后缀匹配。
+
+路由器继续引用一份 ChinaDomain-domain.mrs 和一份 ChinaIP-ipcidr.mrs。优先使用 MRS 节省设备空间。默认没有修改任何客户端设置。
+
 ## 订阅
 
 手机初次只添加 AI、Meta、Reject。前两项绑定同一住宅出口，拒绝集选 REJECT。保留内置国家分流、Telegram 和 YouTube 原选择。其余按需，勿同时叠加旧同类订阅。路由器使用对应策略组，两个格式选一个。
@@ -14,7 +20,7 @@ Anywhere 与 mihomo 共用的分流数据。节点只在客户端选择。每天
 |Streaming|[arrs](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/anywhere/Streaming.arrs)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Streaming-domain.yaml)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Streaming-domain.mrs)|流媒体|
 |Telegram|[arrs](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/anywhere/Telegram.arrs)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Telegram-domain.yaml) / [ipcidr](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Telegram-ipcidr.yaml)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Telegram-domain.mrs) / [ipcidr](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Telegram-ipcidr.mrs)|Telegram|
 |Gaming|[arrs](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/anywhere/Gaming.arrs)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Gaming-domain.yaml)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Gaming-domain.mrs)|游戏|
-|ChinaDomain|[arrs](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/anywhere/ChinaDomain.arrs)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/ChinaDomain-domain.yaml)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/ChinaDomain-domain.mrs)|DIRECT|
+|ChinaDomain|[第一份](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/anywhere/ChinaDomain.arrs) / [第二份](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/anywhere/ChinaDomain-2.arrs)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/ChinaDomain-domain.yaml)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/ChinaDomain-domain.mrs)|DIRECT|
 |ChinaIP|[arrs](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/anywhere/ChinaIP.arrs)|[ipcidr](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/ChinaIP-ipcidr.yaml)|[ipcidr](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/ChinaIP-ipcidr.mrs)|DIRECT|
 |Protect|[arrs](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/anywhere/Protect.arrs)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Protect-domain.yaml)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Protect-domain.mrs)|默认|
 
