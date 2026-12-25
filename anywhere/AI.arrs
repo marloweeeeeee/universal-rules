@@ -1,15 +1,20 @@
-# 2026-12-25T14:48:03Z | v2fly/DLC | overrides | 82
+# 2026-12-25T14:51:58Z | v2fly/DLC | overrides | 89
 name = AI
 2, ai.dev
 2, ai.google.dev
 2, ai.studio
+2, aicode.googleapis.com
+2, aida.googleapis.com
+2, aisandbox-pa.googleapis.com
 2, aistudio.google.com
 2, ant.dev
 2, anthropic.com
 2, anthropic.team
+2, antigravity-pa.googleapis.com
 2, antigravity-unleash.goog
 2, antigravity.google
 2, antigravity.google.com
+2, antigravity.googleapis.com
 2, antspace.dev
 2, bard.google.com
 2, chat.com
@@ -60,8 +65,10 @@ name = AI
 2, makersuite.google.com
 2, notebook.google
 2, notebook.google.com
+2, notebooklm-pa.googleapis.com
 2, notebooklm.google
 2, notebooklm.google.com
+2, notebooklm.googleapis.com
 2, oaistatic.com
 2, oaistatsig.com
 2, oaiusercontent.com

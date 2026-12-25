@@ -1,0 +1,107 @@
+{
+  "rule-providers": {
+    "AI-domain": {
+      "type": "http",
+      "behavior": "domain",
+      "format": "mrs",
+      "path": "./mihomo/AI-domain.mrs",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/AI-domain.mrs"
+    },
+    "Meta-domain": {
+      "type": "http",
+      "behavior": "domain",
+      "format": "mrs",
+      "path": "./mihomo/Meta-domain.mrs",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/Meta-domain.mrs"
+    },
+    "Telegram-domain": {
+      "type": "http",
+      "behavior": "domain",
+      "format": "mrs",
+      "path": "./mihomo/Telegram-domain.mrs",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/Telegram-domain.mrs"
+    },
+    "Streaming-domain": {
+      "type": "http",
+      "behavior": "domain",
+      "format": "mrs",
+      "path": "./mihomo/Streaming-domain.mrs",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/Streaming-domain.mrs"
+    },
+    "Gaming-domain": {
+      "type": "http",
+      "behavior": "domain",
+      "format": "mrs",
+      "path": "./mihomo/Gaming-domain.mrs",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/Gaming-domain.mrs"
+    },
+    "Protect-domain": {
+      "type": "http",
+      "behavior": "domain",
+      "format": "mrs",
+      "path": "./mihomo/Protect-domain.mrs",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/Protect-domain.mrs"
+    },
+    "Reject-domain": {
+      "type": "http",
+      "behavior": "domain",
+      "format": "mrs",
+      "path": "./mihomo/Reject-domain.mrs",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/Reject-domain.mrs"
+    },
+    "ChinaDomain-domain": {
+      "type": "http",
+      "behavior": "domain",
+      "format": "mrs",
+      "path": "./mihomo/ChinaDomain-domain.mrs",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/ChinaDomain-domain.mrs"
+    },
+    "Meta-ipcidr": {
+      "type": "http",
+      "behavior": "ipcidr",
+      "format": "mrs",
+      "path": "./mihomo/Meta-ipcidr.mrs",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/Meta-ipcidr.mrs"
+    },
+    "Telegram-ipcidr": {
+      "type": "http",
+      "behavior": "ipcidr",
+      "format": "mrs",
+      "path": "./mihomo/Telegram-ipcidr.mrs",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/Telegram-ipcidr.mrs"
+    },
+    "ChinaIP-ipcidr": {
+      "type": "http",
+      "behavior": "ipcidr",
+      "format": "mrs",
+      "path": "./mihomo/ChinaIP-ipcidr.mrs",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/mihomo/ChinaIP-ipcidr.mrs"
+    }
+  },
+  "rules": [
+    "DOMAIN,google.com,🚀 默认",
+    "RULE-SET,AI-domain,🤖 AI",
+    "RULE-SET,Meta-domain,🤖 AI",
+    "RULE-SET,Telegram-domain,📲 Telegram",
+    "RULE-SET,Streaming-domain,🎬 流媒体",
+    "RULE-SET,Gaming-domain,🎮 游戏",
+    "RULE-SET,Protect-domain,🚀 默认",
+    "RULE-SET,Reject-domain,REJECT",
+    "RULE-SET,ChinaDomain-domain,DIRECT",
+    "RULE-SET,Meta-ipcidr,🤖 AI,no-resolve",
+    "RULE-SET,Telegram-ipcidr,📲 Telegram,no-resolve",
+    "RULE-SET,ChinaIP-ipcidr,DIRECT,no-resolve",
+    "MATCH,🚀 默认"
+  ]
+}
