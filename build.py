@@ -347,19 +347,6 @@ def emit():
     print(counts)
     base = P("previous/counts.json")
     old = json.loads((base if base.exists() else P("baseline.json")).read_text())
-    # Reviewed one-time transition from brand lists to operational services.
-    if (
-        old.get("Meta.suffix"),
-        old.get("Gaming.suffix"),
-        old.get("Streaming.suffix"),
-    ) == (554, 182, 434):
-        old.update(
-            {
-                k: v
-                for k, v in json.loads(P("baseline.json").read_text()).items()
-                if k in ("Meta.suffix", "Gaming.suffix", "Streaming.suffix")
-            }
-        )
     for name, n in old.items():
         diff = abs(counts.get(name, 0) - n)
         if diff > n * 0.05:
@@ -417,7 +404,7 @@ def config(cmds, core):
                 info,
                 type="http",
                 interval=86400,
-                url="https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@dist/"
+                url="https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/"
                 + info["path"][2:],
             )
         write(

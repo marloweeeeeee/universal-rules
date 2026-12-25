@@ -62,4 +62,4 @@ jobs:
           git add .
           if git diff --cached --quiet -- text mihomo licenses NOTICE.md remote-mrs.yaml remote-yaml.yaml example-mrs.yaml example-yaml.yaml; then exit 0; fi
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Sync rules from $GITHUB_SHA"
-          git push origin HEAD:dist
+          git push --atomic origin HEAD:dist HEAD:refs/heads/live
