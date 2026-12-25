@@ -6,7 +6,7 @@
       "format": "mrs",
       "path": "./mihomo/AI-domain.mrs",
       "interval": 86400,
-      "url": "https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/AI-domain.mrs"
+      "url": "https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/AI-domain.mrs"
     },
     "Meta-domain": {
       "type": "http",
@@ -14,7 +14,7 @@
       "format": "mrs",
       "path": "./mihomo/Meta-domain.mrs",
       "interval": 86400,
-      "url": "https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Meta-domain.mrs"
+      "url": "https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Meta-domain.mrs"
     },
     "Telegram-domain": {
       "type": "http",
@@ -22,7 +22,7 @@
       "format": "mrs",
       "path": "./mihomo/Telegram-domain.mrs",
       "interval": 86400,
-      "url": "https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Telegram-domain.mrs"
+      "url": "https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Telegram-domain.mrs"
     },
     "Streaming-domain": {
       "type": "http",
@@ -30,7 +30,7 @@
       "format": "mrs",
       "path": "./mihomo/Streaming-domain.mrs",
       "interval": 86400,
-      "url": "https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Streaming-domain.mrs"
+      "url": "https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Streaming-domain.mrs"
     },
     "Gaming-domain": {
       "type": "http",
@@ -38,7 +38,7 @@
       "format": "mrs",
       "path": "./mihomo/Gaming-domain.mrs",
       "interval": 86400,
-      "url": "https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Gaming-domain.mrs"
+      "url": "https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Gaming-domain.mrs"
     },
     "Protect-domain": {
       "type": "http",
@@ -46,7 +46,7 @@
       "format": "mrs",
       "path": "./mihomo/Protect-domain.mrs",
       "interval": 86400,
-      "url": "https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Protect-domain.mrs"
+      "url": "https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Protect-domain.mrs"
     },
     "Reject-domain": {
       "type": "http",
@@ -54,7 +54,7 @@
       "format": "mrs",
       "path": "./mihomo/Reject-domain.mrs",
       "interval": 86400,
-      "url": "https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Reject-domain.mrs"
+      "url": "https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Reject-domain.mrs"
     },
     "ChinaDomain-domain": {
       "type": "http",
@@ -62,7 +62,15 @@
       "format": "mrs",
       "path": "./mihomo/ChinaDomain-domain.mrs",
       "interval": 86400,
-      "url": "https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/ChinaDomain-domain.mrs"
+      "url": "https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/ChinaDomain-domain.mrs"
+    },
+    "AI-ipcidr": {
+      "type": "http",
+      "behavior": "ipcidr",
+      "format": "mrs",
+      "path": "./mihomo/AI-ipcidr.mrs",
+      "interval": 86400,
+      "url": "https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/AI-ipcidr.mrs"
     },
     "Meta-ipcidr": {
       "type": "http",
@@ -70,7 +78,7 @@
       "format": "mrs",
       "path": "./mihomo/Meta-ipcidr.mrs",
       "interval": 86400,
-      "url": "https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Meta-ipcidr.mrs"
+      "url": "https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Meta-ipcidr.mrs"
     },
     "Telegram-ipcidr": {
       "type": "http",
@@ -78,7 +86,7 @@
       "format": "mrs",
       "path": "./mihomo/Telegram-ipcidr.mrs",
       "interval": 86400,
-      "url": "https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Telegram-ipcidr.mrs"
+      "url": "https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Telegram-ipcidr.mrs"
     },
     "ChinaIP-ipcidr": {
       "type": "http",
@@ -86,7 +94,7 @@
       "format": "mrs",
       "path": "./mihomo/ChinaIP-ipcidr.mrs",
       "interval": 86400,
-      "url": "https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/ChinaIP-ipcidr.mrs"
+      "url": "https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/ChinaIP-ipcidr.mrs"
     }
   },
   "rules": [
@@ -107,6 +115,8 @@
     "DOMAIN-SUFFIX,googleusercontent.com,🚀 默认",
     "DOMAIN-SUFFIX,gstatic.com,🚀 默认",
     "RULE-SET,ChinaDomain-domain,DIRECT",
+    "AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,AI-ipcidr,no-resolve)),🤖 AI",
+    "AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,AI-ipcidr,no-resolve)),REJECT",
     "RULE-SET,Meta-ipcidr,🤖 AI,no-resolve",
     "RULE-SET,Meta-ipcidr,REJECT,no-resolve",
     "RULE-SET,Telegram-ipcidr,📲 Telegram,no-resolve",

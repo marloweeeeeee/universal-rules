@@ -322,25 +322,17 @@ drop Reject aax.amazon-adsystem.com Reject amazon-adsystem.com
 drop Reject ad.doubleclick.net Reject doubleclick.net
 drop Reject adclick.g.doubleclick.net Reject doubleclick.net
 drop Reject adserver.adtechus.com Reject adtechus.com
-drop Reject adtrack.e.kuaishou.com Reject e.kuaishou.com
-drop Reject adx.ads.oppomobile.com Reject ads.oppomobile.com
 drop Reject adxserver.ad.cmvideo.cn Reject ad.cmvideo.cn
 drop Reject analytics.facebook.com Meta facebook.com
 drop Reject android.bugly.qq.com Reject bugly.qq.com
 drop Reject banner.appsflyersdk.com Reject appsflyersdk.com
-drop Reject bdapi.ads.oppomobile.com Reject ads.oppomobile.com
 drop Reject c.gdt.qq.com Reject gdt.qq.com
 drop Reject c2.gdt.qq.com Reject gdt.qq.com
 drop Reject canvas-cdn.gdt.qq.com Reject gdt.qq.com
-drop Reject ck.ads.oppomobile.com Reject ads.oppomobile.com
 drop Reject d.applovin.com Reject applovin.com
-drop Reject data.ads.oppomobile.com Reject ads.oppomobile.com
 drop Reject de.ad.gameley.com Reject ad.gameley.com
-drop Reject diagnosis.ad.xiaomi.com Reject ad.xiaomi.com
-drop Reject e.ad.xiaomi.com Reject ad.xiaomi.com
 drop Reject fls.doubleclick.net Reject doubleclick.net
 drop Reject g.doubleclick.net Reject doubleclick.net
-drop Reject globalapi.ad.xiaomi.com Reject ad.xiaomi.com
 drop Reject googleads.g.doubleclick-cn.net Reject doubleclick-cn.net
 drop Reject googleads.g.doubleclick.net Reject doubleclick.net
 drop Reject graph-fallback.instagram.com Meta instagram.com
@@ -351,7 +343,6 @@ drop Reject ii.gdt.qq.com Reject gdt.qq.com
 drop Reject ios.bugly.qq.com Reject bugly.qq.com
 drop Reject ipv4.gdt.qq.com Reject gdt.qq.com
 drop Reject jp.ad.gameley.com Reject ad.gameley.com
-drop Reject log.ad.xiaomi.com Reject ad.xiaomi.com
 drop Reject mads.amazon-adsystem.com Reject amazon-adsystem.com
 drop Reject mi.gdt.qq.com Reject gdt.qq.com
 drop Reject ms.applovin.com Reject applovin.com
@@ -367,15 +358,10 @@ drop Reject rpt.gdt.qq.com Reject gdt.qq.com
 drop Reject rt.applovin.com Reject applovin.com
 drop Reject s.amazon-adsystem.com Reject amazon-adsystem.com
 drop Reject sdkconfig.ad.intl.xiaomi.com Reject ad.intl.xiaomi.com
-drop Reject sdkconfig.ad.xiaomi.com Reject ad.xiaomi.com
 drop Reject securepubads.g.doubleclick.net Reject doubleclick.net
 drop Reject t.applovin.com Reject applovin.com
 drop Reject t.gdt.qq.com Reject gdt.qq.com
-drop Reject t.track.ad.xiaomi.com Reject ad.xiaomi.com
 drop Reject td.doubleclick.net Reject doubleclick.net
-drop Reject test.ad.xiaomi.com Reject ad.xiaomi.com
-drop Reject test.e.ad.xiaomi.com Reject ad.xiaomi.com
-drop Reject v.adx.hubcloud.com.cn Reject hubcloud.com.cn
 drop Reject v2.gdt.qq.com Reject gdt.qq.com
 drop Reject v2mi.gdt.qq.com Reject gdt.qq.com
 drop Reject v3.gdt.qq.com Reject gdt.qq.com
@@ -385,7 +371,31 @@ drop Reject wa.appsflyersdk.com Reject appsflyersdk.com
 drop Reject websdk.appsflyersdk.com Reject appsflyersdk.com
 drop Reject win.gdt.qq.com Reject gdt.qq.com
 drop Reject xc.gdt.qq.com Reject gdt.qq.com
-drop Reject zeus.ad.xiaomi.com Reject ad.xiaomi.com
+effective reject adstrategy.biz.weibo.com via biz.weibo.com
+effective reject afs.googlesyndication.com via googlesyndication.com
+effective reject click.googleanalytics.com via googleanalytics.com
+effective reject d.applvn.com via applvn.com
+effective reject iad.g.163.com via g.163.com
+effective reject iadctest.qwapi.com via qwapi.com
+effective reject lh3.googleadsserving.cn via googleadsserving.cn
+effective reject mobile.da.mgtv.com via da.mgtv.com
+effective reject ms.applvn.com via applvn.com
+effective reject ms4.applvn.com via applvn.com
+effective reject oth.eve.mdt.qq.com via mdt.qq.com
+effective reject oth.str.mdt.qq.com via mdt.qq.com
+effective reject p.s.360.cn via s.360.cn
+effective reject pagead2.googlesyndication.com via googlesyndication.com
+effective reject rt.applvn.com via applvn.com
+effective reject sdk.adx.adwangmai.com via adx.adwangmai.com
+effective reject static.ads-twitter.com via ads-twitter.com
+effective reject static.doubleclick.net via doubleclick.net
+effective reject t1.a.market.xiaomi.com via a.market.xiaomi.com
+effective reject t2.a.market.xiaomi.com via a.market.xiaomi.com
+effective reject t3.a.market.xiaomi.com via a.market.xiaomi.com
+effective reject tpc.googlesyndication-cn.com via googlesyndication-cn.com
+effective reject tpc.googlesyndication.com via googlesyndication.com
+effective reject v2.reachmax.cn via reachmax.cn
+effective reject wv.inner-active.mobi via inner-active.mobi
 exception Reject before ChinaDomain 10010.com
 exception Reject before ChinaDomain 126.net
 exception Reject before ChinaDomain 127.net
@@ -486,8 +496,6 @@ exception Reject before ChinaDomain kdnet.net
 exception Reject before ChinaDomain kglink.cn
 exception Reject before ChinaDomain kingsoft-office-service.com
 exception Reject before ChinaDomain ksapisrv.com
-exception Reject before ChinaDomain kuaishou.cn
-exception Reject before ChinaDomain kuaishou.com
 exception Reject before ChinaDomain kugou.com
 exception Reject before ChinaDomain kuwo.cn
 exception Reject before ChinaDomain leiniao.com
@@ -1470,7 +1478,6 @@ hold ambiguous fpb1.apple886.com
 hold ambiguous fpb1.jsq886.com
 hold ambiguous fpbbdx2.bmcx.com
 hold ambiguous free-cdn.oss-cn-shanghai.aliyuncs.com
-hold ambiguous frontend-perf-service.e.kuaishou.com
 hold ambiguous frp8r3le9c.com
 hold ambiguous fs-uc-nearme-com-cn.oss-cn-hangzhou.aliyuncs.com
 hold ambiguous ftwo-feedback.autohome.com.cn
@@ -2249,7 +2256,6 @@ hold ambiguous sdkinit.taobao.com
 hold ambiguous sdklog.uu.cc
 hold ambiguous sdklog.zhangyuyidong.cn
 hold ambiguous sdkoptedge.chinanetcenter.com
-hold ambiguous sdkreport.e.qq.com
 hold ambiguous sdksp.video.qq.com
 hold ambiguous sdktmp.hubcloud.com.cn
 hold ambiguous sdn.kugou.com
@@ -2433,7 +2439,6 @@ hold ambiguous ta7tfk0o2h.com
 hold ambiguous tad.suning.com
 hold ambiguous tagmanager.cn
 hold ambiguous takuad.com
-hold ambiguous tangram.e.qq.com
 hold ambiguous taou.cn
 hold ambiguous tapjoy.cn
 hold ambiguous tbm.snssdk.com
@@ -2770,7 +2775,9 @@ hold ambiguous zwlpdo.cn
 hold ambiguous zx.docin.com
 hold base 51y5.net
 hold base ad.12306.cn
+hold base ad.qq.com
 hold base ad.weixin.qq.com
+hold base ad.xiaomi.com
 hold base adbkwai.com
 hold base adkwai.com
 hold base ads.yandex
@@ -2786,6 +2793,7 @@ hold base api2.amplitude.com
 hold base aspect-upush.umeng.com
 hold base atm.youku.com
 hold base badjs.weixinbridge.com
+hold base baichuan-sdk.alicdn.com
 hold base beizi.biz
 hold base byteadverts.com
 hold base cdn.amplitude.com
@@ -2800,12 +2808,17 @@ hold base config.uca.cloud.unity3d.com
 hold base cpro.baidustatic.com
 hold base csjplatform.com
 hold base ctobsnssdk.com
+hold base cupid.iqiyi.com
 hold base drmcmm.baidu.com
 hold base dt.dbankcloud.ru
 hold base duiwai.baidu.com
 hold base dup.baidustatic.com
+hold base e.kuaishou.cn
+hold base e.kuaishou.com
+hold base e.qq.com
 hold base fcmatch.google.com
 hold base fenxi.com
+hold base g.click.taobao.com
 hold base gdtimg.com
 hold base go2.global
 hold base googleadapis.l.google.com
@@ -2813,10 +2826,12 @@ hold base googleadservices.com
 hold base graph.instagram.com
 hold base gz-data.com
 hold base gzads.com
+hold base hubcloud.com.cn
 hold base iad.apple.com
 hold base iadsdk.apple.com
 hold base ipinyou.com
 hold base iwanad.baidu.com
+hold base jzt.jd.com
 hold base kurogames-ads.com
 hold base kuyun.com
 hold base logupdate.avlyun.sec.miui.com
@@ -2826,6 +2841,8 @@ hold base mediav.com
 hold base mobileads.google.com
 hold base mpush.qq.com
 hold base mvad.com
+hold base nbsdk-baichuan.alicdn.com
+hold base nbsdk-baichuan.taobao.com
 hold base optaim.com
 hold base p4p.sina.com.cn
 hold base pagead.l.google.com
@@ -2950,6 +2967,8 @@ hold risk abstractedauthority.com
 hold risk ad-download.hismarttv.com
 hold risk ad-survey.com
 hold risk ad.12306.cn
+hold risk ad.qq.com
+hold risk ad.xiaomi.com
 hold risk ad7.com
 hold risk adanxing.com
 hold risk adbkwai.com
@@ -2965,6 +2984,7 @@ hold risk adpush.cn
 hold risk adpushup.com
 hold risk adquan.com
 hold risk ads.google.cn
+hold risk ads.oppomobile.com
 hold risk ads.youtube.com
 hold risk adsame.com
 hold risk adsdk.microsoft.com
@@ -2974,6 +2994,7 @@ hold risk adsmogo.com
 hold risk adsmogo.net
 hold risk adtago.s3.amazonaws.com
 hold risk adtechvideo.s3.amazonaws.com
+hold risk adtrack.e.kuaishou.com
 hold risk adups.com
 hold risk adutp.com
 hold risk advertising.apple.com
@@ -3080,6 +3101,7 @@ hold risk authoritativepaulbasic.com
 hold risk authoritieswoundjoint.com
 hold risk babes-mansion.s3.amazonaws.com
 hold risk badjs.weixinbridge.com
+hold risk baichuan-sdk.alicdn.com
 hold risk baidustatic.com
 hold risk baifendian.com
 hold risk bankerconcludeshare.com
@@ -4314,6 +4336,10 @@ hold risk dyj8pbcnat4xv.cloudfront.net
 hold risk dykwdhfiuha6l.cloudfront.net
 hold risk dynbanners.netlify.app
 hold risk dyv1bugovvq1g.cloudfront.net
+hold risk e.ad.xiaomi.com
+hold risk e.kuaishou.cn
+hold risk e.kuaishou.com
+hold risk e.qq.com
 hold risk easyliao.com
 hold risk easyrecoverychina.com
 hold risk easytomessage.com
@@ -4337,7 +4363,9 @@ hold risk flstudiochina.com
 hold risk formysql.com
 hold risk fotao9.com
 hold risk foxpush.com
+hold risk frontend-perf-service.e.kuaishou.com
 hold risk fugetech.com
+hold risk g.click.taobao.com
 hold risk galaxypush.com
 hold risk gdtimg.com
 hold risk gentags.net
@@ -4385,6 +4413,7 @@ hold risk hnol.net
 hold risk hop.clickbank.net
 hold risk httpdns.pro
 hold risk httpdns.push.oppomobile.com
+hold risk hubcloud.com.cn
 hold risk hwpub-s01-drcn.cloud.dbankcloud.cn
 hold risk hypers.com
 hold risk iad.apple.com
@@ -4448,6 +4477,7 @@ hold risk jpushoa.com
 hold risk jsmxkj.com
 hold risk jusha.com
 hold risk jy135.com
+hold risk jzt.jd.com
 hold risk kejet.com
 hold risk kejet.net
 hold risk koebpmhcce.com
@@ -4512,6 +4542,8 @@ hold risk msadsscale.microsoft.com
 hold risk mvad.com
 hold risk mycleanmymac.com
 hold risk nawpush.com
+hold risk nbsdk-baichuan.alicdn.com
+hold risk nbsdk-baichuan.taobao.com
 hold risk netlify-rum.netlify.app
 hold risk networkbench.com
 hold risk newsadsppush.com
@@ -4660,6 +4692,8 @@ hold risk sdk.mobads.adwangmai.com
 hold risk sdk.zhangyuyidong.cn
 hold risk sdk4push.com
 hold risk sdkauth.hpplay.cn
+hold risk sdkconfig.ad.xiaomi.com
+hold risk sdkreport.e.qq.com
 hold risk sdownload.stargame.com
 hold risk sdtagging.azureedge.net
 hold risk seal.globalsign.com
@@ -4732,12 +4766,14 @@ hold risk t.appsflyer.com
 hold risk t.mydialoginsight.com
 hold risk talkingdata.com
 hold risk talkingdata.net
+hold risk tangram.e.qq.com
 hold risk tanv.com
 hold risk tapdb.net
 hold risk target.pandasecurity.com
 hold risk tddmp.com
 hold risk tencentads.com
 hold risk tencentmind.com
+hold risk test.e.ad.xiaomi.com
 hold risk thefatherofsalmon.com
 hold risk tianmidian.com
 hold risk tiantiansoft.com
@@ -5847,7 +5883,9 @@ unsupported ChinaDomain regexp:^.+-mihayo\.akamaized\.net$
 unsupported Gaming full:a4e8s8k3.map2.ssl.hwcdn.net
 unsupported Gaming full:alibaba.cdn.steampipe.steamcontent.com
 unsupported Gaming full:f3b7q2p3.ssl.hwcdn.net
+unsupported Gaming full:gamedownloads-rockstargames-com.akamaized.net
 unsupported Gaming full:lv.queniujq.cn
+unsupported Gaming full:media-rockstargames-com.akamaized.net
 unsupported Gaming full:prodforza.blob.core.windows.net
 unsupported Gaming full:steambroadcast.akamaized.net
 unsupported Gaming full:steamcdn-a.akamaihd.net
@@ -5863,6 +5901,7 @@ unsupported Gaming full:steamugcquincy.blob.core.windows.net
 unsupported Gaming full:steamusercontent-a.akamaihd.net
 unsupported Gaming full:steamuserimages-a.akamaihd.net
 unsupported Gaming full:steamvideo-a.akamaihd.net
+unsupported Gaming full:videos-rockstargames-com.akamaized.net
 unsupported Gaming full:xz.pphimalayanrt.com
 unsupported Meta full:developers.facebook.com
 unsupported Meta full:fbcdn-a.akamaihd.net

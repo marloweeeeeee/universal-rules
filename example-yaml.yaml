@@ -48,6 +48,12 @@
       "format": "yaml",
       "path": "./mihomo/ChinaDomain-domain.yaml"
     },
+    "AI-ipcidr": {
+      "type": "file",
+      "behavior": "ipcidr",
+      "format": "yaml",
+      "path": "./mihomo/AI-ipcidr.yaml"
+    },
     "Meta-ipcidr": {
       "type": "file",
       "behavior": "ipcidr",
@@ -85,6 +91,8 @@
     "DOMAIN-SUFFIX,googleusercontent.com,🚀 默认",
     "DOMAIN-SUFFIX,gstatic.com,🚀 默认",
     "RULE-SET,ChinaDomain-domain,DIRECT",
+    "AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,AI-ipcidr,no-resolve)),🤖 AI",
+    "AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,AI-ipcidr,no-resolve)),REJECT",
     "RULE-SET,Meta-ipcidr,🤖 AI,no-resolve",
     "RULE-SET,Meta-ipcidr,REJECT,no-resolve",
     "RULE-SET,Telegram-ipcidr,📲 Telegram,no-resolve",

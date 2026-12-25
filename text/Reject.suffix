@@ -108,7 +108,6 @@ ad.partner.gifshow.com
 ad.player.baidu.com
 ad.plus
 ad.qingting.fm
-ad.qq.com
 ad.qtfm.cn
 ad.qun.qq.com
 ad.richmob.cn
@@ -124,7 +123,6 @@ ad.us.sinaimg.cn
 ad.v3mh.com
 ad.wang502.com
 ad.winrar.com.cn
-ad.xiaomi.com
 ad.ximalaya.com
 ad.xunkids.com
 ad.ymcdn.org
@@ -268,7 +266,6 @@ ads.linkedin.com
 ads.mozilla.org
 ads.msn.com
 ads.music.126.net
-ads.oppomobile.com
 ads.pinterest.com
 ads.planetwin365affiliate.com
 ads.pubmatic.com
@@ -410,6 +407,7 @@ adx-saas.advlion.com
 adx-strategy-api-cn.statisticslinks.com
 adx.36kr.com
 adx.ads.heytapmobi.com
+adx.ads.oppomobile.com
 adx.adwangmai.com
 adx.anythinktech.com
 adx.appsdk.com.cn
@@ -711,11 +709,11 @@ audio.ad
 automizely-analytics.com
 b1-data.ads.heytapmobi.com
 b2-data.ads.heytapmobi.com
-baichuan-sdk.alicdn.com
 baifen.music.baidu.com
 bbm-ad-stack-production.up.railway.app
 bdapi-ads.realmemobile.com
 bdapi-in-ads.realmemobile.com
+bdapi.ads.oppomobile.com
 bds.snssdk.com
 bdu.focus.cn
 beacon-api.aliyuncs.com
@@ -775,6 +773,7 @@ celebros-analytics.com
 cf-pixelfront-analytics.widencdn.net
 cfts1tifqr.com
 channel-analysis-js.gmw.cn
+ck.ads.oppomobile.com
 clarity.ms
 clck.yandex.ru
 click.ali213.net
@@ -803,11 +802,11 @@ crashlytics.163.com
 cretgate.com
 crypto-ads.net
 cstm.baidu.com
-cupid.iqiyi.com
 cxhub.ru
 da-ads.com
 da.hunantv.com
 da.mgtv.com
+data.ads.oppomobile.com
 data.mistat.india.xiaomi.com
 data.mistat.intl.xiaomi.com
 data.mistat.rus.xiaomi.com
@@ -817,6 +816,7 @@ dc.letv.com
 decide.mixpanel.com
 demdex.net
 df.tanx.com
+diagnosis.ad.xiaomi.com
 diffusion-tracker.com
 dig.bdurl.net
 docomo-analytics.com
@@ -831,10 +831,7 @@ doubleclick.uk.net
 dsplog-adnet.vivo.com.cn
 dt-tracker.mamikos.com
 dualstack-logs.amap.com
-e.kuaishou.cn
-e.kuaishou.com
 e.mindbox.ru
-e.qq.com
 e.stat.ykimg.com
 easy-ads.com
 eclick.baidu.com
@@ -882,7 +879,6 @@ frivol-ads.com
 fw-ad.jp
 g-adnet.hiaiabc.com
 g.163.com
-g.click.taobao.com
 g.mindbox.ru
 g1.tagtic.cn
 g3.letv.com
@@ -891,6 +887,7 @@ gdt.qq.com
 gemini.yahoo.com
 gi-client-tracking.goodgamestudios.com
 gia.jd.com
+globalapi.ad.xiaomi.com
 globale-analytics-sdk.global-e.com
 gmossp-sp.jp
 good-ads-online.com
@@ -930,7 +927,6 @@ hmma.baidu.com
 hq-tracking.qq.com
 hs-analytics.net
 htrace.wetvinfo.com
-hubcloud.com.cn
 hw-ot-ad.a.yximgs.com
 hwads-t.api.my7v.com
 i-mobile.co.jp
@@ -977,7 +973,6 @@ jl3.yjaxa.top
 js-ad.a.yximgs.com
 js-agent.newrelic.com
 juicyads.com
-jzt.jd.com
 kaprila.com
 kepler-37b.com
 lab.amplitude.com
@@ -995,6 +990,7 @@ log-api.pangolin-sdk-toutiao-b.com
 log-api.pangolin-sdk-toutiao.com
 log-upload-os.hoyoverse.com
 log-upload.mihoyo.com
+log.ad.xiaomi.com
 log.dzen.ru
 log.hunantv.com
 log.mix.sina.com.cn
@@ -1156,8 +1152,6 @@ nadvideo2.baidu.com
 najva.com
 native-ads-events-api2.c4s-rd.services
 navigator-analytics.tweakwise.com
-nbsdk-baichuan.alicdn.com
-nbsdk-baichuan.taobao.com
 nelreports.net
 neon.click
 new-aaid.umeng.com
@@ -1313,6 +1307,7 @@ stg-data.ads.heytapmobi.com
 storage-ad.com
 syh.zybang.com
 t-adx.52qumao.com
+t.track.ad.xiaomi.com
 tags.pw.adn.cloud
 tajs.qq.com
 tapsell.ir
@@ -1341,6 +1336,7 @@ telemetry.tableausoftware.com
 telemetry.tradingview.com
 telemetry.transcend.io
 telemetry.vtex.com
+test.ad.xiaomi.com
 testads.api.my7v.com
 text-link-ads.com
 theta.sogoucdn.com
@@ -1529,6 +1525,7 @@ urchin.com
 user-metrics.onthemarket.com
 ust-ad.com
 utoken.umeng.com
+v.adx.hubcloud.com.cn
 v1-ad.video.yximgs.com
 v2-ad.video.yximgs.com
 v3-ad.video.yximgs.com
@@ -1575,6 +1572,7 @@ ylog.hiido.com
 youdaoads.com
 ysm.yahoo.com
 z.gds.cnzz.com
+zeus.ad.xiaomi.com
 zhihu-web-analytics.zhihu.com
 zion-telemetry-nonprod.api.cnn.io
 zion-telemetry.api.cnn.io
