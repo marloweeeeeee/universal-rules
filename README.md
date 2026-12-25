@@ -6,6 +6,8 @@ Anywhere 与 mihomo 共用的分流数据。节点只在客户端选择。每天
 
 在 iPhone 或 iPad 上用 Safari 打开导入页，点所需规则右侧的「导入」，在 Anywhere 预览并确认。每次一份。已订阅的规则直接刷新，避免重复添加。AI、Meta 需手动选住宅出口，Reject 选拒绝。若无法唤起 App，可点「复制」后手动添加。
 
+规则自带浅色与深色图标。已有订阅刷新后即可更新，原有名称与策略保留。
+
 ## 国内直连与去广告
  
 版本 v1.0 增补 Apple 与微软下载主机，收窄 Unity Ads 拒绝范围。已有订阅刷新后生效。手机使用内置国家分流时，如需新增下载规则，请同时启用下面两份 ChinaDomain。核验 Reject 时请检查 adserver.unityads.unity3d.com 已收录、unityads.unity3d.com 整域已移除，不能只看总数。

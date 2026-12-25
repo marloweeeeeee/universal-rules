@@ -513,6 +513,10 @@ def write(path, lines):
 
 
 def emit():
+    import hashlib
+    icon_data=P("icons/icons.json").read_bytes()
+    icons=json.loads(icon_data)
+    write("icons.sha256",[hashlib.sha256(icon_data).hexdigest()])
     lock = json.loads((cache / "lock.json").read_text())
     counts = {}
     cmds = []
@@ -557,6 +561,8 @@ def emit():
                 [
                     f"# {lock['dlc'][1]} | {src} | overrides | {len(entries)}",
                     f"name = {title}",
+                    f"icon-light = {icons[title]['light']}",
+                    f"icon-dark = {icons[title]['dark']}",
                     *entries,
                 ],
             )

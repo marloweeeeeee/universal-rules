@@ -60,7 +60,7 @@ jobs:
           fi
           cp -r /tmp/verified/. .
           git add .
-          if git diff --cached --quiet -- text mihomo licenses NOTICE.md remote-mrs.yaml remote-yaml.yaml example-mrs.yaml example-yaml.yaml; then exit 0; fi
+          if git diff --cached --quiet -- text mihomo icons.sha256 licenses NOTICE.md remote-mrs.yaml remote-yaml.yaml example-mrs.yaml example-yaml.yaml; then exit 0; fi
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Sync rules from $GITHUB_SHA"
           refs=(HEAD:dist HEAD:refs/heads/live)
           if ! git show-ref --verify --quiet refs/tags/v1.0; then

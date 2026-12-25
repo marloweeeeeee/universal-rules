@@ -5,6 +5,16 @@ import json
 from build import check, groups, out, hit
 from ipaddress import ip_network
 
+import base64
+def check_icons(rows, group):
+    check(rows[1]=="name = "+group,group)
+    for i,theme in enumerate(("light","dark"),2):
+        prefix="icon-"+theme+" = "
+        check(rows[i].startswith(prefix),group)
+        png=base64.b64decode(rows[i][len(prefix):],validate=True)
+        check(png.startswith(bytes.fromhex("89504e470d0a1a0a")) and png[16:24]==bytes.fromhex("0000007800000078") and len(png)<256*1024,group)
+    return rows[:2]+rows[4:]
+
 owners = {}
 prefixes = []
 for group in groups:
@@ -22,9 +32,10 @@ for group in groups:
                     (net.version, int(net.network_address), int(net.broadcast_address))
                 )
     rows = (out / f"anywhere/{group}.arrs").read_text().splitlines()
-    check(rows[1] == "name = " + group, group)
+    rows=check_icons(rows,group)
     if group == "ChinaDomain":
         second = (out / "anywhere/ChinaDomain-2.arrs").read_text().splitlines()
+        second=check_icons(second,"ChinaDomain-2")
         check(
             second[1] == "name = ChinaDomain-2"
             and max(len(rows), len(second)) <= 100002,
