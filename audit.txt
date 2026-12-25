@@ -456,6 +456,7 @@ exception Reject before ChinaDomain gitee.com
 exception Reject before ChinaDomain gmw.cn
 exception Reject before ChinaDomain gtimg.cn
 exception Reject before ChinaDomain hefei.cc
+exception Reject before ChinaDomain heytapimage.com
 exception Reject before ChinaDomain heytapmobi.com
 exception Reject before ChinaDomain hiaiabc.com
 exception Reject before ChinaDomain hicloud.com
@@ -576,6 +577,7 @@ exception Reject before ChinaDomain ximalaya.com
 exception Reject before ChinaDomain xmcdn.com
 exception Reject before ChinaDomain xunkids.com
 exception Reject before ChinaDomain xunlei.com
+exception Reject before ChinaDomain ydstatic.com
 exception Reject before ChinaDomain yicai.com
 exception Reject before ChinaDomain yiche.com
 exception Reject before ChinaDomain ykimg.com
@@ -940,7 +942,6 @@ hold ambiguous adintl.cn
 hold ambiguous adjb.5nd.com
 hold ambiguous adjust.cn
 hold ambiguous adl.kkguan.com
-hold ambiguous adlaunch.moji.com
 hold ambiguous adlink-api.huan.tv
 hold ambiguous adlive.cn
 hold ambiguous adm.52swine.com
@@ -959,19 +960,14 @@ hold ambiguous admon.cn
 hold ambiguous adp.cnool.net
 hold ambiguous adpai.thepaper.cn
 hold ambiguous adproxy.autohome.com.cn
-hold ambiguous adpublish.ydstatic.com
 hold ambiguous adreal.cn
 hold ambiguous adrs.sdo.com
 hold ambiguous adsapi.manhuaren.com
 hold ambiguous adsc.wasu.tv
 hold ambiguous adse.test.ximalaya.com
 hold ambiguous adsebs.ximalaya.com
-hold ambiguous adsfile.bssdlbig.kugou.com
-hold ambiguous adsfilebssdlbig.ali.kugou.com
-hold ambiguous adsfileretry.service.kugou.com
 hold ambiguous adsfs-in.oppomobile.com
 hold ambiguous adsfs-sdkconfig.heytapimage.com
-hold ambiguous adsfs.heytapimage.com
 hold ambiguous adsgroup.qq.com
 hold ambiguous adshare.toutiao.com
 hold ambiguous adshmct.qq.com
@@ -1993,7 +1989,6 @@ hold ambiguous n.baminw.com.cn
 hold ambiguous n.mark.letv.com
 hold ambiguous n4d3ev3m1.com
 hold ambiguous nadvideo.baidu.com
-hold ambiguous nadvideo2.baidu.com
 hold ambiguous nativeapp.toutiao.com
 hold ambiguous netapm.music.163.com
 hold ambiguous netstat.yunnan.cn

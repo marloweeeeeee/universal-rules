@@ -90,17 +90,27 @@
     }
   },
   "rules": [
-    "DOMAIN,google.com,🚀 默认",
     "RULE-SET,AI-domain,🤖 AI",
+    "RULE-SET,AI-domain,REJECT",
     "RULE-SET,Meta-domain,🤖 AI",
+    "RULE-SET,Meta-domain,REJECT",
     "RULE-SET,Telegram-domain,📲 Telegram",
+    "RULE-SET,Telegram-domain,REJECT",
     "RULE-SET,Streaming-domain,🎬 流媒体",
+    "RULE-SET,Streaming-domain,REJECT",
     "RULE-SET,Gaming-domain,🎮 游戏",
+    "RULE-SET,Gaming-domain,REJECT",
     "RULE-SET,Protect-domain,🚀 默认",
     "RULE-SET,Reject-domain,REJECT",
+    "DOMAIN-SUFFIX,google.com,🚀 默认",
+    "DOMAIN-SUFFIX,googleapis.com,🚀 默认",
+    "DOMAIN-SUFFIX,googleusercontent.com,🚀 默认",
+    "DOMAIN-SUFFIX,gstatic.com,🚀 默认",
     "RULE-SET,ChinaDomain-domain,DIRECT",
     "RULE-SET,Meta-ipcidr,🤖 AI,no-resolve",
+    "RULE-SET,Meta-ipcidr,REJECT,no-resolve",
     "RULE-SET,Telegram-ipcidr,📲 Telegram,no-resolve",
+    "RULE-SET,Telegram-ipcidr,REJECT,no-resolve",
     "RULE-SET,ChinaIP-ipcidr,DIRECT,no-resolve",
     "MATCH,🚀 默认"
   ]
