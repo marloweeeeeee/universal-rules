@@ -99,3 +99,12 @@ from build import safe_hosts
 for name in safe_hosts:
     for test in (name, "probe." + name):
         check(owners.get(hit(test, owners)) != "Reject", test)
+
+# Verify membership, including any /31 or wider collapsed output, independently.
+from ipaddress import ip_address
+official = {ip_address(row["ipv4Prefix"].split("/")[0])
+            for row in json.loads((out / "voice-source.json").read_text())["prefixes"]}
+voice = [ip_network(row) for row in (out / "text/AI.ipv4").read_text().splitlines()]
+check(sum(n.num_addresses for n in voice) == len(official), "voice size")
+check(all(any(x in net for net in voice) for x in official), "voice membership")
+check(len(list((out / "anywhere").glob("*.arrs"))) == 10, "subscription count")

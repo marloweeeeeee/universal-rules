@@ -81,8 +81,6 @@ account.apple.com
 login.taobao.com
 passport.bilibili.com
 passport.baidu.com
-login.live.com
-login.microsoftonline.com
 id.mi.com
 account.xiaomi.com
 pay.weixin.qq.com
@@ -94,3 +92,38 @@ push.huawei.com
 updates.cdn-apple.com
 updates-http.cdn-apple.com
 dl.delivery.mp.microsoft.com
+
+# Merchant portals and business operations
+ad.qq.com
+e.qq.com
+jzt.jd.com
+e.kuaishou.com
+e.kuaishou.cn
+ad.weixin.qq.com
+e.dianping.com
+e.meituan.com
+waimaie.meituan.com
+ad.xiaohongshu.com
+pgy.xiaohongshu.com
+ark.xiaohongshu.com
+ad.oceanengine.com
+xhslink.com
+dpfile.com
+# Commerce redirects, integration endpoints, and mixed-use APIs
+g.click.taobao.com
+s.click.taobao.com
+baichuan-sdk.alicdn.com
+nbsdk-baichuan.alicdn.com
+nbsdk-baichuan.taobao.com
+api.htp.hubcloud.com.cn
+sms.ads.oppomobile.com
+api.cupid.iqiyi.com
+api.ad.xiaomi.com
+# China services, avatars and game sign-in
+apple.com.cn
+icloud.com.cn
+yt3.ggpht.com
+socialclub.rockstargames.com
+# Xiaomi marketing console and SDK configuration
+e.ad.xiaomi.com
+sdkconfig.ad.xiaomi.com

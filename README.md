@@ -1,8 +1,10 @@
-# Universal Rules · v1.1
+# Universal Rules · v1.2
 
 Anywhere 与 mihomo 共用的分流数据。节点只在客户端选择。每天北京时间 09:17 构建，全部检查通过才将同一提交原子推送至 dist 与 live。订阅使用 live，dist 用于对照审计。
 
-**v1.1** 手机刷新原订阅即可。新增少量广告素材和国内服务主机。路由器专用组新增 UDP 防回落规则，只有替换配置片段才生效，仅更新 provider 不会改变路由顺序。详见 [设计与实测范围](DESIGN.md) 和 [最近发布差异](https://github.com/marloweeeeeee/universal-rules/blob/live/changes.txt)。
+**v1.2** 现有 Anywhere 订阅直接刷新。AI 加入 ChatGPT 官方语音地址，继续和 Meta 选择同一住宅出口。手机的 IP 规则覆盖该地址全部端口。Apple 中国区、商户入口、Rockstar 与 YouTube 头像也已调整。[设计与验证](DESIGN.md) · [本次变更](https://github.com/marloweeeeeee/universal-rules/blob/live/changes.txt)
+
+**mihomo 用户** 新版片段增加 AI-ipcidr 和两条仅限 UDP 3478 的组合规则，需同时合并 provider 和 rules。不要把语音 IP 列表直接用作全端口规则。仅更新原有 provider 无法启用新条件。保留现有五组选择、DNS 与局域网配置。
 
 ## [在 Anywhere 中导入规则 ↗](https://marloweeeeeee.github.io/universal-rules/index.html)
 
@@ -24,27 +26,29 @@ Anywhere 与 mihomo 共用的分流数据。节点只在客户端选择。每天
 
 |分类|Anywhere|mihomo YAML|mihomo MRS|路由器|
 |---|---|---|---|---|
-|AI|[导入](https://marloweeeeeee.github.io/universal-rules/index.html#AI) · [原文件](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/anywhere/AI.arrs)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/AI-domain.yaml)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/AI-domain.mrs)|AI|
-|Meta|[导入](https://marloweeeeeee.github.io/universal-rules/index.html#Meta) · [原文件](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/anywhere/Meta.arrs)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Meta-domain.yaml) / [ipcidr](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Meta-ipcidr.yaml)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Meta-domain.mrs) / [ipcidr](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Meta-ipcidr.mrs)|AI|
-|Reject|[导入](https://marloweeeeeee.github.io/universal-rules/index.html#Reject) · [原文件](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/anywhere/Reject.arrs)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Reject-domain.yaml)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Reject-domain.mrs)|REJECT|
-|Streaming|[导入](https://marloweeeeeee.github.io/universal-rules/index.html#Streaming) · [原文件](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/anywhere/Streaming.arrs)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Streaming-domain.yaml)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Streaming-domain.mrs)|流媒体|
-|Telegram|[导入](https://marloweeeeeee.github.io/universal-rules/index.html#Telegram) · [原文件](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/anywhere/Telegram.arrs)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Telegram-domain.yaml) / [ipcidr](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Telegram-ipcidr.yaml)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Telegram-domain.mrs) / [ipcidr](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Telegram-ipcidr.mrs)|Telegram|
-|Gaming|[导入](https://marloweeeeeee.github.io/universal-rules/index.html#Gaming) · [原文件](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/anywhere/Gaming.arrs)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Gaming-domain.yaml)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Gaming-domain.mrs)|游戏|
-|ChinaDomain|[第一份导入](https://marloweeeeeee.github.io/universal-rules/index.html#ChinaDomain) · [原文件](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/anywhere/ChinaDomain.arrs) / [第二份导入](https://marloweeeeeee.github.io/universal-rules/index.html#ChinaDomain-2) · [原文件](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/anywhere/ChinaDomain-2.arrs)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/ChinaDomain-domain.yaml)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/ChinaDomain-domain.mrs)|DIRECT|
-|ChinaIP|[导入](https://marloweeeeeee.github.io/universal-rules/index.html#ChinaIP) · [原文件](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/anywhere/ChinaIP.arrs)|[ipcidr](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/ChinaIP-ipcidr.yaml)|[ipcidr](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/ChinaIP-ipcidr.mrs)|DIRECT|
-|Protect|[导入](https://marloweeeeeee.github.io/universal-rules/index.html#Protect) · [原文件](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/anywhere/Protect.arrs)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Protect-domain.yaml)|[domain](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/mihomo/Protect-domain.mrs)|默认|
+|AI|[导入](https://marloweeeeeee.github.io/universal-rules/index.html#AI) · [原文件](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/anywhere/AI.arrs)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/AI-domain.yaml) / [语音 IP](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/AI-ipcidr.yaml)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/AI-domain.mrs) / [语音 IP](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/AI-ipcidr.mrs)|AI|
+|Meta|[导入](https://marloweeeeeee.github.io/universal-rules/index.html#Meta) · [原文件](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/anywhere/Meta.arrs)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Meta-domain.yaml) / [ipcidr](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Meta-ipcidr.yaml)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Meta-domain.mrs) / [ipcidr](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Meta-ipcidr.mrs)|AI|
+|Reject|[导入](https://marloweeeeeee.github.io/universal-rules/index.html#Reject) · [原文件](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/anywhere/Reject.arrs)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Reject-domain.yaml)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Reject-domain.mrs)|REJECT|
+|Streaming|[导入](https://marloweeeeeee.github.io/universal-rules/index.html#Streaming) · [原文件](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/anywhere/Streaming.arrs)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Streaming-domain.yaml)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Streaming-domain.mrs)|流媒体|
+|Telegram|[导入](https://marloweeeeeee.github.io/universal-rules/index.html#Telegram) · [原文件](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/anywhere/Telegram.arrs)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Telegram-domain.yaml) / [ipcidr](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Telegram-ipcidr.yaml)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Telegram-domain.mrs) / [ipcidr](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Telegram-ipcidr.mrs)|Telegram|
+|Gaming|[导入](https://marloweeeeeee.github.io/universal-rules/index.html#Gaming) · [原文件](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/anywhere/Gaming.arrs)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Gaming-domain.yaml)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Gaming-domain.mrs)|游戏|
+|ChinaDomain|[第一份导入](https://marloweeeeeee.github.io/universal-rules/index.html#ChinaDomain) · [原文件](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/anywhere/ChinaDomain.arrs) / [第二份导入](https://marloweeeeeee.github.io/universal-rules/index.html#ChinaDomain-2) · [原文件](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/anywhere/ChinaDomain-2.arrs)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/ChinaDomain-domain.yaml)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/ChinaDomain-domain.mrs)|DIRECT|
+|ChinaIP|[导入](https://marloweeeeeee.github.io/universal-rules/index.html#ChinaIP) · [原文件](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/anywhere/ChinaIP.arrs)|[ipcidr](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/ChinaIP-ipcidr.yaml)|[ipcidr](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/ChinaIP-ipcidr.mrs)|DIRECT|
+|Protect|[导入](https://marloweeeeeee.github.io/universal-rules/index.html#Protect) · [原文件](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/anywhere/Protect.arrs)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Protect-domain.yaml)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Protect-domain.mrs)|默认|
 
-配置片段含全部 provider 和引用顺序。 [MRS 示例](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/remote-mrs.yaml) [YAML 示例](https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/remote-yaml.yaml)
+配置片段含全部 provider 和引用顺序。 [MRS 示例](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/remote-mrs.yaml) [YAML 示例](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/remote-yaml.yaml)
 
 合并前保留现有 LAN、本机保护、DNS、节点与策略组，核对组名。示例采用 JSON 兼容 YAML。Protect 是小型例外集，普通海外流量靠 MATCH。局域网和客户端内置分流均不写入订阅。
 
 [原始产物与审计](https://github.com/marloweeeeeee/universal-rules/tree/dist) · [设计](DESIGN.md) · [来源与许可](NOTICE.md) · [构建记录](https://github.com/marloweeeeeee/universal-rules/actions)
 
-备用地址将 CDN 前缀替换为 https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/ 并保留相对路径。回退时把 live 替换成历史产物提交 SHA。CDN 分文件缓存，切换期间用同一 SHA 固定所有文件。
+新订阅优先 GitHub Raw，备用前缀为 `https://cdn.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/` 和 `https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/`，保留后面的文件路径。已导入的 URL 不会自动变更。回退时将 Raw 路径中的 live 替换为历史产物提交 SHA，配置内部的每个 provider 也要固定同一 SHA。
+
+发布后的 delivery 任务对照 GitHub live 检查三个渠道的订阅、provider 和远程片段，按文件验证 SHA-256。CDN 不一致会尝试刷新一次并复查，仍不一致会告警。主源验证失败时单独标记分发异常，已发布版本仍保留。详情见 Actions 摘要，检查仅代表执行节点。
 
 ## 维护
 
-只编辑 add 或 remove。文件名为 分类.类型，例如 add/Meta.suffix 和 remove/AI.suffix。每行一条，可用 # 注释。类型支持 suffix、ipv4、ipv6、keyword。关键词会匹配任意子串，默认不用。墓碑按同类同值删除，父域或更宽 CIDR 仍覆盖时构建失败。不要提交私人域名、账号、节点、日志或 token。
+常规增补只编辑 add 或 remove。AI 的 IP 专用于官方语音清单，禁止手工拓宽。文件名为 分类.类型，例如 add/Meta.suffix 和 remove/AI.suffix。每行一条，可用 # 注释。类型支持 suffix、ipv4、ipv6、keyword。关键词会匹配任意子串，默认不用。墓碑按同类同值删除，父域或更宽 CIDR 仍覆盖时构建失败。不要提交私人域名、账号、节点、日志或 token。
 
 Linux x86_64，Python 3.12+、curl、gzip。运行以下命令。
 
@@ -60,7 +64,7 @@ python3 changes.py
 python3 replay.py
 ```
 
-candidate/ 包含可读 text、anywhere、mihomo、counts.json、audit.txt 和 lock.json。复现某次产物时检出当次发布说明中的源提交，把该 dist 快照的 telegram-source.txt 复制到 .cache/official，改用 python3 sync.py 路径/lock.json --locked。输入摘要不一致会停止。编译器固定版本与 SHA-256。
+candidate/ 包含可读 text、anywhere、mihomo、counts.json、audit.txt 和 lock.json。复现某次产物时检出当次发布说明中的源提交，把该 dist 快照的 telegram-source.txt 与 voice-source.json 分别复制到 .cache/official 与 .cache/voice，改用 python3 sync.py 路径/lock.json --locked。输入摘要不一致会停止。编译器固定版本与 SHA-256。
 
 每日与 main 推送触发。按分类和类型比较上次成功数量，变化超过 5% 告警，超过 15% 且多于一条阻断，缺类型也阻断。首次使用 baseline.json。检查关键域名、双栈、冲突、格式回读及内核加载。构建失败保留旧 dist。只在输出发生有效变化时提交。若上游改版，先核查差异，避免直接放宽阈值。
 

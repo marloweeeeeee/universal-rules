@@ -26,7 +26,7 @@
 ## 冲突与待核实范围
 
 - 同组后缀被父域覆盖则删子项。跨组优先保留核心应用，冲突写 audit。唯一允许的跨组后缀嵌套是广告子域与国内父域，两个引擎分别由最长后缀和规则顺序保证结果。IP 同组无损聚合，跨组相交即失败。
-- Protect 仅是 GitHub 等显式兜底例外。Google 主域通过 mihomo 精确规则保护，Google 子服务先独立分类。手机默认依赖内置 Google，Protect 不能覆盖显式内置策略。
+- Protect 仅是 GitHub 等显式兜底例外。Google 常用域通过 mihomo 后缀规则保护，Google 子服务先独立分类。手机默认依赖内置 Google，Protect 不能覆盖显式内置策略。
 - full、regexp、上游 keyword 不自动扩大成后缀。少量确认的服务主机以窄后缀增补。audit 的 unsupported 指原始表达式未转换，同主机可能已由另一条覆盖。全域 Apple/Microsoft、共享 Gemini/Chrome 接口、未知 Meta 第三方依赖暂缓。
 - 游戏下载保留 @cn 例外。steamcontent.com 不整域强制代理，未识别 CDN 依然可能走默认组。剩余候选需请求日志核实。新域名覆盖率和第三方服务器的业务用途无法由静态校验保证。
 - 手机首测先停用旧的同类自定义订阅，保留回退配置。Muse 冷启动、后台恢复、切换网络并重连、持续对话和上传附件，核对四个后端入口及 Meta AI。另测 Gemini、GitHub API、国内视频和支付。仅在本地看日志，不提交个人配置。
@@ -72,3 +72,11 @@
 - 复核 [MetaCubeX CN](https://github.com/MetaCubeX/meta-rules-dat/blob/meta/geo/geosite/cn.yaml)、[Loyalsoldier](https://github.com/Loyalsoldier/v2ray-rules-dat/blob/release/direct-list.txt)、[Sukka](https://ruleset.skk.moe/Clash/non_ip/domestic.txt) 的共同后缀，未自动引入共享云 aliyuncs.com 或跨境证券 futunn.com、futu5.com。仅补 [CNNIC](https://www.cnnic.cn/)、[Aqara 中国](https://www.aqara.cn/) 及[微软证书列表下载](https://learn.microsoft.com/en-us/windows/privacy/windows-11-endpoints-non-enterprise-editions)。不一刀切 .cn，保留 no-resolve，避免为未知域名主动发起 DNS 查询。无已知 IP 的未收录域名仍可能走默认。
 - 用 [Sukka Reject](https://ruleset.skk.moe/Clash/domainset/reject.txt) 和 AdGuard DNS 复核广告候选。七个新增主机均命中 Sukka、anti-AD、217 Lite，并命中 AWAvenue 或 HaGeZi Light。列表存在相互引用，只采纳明确广告素材或开屏主机。共享域、登录、支付、更新和推送优先保护。上述额外参考源仅供本轮审阅，不增加每日依赖。
 - changes.py 需要 previous/text 才能比较两次发布。单类增或删超过 15% 且超过一条、任一组单地址族覆盖量变动超过 15%、已收录子域变成未审批父域均阻断。确需扩大范围时先审查，再显式写入对应 add 清单。changes.txt 随产物记录与前次发布的差异。
+
+## v1.2 · 语音与高频业务
+
+- [OpenAI 网络要求](https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps)列明语音优先走 UDP 3478。每次同步获取[语音 IP](https://openai.com/chatgpt-voice.json)，限定唯一、公开的 IPv4 /32，首版基准 859 个，超出 730–990 或出现新格式须复核。聚合后逐地址验证。清单失败则保留上一版。没有把 Azure 或 LiveKit 整域导入。
+- mihomo 仅对命中官方地址的 UDP 3478 使用 AI 组。节点不支持 UDP 时由同条件 REJECT 接住，其他端口维持原分类。要求网关实际截获目标流量，且 provider 已能加载。域名优先，IP 规则不主动解析。出口策略由客户端选择。Anywhere 没有端口条件，沿用 AI 一份订阅，匹配到这些 IP 时也会影响其他端口。显式内置规则、SNI 和客户端模式可能影响最终动作。在家直连模式由网关决定。回放验证分类，不验证通话质量。
+- 补充 [Apple 中国官网](https://www.apple.com.cn/) 和[中国区 iCloud](https://support.apple.com/en-us/101555) 的 apple.com.cn、icloud.com.cn。保留全球账号、共享资源、推送及海外服务原策略。Gaming 按 DLC rockstar 选择四个后缀，不放大 Akamai。Streaming 仅再补 yt3.ggpht.com，不含整个 ggpht.com。PS、Xbox、Steam 国内下载例外不变。
+- 商户后台、电商跳转和共享 SDK 优先解封。对被风险筛选排除、最终仍被父域拦截的主机做复查，除三处明列的专用广告父域与子域组合外阻断。歧义候选中的剩余父域命中以 effective reject 记录供复核。仅解除拒绝，不强制指定路由。订阅之外的广告过滤仍可能独立生效。
+- 同时按地址集合的新增与损失检查，任一超过上次覆盖量的 15% 即阻断，包括纯删除和等量置换。首次引入 AI.ipv4 由独立输入和完整性校验把关。一旦建立基线，执行同样的增减检查。changes.txt 记录输入摘要变动和发布差异。每日回放加入语音命中、非语音端口、仅 TCP 节点及常用商户、支付和下载主机。

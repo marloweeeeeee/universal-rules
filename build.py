@@ -9,7 +9,7 @@ groups = dict(
     Meta="meta",
     Telegram="telegram",
     Streaming="netflix youtube spotify disney",
-    Gaming="steam xbox playstation nintendo",
+    Gaming="steam xbox playstation nintendo rockstar",
     Reject="category-ads",
     ChinaDomain="geolocation-cn",
     Protect="",
@@ -65,7 +65,7 @@ def hit(x, S):
 # Only admit operational service families from broad brand catalogs.
 families = {
     "Meta": r"(?:facebook\.(?:com|net|org)|fb\.(?:com|me|gg|watch)|(?:fbcdn|fbsbx|facebookconnect|fbmessenger|workplace|facebookwork|accountkit|igcdn|igsonar|igtv|instagram|cdninstagram|messenger|meta|atmeta|metaaiusercontent|metaaivm|llama|oculus|oculuscdn|oculusvr|threads|whatsapp|tfbnw)\.(?:com|net)|(?:wa|m|ig)\.me|(?:meta|muse|vibes)\.ai|ocul\.us)",
-    "Gaming": r"(?:steam.*|edge\.steam-dns\..*|xbox.*|nintendo\..*|nintendoswitch\..*|playstation.*|sonyentertainmentnetwork\..*|valve.*|gamepass\..*|minecraft.*|mojang\..*|bethesda\..*|forza\..*)",
+    "Gaming": r"(?:rockstargames\.com|rockstarnorth\.com|rsg\.(?:ms|sc)|steam.*|edge\.steam-dns\..*|xbox.*|nintendo\..*|nintendoswitch\..*|playstation.*|sonyentertainmentnetwork\..*|valve.*|gamepass\..*|minecraft.*|mojang\..*|bethesda\..*|forza\..*)",
 }
 
 
@@ -270,6 +270,37 @@ def enrich():
 core_cn = set()
 
 
+def voice_hosts(data):
+    # A wider prefix could route unrelated cloud services through AI on iOS.
+    rows = data["prefixes"]
+    check(isinstance(rows, list) and data.get("creationTime"), "voice schema")
+    hosts = set()
+    for item in rows:
+        check(set(item) == {"ipv4Prefix"}, "review new voice schema")
+        n = ip.IPv4Network(item["ipv4Prefix"])
+        check(n.prefixlen == 32 and n.is_global and not n.is_multicast, n)
+        hosts.add(str(n))
+    check(len(hosts) == len(rows) and 730 <= len(hosts) <= 990,
+          ("review voice source", len(hosts), len(rows)))
+    return hosts
+
+
+def audit_blocks():
+    # Classifier decisions about individual hosts do not override parent blocks.
+    blocked = rules["Reject", "suffix"]
+    dedicated = {"static.doubleclick.net", "static.ads-twitter.com", "sdk.adx.adwangmai.com"}
+    for row in sorted(audit):
+        if not row.startswith(("hold risk ", "hold ambiguous ", "hold sdk ")):
+            continue
+        host = row.split()[-1]
+        parent = hit(host, blocked)
+        if parent:
+            audit.add(f"effective reject {host} via {parent}")
+            if row.startswith(("hold risk ", "hold sdk ")):
+                check(host in dedicated and parent == host.split(".", 1)[1],
+                      f"review blocked child {host} via {parent}")
+
+
 def load():
     global files
     with tarfile.open(cache / "dlc") as tar:
@@ -307,6 +338,7 @@ def load():
                     continue
                 rules[g2, "suffix"].add(domain(x))
     enrich()
+    rules["AI", "ipv4"].update(voice_hosts(json.loads((cache / "voice").read_text())))
     for key, g in [
         ("official", "Telegram"),
         ("facebook", "Meta"),
@@ -458,6 +490,11 @@ def check_downloads(taken):
 def validate(taken):
     check_downloads(taken)
     final_block_check()
+    audit_blocks()
+    source = voice_hosts(json.loads((cache / "voice").read_text()))
+    check(not rules["AI", "ipv6"] and
+          set(map(str, ip.collapse_addresses(map(ip.ip_network, source)))) == rules["AI","ipv4"],
+          "AI addresses must exactly equal the official voice list")
     tests = {
         "AI": "chatgpt.com openai.com claude.ai gemini.google.com generativelanguage.googleapis.com grok.com x.ai perplexity.ai cursor.com sora.com",
         "Meta": "muse.ai production.museai.com hatch.ecto1.ai meta-agents-apps.workers.dev meta.ai facebook.com instagram.com fbcdn.net cdninstagram.com whatsapp.com whatsapp.net threads.net threads.com messenger.com",
@@ -481,7 +518,7 @@ def validate(taken):
     for x in "notmuse.ai other.workers.dev api.github.com google.com".split():
         check(not hit(x, rules["Meta", "suffix"] | rules["AI", "suffix"]), x)
     for g, addresses in [
-        ("Meta", "31.13.64.1 2a03:2880::1"),
+        ("Meta", "31.13.64.1 57.144.0.1 2a03:2880::1"),
         ("Telegram", "149.154.160.1 2001:b28:f23d::1"),
         ("ChinaIP", "223.5.5.5 2400:3200::1"),
     ]:
@@ -545,6 +582,7 @@ def emit():
                     providers["classical"].append("DOMAIN-KEYWORD," + x)
         check(rows, g)
         src = {
+            "AI": "v2fly/DLC + openai.com/chatgpt-voice.json (IP rules apply to all ports)",
             "Meta": "v2fly/DLC + Loyalsoldier/geoip CC BY-SA 4.0",
             "Telegram": "v2fly/DLC + core.telegram.org",
             "ChinaIP": "gaoyifan/china-operator-ip",
@@ -605,6 +643,8 @@ def emit():
     shutil.copytree("licenses", out / "licenses")
     shutil.copy("NOTICE.md", out)
     config(cmds, core)
+    shutil.copy(cache / "voice", out / "voice-source.json")
+    shutil.copy(cache / "official", out / "telegram-source.txt")
 
 
 def config(cmds, core):
@@ -632,6 +672,10 @@ def config(cmds, core):
             providers[key] = dict(
                 type="file", behavior=b, format=ext, path="./" + stem + "." + ext
             )
+            if g == "AI" and b == "ipcidr":
+                match = f"AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,{key},no-resolve)),"
+                routing.extend([match + names[g], match + "REJECT"])
+                continue
             routing.append(
                 "RULE-SET,"
                 + key
@@ -656,7 +700,7 @@ def config(cmds, core):
                 info,
                 type="http",
                 interval=86400,
-                url="https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/"
+                url="https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/"
                 + info["path"][2:],
             )
         write(

@@ -1,6 +1,10 @@
 import os, datetime, hashlib, json, subprocess, sys, concurrent.futures
 from pathlib import Path
 
+external = {
+    "official": "https://core.telegram.org/resources/cidr.txt",
+    "voice": "https://openai.com/chatgpt-voice.json",
+}
 sources = {
     "light": ("hagezi/dns-blocklists", "main", "adblock/light.txt"),
     "accelerated": (
@@ -15,7 +19,6 @@ sources = {
     "dlc": ("v2fly/domain-list-community", "master", ""),
     "facebook": ("Loyalsoldier/geoip", "release", "text/facebook.txt"),
     "telegram": ("Loyalsoldier/geoip", "release", "text/telegram.txt"),
-    "official": ("Loyalsoldier/geoip", "release", "comparison"),
     "china": ("gaoyifan/china-operator-ip", "ip-lists", "china.txt"),
     "china6": ("gaoyifan/china-operator-ip", "ip-lists", "china6.txt"),
 }
@@ -75,15 +78,16 @@ def ref(pair):
 
 
 def fetch(key):
-    repo, branch, path = sources[key]
-    sha, date = lock[key][:2] if locked else refs[repo, branch]
-    if key == "official":
-        sha = "live"
-    url = (
-        f"https://raw.githubusercontent.com/{repo}/{sha}/{path}"
-        if path
-        else f"https://codeload.github.com/{repo}/tar.gz/{sha}"
-    )
+    if key in external:
+        sha, date = "live", lock[key][1] if locked else stamp
+        url = external[key]
+    else:
+        repo, branch, path = sources[key]
+        sha, date = lock[key][:2] if locked else refs[repo, branch]
+        url = (
+            f"https://raw.githubusercontent.com/{repo}/{sha}/{path}"
+            if path else f"https://codeload.github.com/{repo}/tar.gz/{sha}"
+        )
     target = cache / key
     if key == "official":
         url = "https://core.telegram.org/resources/cidr.txt"
@@ -105,5 +109,5 @@ stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S
 with concurrent.futures.ThreadPoolExecutor(5) as pool:
     if not locked:
         refs = dict(pool.map(ref, {v[:2] for v in sources.values()}))
-    result = dict(pool.map(fetch, sources))
+    result = dict(pool.map(fetch, [*sources, *external]))
 (cache / "lock.json").write_text(json.dumps(result, indent=2) + "\n")

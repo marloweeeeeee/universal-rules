@@ -90,7 +90,7 @@ class Routing(unittest.TestCase):
         ):
             self.assertTrue(b.protected_block(name), name)
         self.assertFalse(b.protected_block("ads.example.org"))
-        self.assertFalse(b.protected_block("ad.qq.com"))
+        self.assertTrue(b.protected_block("ad.qq.com"))
 
     def test_manual_bypass(self):
         for kind, value in [
@@ -136,3 +136,30 @@ class DriftTests(unittest.TestCase):
     def test_address_count(self):
         from changes import risks
         self.assertTrue(risks("ChinaIP.ipv6", {"2400::/48"}, {"2400::/20"}))
+
+    def test_pure_deletion(self):
+        from changes import risks
+        small = {"31.13.64.0/18"}
+        self.assertTrue(risks("Meta.ipv4", small | {"57.144.0.0/14"}, small))
+
+    def test_equal_volume_swap_and_split(self):
+        from changes import risks
+        old = {"2a03:2880::/32"}
+        self.assertTrue(risks("Meta.ipv6", old, {"2400:3200::/32"}))
+        self.assertFalse(risks("Meta.ipv6", old, {"2a03:2880::/33","2a03:2880:8000::/33"}))
+
+    def test_shadowed_api(self):
+        with patch.object(b, "audit", {"hold risk api.shop.test"}), patch.object(
+            b, "rules", {("Reject", "suffix"): {"shop.test"}}):
+            with self.assertRaises(ValueError):
+                b.audit_blocks()
+
+    def test_voice_input(self):
+        rows = [{"ipv4Prefix":f"20.0.{x//256}.{x%256}/32"} for x in range(859)]
+        def parse(items):
+            return b.voice_hosts(dict(creationTime="2026-12-11T18:32:40Z",prefixes=items))
+        self.assertEqual(len(parse(rows)), 859)
+        for bad in [rows[:100], rows+rows[:1], rows+[{"ipv4Prefix":"10.0.0.1/32"}],
+                    rows+[{"ipv4Prefix":"20.1.0.0/16"}], rows+[{"ipv6Prefix":"2606:4700::/32"}]]:
+            with self.assertRaises(ValueError):
+                parse(bad)
