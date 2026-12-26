@@ -87,6 +87,17 @@ def ref(pair):
     return pair, sha
 
 
+def reviewed_refs(refs):
+    # 2026-12-26: quarantine one specific operator snapshot (1658 -> 1305
+    # IPv6 prefixes). Keep both families at the last verified commit together.
+    # New upstream commits go through normal validation, including the 15% gate.
+    pair = sources["china6"][:2]
+    if refs.get(pair) == "d3b9d8d54f1394aa66e73f422cb9a2cb6e1c8687":
+        print("::warning::ChinaIP d3b9d8d5 quarantined; using verified dual-stack 47dc9c6d")
+        return {**refs, pair: "47dc9c6d76780205b0d7d15523dbe87527b78cc1"}
+    return refs
+
+
 def fetch(key, lock, refs, stamp):
     locked = lock is not None
     if key in external:
@@ -128,5 +139,7 @@ if __name__ == "__main__":
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     with concurrent.futures.ThreadPoolExecutor(5) as pool:
         refs = {} if lock is not None else dict(pool.map(ref, {v[:2] for v in sources.values()}))
+        if lock is None:
+            refs = reviewed_refs(refs)
         result = dict(pool.map(lambda k: fetch(k, lock, refs, stamp), [*sources, *external]))
     (cache / "lock.json").write_text(json.dumps(result, indent=2) + "\n")

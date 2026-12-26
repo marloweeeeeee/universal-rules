@@ -266,6 +266,17 @@ class SourceFallback(unittest.TestCase):
     def setUp(self):
         self.enterContext(patch("builtins.print"))
 
+    def test_quarantine_only_reviewed_operator_snapshot(self):
+        import sync
+        pair = sync.sources["china6"][:2]
+        self.assertEqual(pair, sync.sources["china"][:2])
+        other = sync.sources["anti"][:2]
+        refs = {pair: "d3b9d8d54f1394aa66e73f422cb9a2cb6e1c8687", other: "a"*40}
+        self.assertEqual(sync.reviewed_refs(refs),
+                         {pair: "47dc9c6d76780205b0d7d15523dbe87527b78cc1", other: "a"*40})
+        refs[pair] = "b"*40
+        self.assertEqual(sync.reviewed_refs(refs), refs)
+
     def test_same_commit_and_path(self):
         import sync
         sha = "a" * 40
