@@ -13,6 +13,21 @@ class Routing(unittest.TestCase):
     def put(self, g, x, k="suffix"):
         b.rules[g, k].add(x)
 
+    def test_mobile_ads_need_two_exact_lists_and_review(self):
+        host = "ads-splash-i1.xhscdn.com"
+        mixed = {host, "xhscdn.com", "ad.qq.com", "login.xhscdn.com", "ads-splash-i99.xhscdn.com"}
+        self.assertEqual(b.mobile_ads(set(), set(), mixed, mixed), {host})
+        self.assertEqual(b.mobile_ads(mixed, mixed, set(), set()), {host})
+        self.assertFalse(b.mobile_ads(mixed, {"xhscdn.com"}, set(), set()))
+        self.assertFalse(b.mobile_ads(set(), set(), set(), set()))
+
+    def test_mobile_ads_protection_has_priority(self):
+        host = "adservice.kugou.com"
+        self.put("Reject", host)
+        with patch.object(b, "safe_hosts", {"kugou.com"}):
+            with self.assertRaisesRegex(ValueError, "unsafe reject"):
+                b.final_block_check()
+
     def test_parent(self):
         self.put("Reject", "ads.example.cn")
         self.put("ChinaDomain", "example.cn")

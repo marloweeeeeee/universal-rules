@@ -105,6 +105,32 @@ verified_sdk = {
     "pgdt.ugdtimg.com",
 }
 
+# Only these individual ad delivery hosts can use the two-list exception.
+# Do not infer authorization from a parent suffix or count sibling hosts.
+mobile_ad_hosts = frozenset("""
+    splash-online-decision.xiaohongshu.com
+    ads-splash-i1.xhscdn.com ads-splash-i2.xhscdn.com
+    ads-splash-v1.xhscdn.com ads-splash-v2.xhscdn.com
+    ads-i8.xhscdn.com ads-i10.xhscdn.com ads-v1.xhscdn.com
+    splashimgbssdl.yun.kugou.com adservice.kugou.com
+    adsebs.ximalaya.com adexpo.tencentmusic.com nadvideo.baidu.com
+    p1-lm.adkwai.com p2-lm.adkwai.com p3-lm.adkwai.com
+    openadapi.fancydsp.com adv-api.shenshiads.com xadsmartget.adgain.cn
+    rtb.voiceads.cn rtb.adxsenmeng.com rtb.julang.taobao.com
+""".split())
+
+
+def mobile_ads(anti, awa, lite, light):
+    sources = {"anti": anti, "awa": awa, "lite": lite, "light": light}
+    approved = set()
+    for host in mobile_ad_hosts:
+        evidence = [key for key, source in sources.items() if host in source]
+        if len(evidence) >= 2:
+            approved.add(host)
+        audit.add(f"mobile {'candidate' if host in approved else 'hold'} {host} {','.join(evidence) or '-'}")
+    return approved
+
+
 def protected_block(x):
     return (
         x in safe_parents
@@ -213,7 +239,8 @@ def enrich():
     )
     light = {x[2:-1] for x in records if re.fullmatch(r"\|\|[a-z0-9.-]+\^", x)}
     check(len(light) > 70000, "truncated Light")
-    candidates = anti & (lite | awa | light)
+    mobile = mobile_ads(anti, awa, lite, light)
+    candidates = (anti & (lite | awa | light)) | mobile
     existing = rules["Reject", "suffix"]
     cn_parents = {p for x in cn for p in parents(x)}
     reject_exclusions.update(cn_parents)
@@ -229,7 +256,7 @@ def enrich():
             existing.remove(x)
             audit.add("hold base " + x)
     # Explicit ad-serving hosts only. SDK bootstrap and shared CDNs stay protected.
-    confirmed = reviewed_ads & anti & light & awa & lite
+    confirmed = (reviewed_ads & anti & light & awa & lite) | mobile
     confirmed.update(verified_sdk & anti & awa)
     # Individually reviewed ad assets. Do not generalize to the CDN parent.
     assets = set("adsfile.bssdlbig.kugou.com adsfilebssdlbig.ali.kugou.com adsfileretry.service.kugou.com adsfs.heytapimage.com nadvideo2.baidu.com".split())
