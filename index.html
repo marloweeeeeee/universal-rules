@@ -5,9 +5,11 @@
 *{box-sizing:border-box}body{--bg:#f3f5f6;--card:white;--ink:#162427;--dim:#526468;--accent:#006b57;--soft:#dff4eb;--line:#879b982b;margin:auto;max-width:590px;padding:40px 18px 56px;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
 @media(prefers-color-scheme:dark){body{--bg:#101617;--card:#1b2426;--ink:#f5f7f7;--dim:#aebdbf;--accent:#87e1c7;--soft:#193f39}}
 small{color:var(--accent);font-weight:700;letter-spacing:.16em}h1{font-size:30px;margin:6px 0 8px;letter-spacing:-.04em}p,footer{color:var(--dim);font-size:14px;margin:0}h2{font-size:16px;margin:24px 2px 9px}section{background:var(--card);border-radius:17px;padding:0 14px}article{display:flex;align-items:center;gap:6px;padding:11px 0;scroll-margin:22vh}article+article{border-top:1px solid var(--line)}article:target{outline:2px solid var(--accent);outline-offset:4px;border-radius:9px}div{flex:1;min-width:0}b{font-size:16px;overflow-wrap:anywhere}span{display:block;color:var(--dim);font-size:13px}button,a{color:var(--accent);font:inherit;font-size:14px}button{background:none;border:none;padding:0 6px;height:44px;cursor:pointer}article a{background:var(--soft);text-decoration:none;border-radius:12px;font-weight:650;padding:11px 14px}footer{margin:24px 2px}footer a{display:inline-block;margin-top:14px}input{width:100%;padding:10px}article:has(input){flex-wrap:wrap}select{font:inherit;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:9px;padding:6px}label{display:flex;align-items:center;justify-content:space-between;margin:18px 0;color:var(--dim);font-size:14px}
+#guide{font-size:13px;color:var(--dim);padding:12px 14px;background:var(--card);border-radius:14px}#guide strong{font-weight:600;color:var(--accent)}#guide p{font-size:13px;margin-top:4px}
 </style>
 <header><small>UNIVERSAL RULES</small><h1>导入 Anywhere</h1><p>在 Safari 中点「导入」，到 Anywhere 确认订阅。已有同名订阅请直接刷新。</p></header>
-<label>订阅来源<select id="source"><option selected value="raw">GitHub 原始地址</option><option value="cdn">jsDelivr</option><option value="fastly">Fastly</option></select></label>
+<label>订阅来源<select id="source"><option selected value="raw">GitHub Raw（推荐）</option><option value="cdn">jsDelivr（备用）</option><option value="fastly">Fastly（备用）</option></select></label>
+<aside id="guide"><strong id="counts" aria-live="polite">已有订阅如何核对</strong><p id="hint"></p></aside>
 <main></main>
 <footer>每次导入一份。AI 和 Meta 需手动选择住宅出口。AI 内的语音 IP 匹配所有端口。若无法唤起，请复制地址到 Anywhere 添加规则订阅。切换来源只影响新链接。<br><a href="https://github.com/marloweeeeeee/universal-rules">查看源代码与使用说明 ↗</a></footer>
 <script>
@@ -16,6 +18,9 @@ const groups=[['常用规则',[['AI','住宅出口 · 含语音 IP'],['Meta','�
 const el=(tag,s)=>{const n=document.createElement(tag);n.textContent=s||'';return n};
 const select=document.querySelector('select'), main=document.querySelector('main');
 function render(){
+ document.querySelector('#hint').textContent=select.value==='raw'
+ ?'若刷新后 AI 仍只有 89 条，点「复制」获取主源地址，替换旧链接并保留住宅出口。'
+ :'备用 CDN 可能滞后。若条数不符，切回 GitHub Raw，再复制对应地址。';
  main.replaceChildren();
  for(const [title,rules] of groups){
  const section=el('section');main.append(el('h2',title),section);
@@ -31,4 +36,12 @@ function render(){
  }
 }
 select.onchange=render;render();
+// Import links work even if Raw cannot be reached from this network.
+fetch(base.raw+'counts.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{
+ if(!data)return;
+ const n=['AI.suffix','AI.ipv4','Meta.suffix','Meta.ipv4','Meta.ipv6','Reject.suffix'].map(k=>data[k]);
+ if(!n.every(v=>Number.isSafeInteger(v)&&v>0))return;
+ const [a,b,c,d,e,f]=n;
+ document.querySelector('#counts').textContent='Raw 条数 · AI '+(a+b)+' / Meta '+(c+d+e)+' / Reject '+f;
+}).catch(()=>{});
 </script></html>
