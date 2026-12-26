@@ -2,7 +2,7 @@
 
 已登记的 Guard 与当前发布版覆盖一致。
 
-登记基准 [b60dd94](https://github.com/marloweeeeeee/universal-rules/blob/b60dd94b7fbd705c320985cf61563f798c0afc5c/remote-mrs.yaml) · 当前发布 [b60dd94](https://github.com/marloweeeeeee/universal-rules/blob/b60dd94b7fbd705c320985cf61563f798c0afc5c/remote-mrs.yaml)
+登记基准 [b60dd94](https://github.com/marloweeeeeee/universal-rules/blob/b60dd94b7fbd705c320985cf61563f798c0afc5c/remote-mrs.yaml) · 当前发布 [098b323](https://github.com/marloweeeeeee/universal-rules/blob/098b3239d546cc2ca02f1497dffb0b15440d2dfd/remote-mrs.yaml)
 
 下次 IP 复核 2027-03-26（北京时间）。没有差异时不提醒。
 
