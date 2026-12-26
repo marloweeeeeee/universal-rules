@@ -42,6 +42,8 @@
         "+.claudepages.dev",
         "+.claudestudio.com",
         "+.claudeusercontent.com",
+        "+.cloudaicompanion.googleapis.com",
+        "+.cloudcode-pa.googleapis.com",
         "+.crixet.com",
         "+.cursor-cdn.com",
         "+.cursor.com",
@@ -1241,11 +1243,16 @@
     "RULE-SET,Gaming-domain,🎮 游戏",
     "RULE-SET,Gaming-domain,REJECT",
     "RULE-SET,Protect-domain,🚀 默认",
+    "RULE-SET,Protect-domain,REJECT",
     "RULE-SET,Reject-domain,REJECT",
     "DOMAIN-SUFFIX,google.com,🚀 默认",
+    "DOMAIN-SUFFIX,google.com,REJECT",
     "DOMAIN-SUFFIX,googleapis.com,🚀 默认",
+    "DOMAIN-SUFFIX,googleapis.com,REJECT",
     "DOMAIN-SUFFIX,googleusercontent.com,🚀 默认",
+    "DOMAIN-SUFFIX,googleusercontent.com,REJECT",
     "DOMAIN-SUFFIX,gstatic.com,🚀 默认",
+    "DOMAIN-SUFFIX,gstatic.com,REJECT",
     "RULE-SET,ChinaDomain-domain,DIRECT",
     "AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,AI-ipcidr,no-resolve)),🤖 AI",
     "AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,AI-ipcidr,no-resolve)),REJECT",
@@ -1256,6 +1263,7 @@
     "RULE-SET,Telegram-ipcidr,📲 Telegram,no-resolve",
     "RULE-SET,Telegram-ipcidr,REJECT,no-resolve",
     "RULE-SET,ChinaIP-ipcidr,DIRECT,no-resolve",
-    "MATCH,🚀 默认"
+    "MATCH,🚀 默认",
+    "MATCH,REJECT"
   ]
 }

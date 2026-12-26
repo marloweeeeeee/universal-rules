@@ -34,6 +34,8 @@ payload:
   - "+.claudepages.dev"
   - "+.claudestudio.com"
   - "+.claudeusercontent.com"
+  - "+.cloudaicompanion.googleapis.com"
+  - "+.cloudcode-pa.googleapis.com"
   - "+.crixet.com"
   - "+.cursor-cdn.com"
   - "+.cursor.com"
