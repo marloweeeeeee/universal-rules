@@ -21,10 +21,13 @@ cases = {
     "测试直连": "www.apple.com.cn www.icloud.com.cn assets1.xboxlive.cn p0.meituan.net e.dianping.com e.meituan.com waimaie.meituan.com www.dpfile.com xhslink.com pgy.xiaohongshu.com ad.xiaohongshu.com ark.xiaohongshu.com ad.weixin.qq.com ad.oceanengine.com ad.qq.com e.qq.com jzt.jd.com e.kuaishou.com open.e.kuaishou.cn g.click.taobao.com baichuan-sdk.alicdn.com sms.ads.oppomobile.com api.ad.xiaomi.com api.cupid.iqiyi.com mmbiz.qpic.cn www.xiaopeng.com wh.gov.cn hust.edu.cn www.12306.cn login.taobao.com mapi.m.jd.com passport.jd.com api.mch.weixin.qq.com weixin.qq.com alipay.com alipayobjects.com tenpay.com www.bilibili.com douyin.com douyinvod.com xiaohongshu.com xhscdn.com sns-webpic-qc.xhscdn.com edith.xiaohongshu.com www.kugou.com www.ximalaya.com qpic.cn baidustatic.com alicdn.com 360buyimg.com amap.com ctrip.com meituan.com dianping.com cnnic.cn aqara.cn ctldl.windowsupdate.com iosapps.itunes.apple.com swcdn.apple.com download.windowsupdate.com alibaba.cdn.steampipe.steamcontent.com 223.5.5.5 2400:3200::1",
     "REJECT": "doubleclick.net google-analytics.com pcdn.xmcdn.com ad.browser.qq.com ads-video-qc.xhscdn.com adserver.unityads.unity3d.com",
 }
+cases["🤖 AI"] += " cloudcode-pa.googleapis.com cloudaicompanion.googleapis.com"
 cases["测试直连"] += (
+    " dpurl.cn www.unionpay.com www.95516.com shouqianba.com keruyun.com pospal.cn"
+    " miwifi.com hisense.com hismarttv.com 10086.cn 10010.com"
     " img2.360buyimg.com hybrid.miniapp.taobao.com amdcopen.m.taobao.com"
     " wxa.wxs.qq.com wximg.wxs.qq.com wxsnsdy.tc.qq.com tdc.qq.com"
-    " sdkconfig.video.qq.com vpic.video.qq.com feed-image.baidu.com"
+    " sdkconfig.ad.intl.xiaomi.com sdkconfig.video.qq.com vpic.video.qq.com feed-image.baidu.com"
     " search.ixigua.com client-api.ele.me store.xiaohongshu.com"
     " miniapp.bilibili.com pay.weixin.qq.com pay.jd.com"
 )
@@ -97,6 +100,10 @@ def exercise(cfg, root, counts, targets, server, requested):
     cfg["mixed-port"] = tcp
     cfg["external-controller"] = f"127.0.0.1:{api}"
     cfg["rules"] = [r.replace(",DIRECT", ",测试直连") for r in cfg["rules"]]
+    # Stop a regression here rather than letting an unmatched probe leave the test.
+    cfg["proxy-groups"].append(dict(name="unmatched-probe", type="select", proxies=["REJECT"]))
+    cfg["rules"].append("MATCH,unmatched-probe")
+    cfg["rules"].insert(0, "DOMAIN,replay-ready.invalid,REJECT")
     tunnels = {}
     for mode, h, dest in targets:
         if mode == "UDP":
@@ -112,13 +119,25 @@ def exercise(cfg, root, counts, targets, server, requested):
                                 stdout=log, stderr=subprocess.STDOUT)
         try:
             ready(proc, api, tcp, counts, server, requested)
+            # An open socket can precede the first observable route decision.
+            # Only retry this sentinel. Each actual assertion still runs once.
+            for _ in range(15):
+                send_tcp("replay-ready.invalid", tcp)
+                time.sleep(.05)
+                if b"--> replay-ready.invalid:443 " in os.pread(log.fileno(), os.fstat(log.fileno()).st_size, 0):
+                    break
+            else:
+                raise ValueError("No routing log after startup")
             for mode, h, dest in targets:
                 if mode == "TCP":
                     send_tcp(h, tcp)
-            for p in tunnels:
-                with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+            # Keep source ports distinct until all UDP tunnels have been exercised.
+            from contextlib import ExitStack
+            with ExitStack() as stack:
+                for p in tunnels:
+                    sock = stack.enter_context(socket.socket(socket.AF_INET, socket.SOCK_DGRAM))
                     sock.sendto(b"test", ("127.0.0.1", p))
-            time.sleep(.4)
+                time.sleep(.4)
         except Exception:
             print(os.pread(log.fileno(), 100000, 0).decode()[-1800:])
             raise
@@ -192,11 +211,15 @@ def replay(fmt, server):
             cold = scenario in ("missing", "cold")
             cfg["proxies"] = [dict(name="tcp-only", type="socks5", server="127.0.0.1", port=9, udp=False)]
             cfg["proxy-groups"] = [
-                dict(name=k, type="select", proxies=["tcp-only" if blocked and k not in ("🚀 默认","测试直连") else "REJECT"])
+                dict(name=k, type="select", proxies=["tcp-only" if blocked and k != "测试直连" else "REJECT"])
                 for k in cases if k != "REJECT"]
             targets = {}
             if blocked:
                 targets.update({("UDP", h, 3478): "REJECT" for h in udp})
+                for h in ("api.github.com", "www.google.com", "unknown.invalid",
+                          "other.googleapis.com", "lh3.googleusercontent.com", "www.gstatic.com"):
+                    targets["UDP", h, 443] = "REJECT"
+                targets["UDP", "www.12306.cn", 443] = "测试直连"
             elif scenario == "damaged" and fmt == "yaml":
                 for h in ("muse.ai", "production.museai.com", "hatch.ecto1.ai", "meta-agents-apps.workers.dev"):
                     targets["TCP", h, 443] = "REJECT"
@@ -211,7 +234,7 @@ def replay(fmt, server):
             for h in sample:
                 targets["UDP", h, 3478] = "REJECT" if cold or blocked else "🤖 AI"
             for dest in (3478, 443):
-                targets["UDP", "1.1.1.1", dest] = "🚀 默认"
+                targets["UDP", "1.1.1.1", dest] = "REJECT" if blocked else "🚀 默认"
                 targets["UDP", "223.5.5.5", dest] = "测试直连"
             exercise(cfg, root, expected, targets, server, requested)
             print(fmt, scenario, len(targets), "passed", flush=True)

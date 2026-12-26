@@ -3,7 +3,7 @@ from pathlib import Path
 from ipaddress import ip_network, collapse_addresses
 import json
 import os
-from build import approved_reject_change, check, parents, clean
+from build import ipv6_repack, check, parents, clean
 
 def risks(name, old, new):
     added = new - old
@@ -54,8 +54,8 @@ def main():
                   "voice onboarding")
             continue
         if max(len(plus),len(minus)) > max(1,len(old)*.15):
-            if not minus and approved_reject_change(name, prior, current):
-                report.append("Verified exact Reject expansion from reviewed snapshot")
+            if ipv6_repack(name, old, new):
+                report.append("Verified ChinaIP IPv6 regrouping: bidirectional overlap, gain and loss each <= 0.5%")
             else:
                 issues.append(name+" excessive turnover")
         issues.extend(name+" "+r for r in risks(name,old,new))

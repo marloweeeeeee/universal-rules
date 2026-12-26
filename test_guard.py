@@ -80,3 +80,33 @@ class Coverage(unittest.TestCase):
         with patch.object(guard, "git", side_effect=[config("one.test"), config("two.test")]):
             with self.assertRaisesRegex(ValueError, "differ"):
                 guard.read_snapshot("a"*40)
+
+    def test_only_new_uncovered_names(self):
+        lines = ["unsupported AI full:chat.test", "unsupported Meta full:a.meta.test",
+                 "review Meta candidate.test", "review Streaming media.test",
+                 "unsupported AI regexp:.*", "review AI malformed/name"]
+        self.assertEqual(guard.review_targets(lines, {"meta.test"}), ["candidate.test", "chat.test"])
+        today = date(2026, 12, 26)
+        diff = guard.pending({}, {"chat.test"}, {"chat.test", "new.test"}, today)
+        self.assertEqual(diff, {"new.test": today.isoformat()})
+        prior = {"pending": diff}
+        self.assertEqual(guard.pending(prior, {"new.test"}, {"new.test"}, today), diff)
+        self.assertFalse(guard.pending(prior, {"new.test"}, set(), today))
+        self.assertFalse(guard.pending(prior, {"new.test"}, {"new.test"}, date(2027, 1, 2)))
+
+    def test_health_retries_and_stale_mirrors(self):
+        from datetime import datetime, timedelta
+        now = datetime.fromisoformat("2026-12-26T10:30:00+08:00")
+        env = dict(GITHUB_RUN_ID="1", BUILD_RESULT="success", PUBLISH_RESULT="success",
+                   DELIVERY_RESULT="success", MIRRORS='["Fastly/AI"]')
+        one = guard.health({}, env, now)
+        self.assertFalse(one["persistent"])
+        two = guard.health({"health": one}, env, now + timedelta(hours=21))
+        self.assertEqual(two["persistent"], ["Fastly/AI"])
+        failed = dict(env, BUILD_RESULT="failure", PUBLISH_RESULT="skipped", DELIVERY_RESULT="skipped", MIRRORS="")
+        three = guard.health({"health": two}, failed, now + timedelta(days=1))
+        self.assertIn("failed_since", three)
+        self.assertEqual(three["mirror_since"], one["mirror_since"])
+        ok = guard.health({"health": three}, dict(env, MIRRORS="[]"), now + timedelta(days=2))
+        self.assertFalse(ok["mirror_since"])
+        self.assertNotIn("failed_since", ok)

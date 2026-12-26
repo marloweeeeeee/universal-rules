@@ -1,10 +1,10 @@
-# Universal Rules · v1.2.1
+# Universal Rules · v1.3.0
 
 Anywhere 与 mihomo 共用的分流数据。节点只在客户端选择。每天北京时间 09:17 构建，全部检查通过才将同一提交原子推送至 dist 与 live。订阅使用 live，dist 用于对照审计。
 
-**Anywhere**　现有订阅刷新即可，名称、图标和分组不变。AI 和 Meta 选同一住宅出口，内置 ChatGPT、Claude 若已指定出口也要与它们一致。AI 的语音 IP 匹配所有端口。新订阅首选 GitHub Raw。若刷新后 AI 仍是旧版 89 条，检查来源，切换时避免启用两份同名订阅。[当前条数](https://github.com/marloweeeeeee/universal-rules/blob/live/counts.json) 中 AI 的域名数与 IPv4 网段数相加即为手机条数。
+**Anywhere**　现有订阅刷新即可，名称、图标和分组不变。AI 和 Meta 选同一住宅出口，内置 ChatGPT、Claude 若已指定出口也要与它们一致。AI 的语音 IP 匹配所有端口。新订阅首选 GitHub Raw。切换时避免启用两份同名订阅。[当前条数](https://github.com/marloweeeeeee/universal-rules/blob/live/counts.json) 中 AI 的域名数与 IPv4 网段数相加即为手机条数。
 
-**mihomo**　v1.2.1 加入住宅出口保护。远程规则失效且缓存缺失时，片段内已知的 AI、Meta 域名、Meta 双栈 IP 和语音 UDP 3478 请求会被拒绝，避免走默认组。正常命中仍按原五组分流。升级需要合并整份新版片段的 `rule-providers` 和 `rules`，只刷新旧 provider 无法添加保护。手机升级与家庭网关切换互相独立。[设计与验证](DESIGN.md) · [发布差异](https://github.com/marloweeeeeee/universal-rules/blob/live/changes.txt)
+**mihomo**　v1.3.0 在住宅出口保护基础上补齐默认组的 UDP 兜底。默认节点不支持 UDP 时，默认组流量会拒绝该次 UDP 请求。国内直连照常。远程规则失效且缓存缺失时，片段内已知的 AI、Meta 域名、Meta 双栈 IP 和语音 UDP 3478 请求会被拒绝，避免走默认组。正常命中仍按原五组分流。升级需要合并整份新版片段的 `rule-providers` 和 `rules`，只刷新旧 provider 无法添加保护。手机升级与家庭网关切换互相独立。[设计与验证](DESIGN.md) · [发布差异](https://github.com/marloweeeeeee/universal-rules/blob/live/changes.txt)
 
 ## [在 Anywhere 中导入规则 ↗](https://marloweeeeeee.github.io/universal-rules/index.html)
 
@@ -48,11 +48,13 @@ Reject 在 2026-12-26 扩展了开屏、广告投放和追踪规则，新增的�
 
 日常仍由 HTTP provider 自动更新。内联保护覆盖导入片段时的快照，日后新增或退役的域名和地址需同步更新片段才能改变保护范围。包内校验用于发现缺件和混版，不能代替来源验证。
 
-### Guard 监测
+### Guard 与发布监测
 
 [查看当前差异](https://github.com/marloweeeeeee/universal-rules/tree/guard-status) · [机器可读报告](https://github.com/marloweeeeeee/universal-rules/blob/guard-status/status.json)
 
 Actions 每天对照已登记的 Guard 和实际发布的 live。AI 与 Meta 域名覆盖变化当次提醒。语音和 Meta 双栈地址的普通变化每三个月集中复核。没有差异不提醒。报告独立保存，不访问设备，不会触发路由器重载。
+
+报告还记录构建、发布、下载验证的结果，以及同一镜像同一路径连续异常至少 20 小时的项目。检查时间取自工作流，规则无变化也会更新。最近七天新增、尚无住宅覆盖的 AI 与 Meta 候选只供复核，详见 [审计方法](DESIGN.md#v130)。
 
 确认已换用完整片段后，只需把 [guard-base.json](guard-base.json) 的 `snapshot` 更新为所用 **live 产物的 40 位提交 SHA**，`confirmed` 填确认日期（北京时间）。版本标签和 main 指向源码，不能作为基准。只刷新 HTTP provider 或 Anywhere 订阅时不改此文件。不要上传路由器配置。
 
@@ -82,7 +84,7 @@ python3 replay.py
 
 candidate/ 包含可读 text、anywhere、mihomo、counts.json、audit.txt 和 lock.json。复现某次产物时检出当次发布说明中的源提交，把该 dist 快照的 telegram-source.txt 与 voice-source.json 分别复制到 .cache/official 与 .cache/voice，改用 python3 sync.py 路径/lock.json --locked。输入摘要不一致会停止。编译器固定版本与 SHA-256。
 
-每日与 main 推送触发。按分类和类型比较上次成功数量，变化超过 5% 告警，超过 15% 且多于一条阻断，缺类型也阻断。语音地址另按单个 IP 比较，损失超过 5% 时复取一次，仍异常就保留旧版。首次使用 baseline.json。检查关键域名、双栈、冲突、格式回读、内核加载和订阅故障。构建失败保留旧版。手机任一分片的名称、图标或内容变化都会触发发布，只有生成时间变化时跳过。
+每日与 main 推送触发。按分类和类型比较上次成功数量，变化超过 5% 告警，超过 15% 且多于一条阻断，缺类型也阻断。唯一的数量例外是通过双向重叠、地址增减与条目变动三项检查的国内 IPv6 重聚合。语音地址另按单个 IP 比较，损失超过 5% 时复取一次，仍异常就保留旧版。首次使用 baseline.json。检查关键域名、双栈、冲突、格式回读、内核加载和订阅故障。构建失败保留旧版。手机任一分片的名称、图标或内容变化都会触发发布，只有生成时间变化时跳过。
 
 ## 误拦处理
 

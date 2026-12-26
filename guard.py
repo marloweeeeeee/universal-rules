@@ -6,7 +6,7 @@ import os
 import re
 import subprocess
 import sys
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -111,6 +111,50 @@ def status(base, live, diff, previous, today):
     return result
 
 
+def review_targets(audit, coverage):
+    """Names only. Never infer that an unreviewed exact host is a safe suffix."""
+    found = set()
+    for line in audit:
+        match = re.fullmatch(r"(?:unsupported (?:AI|Meta) full:|review (?:AI|Meta) )"
+                             r"([a-z0-9-]+(?:\.[a-z0-9-]+)+)", line)
+        if match:
+            found.add(match[1])
+    return uncovered(found, coverage)
+
+
+def pending(previous, old, current, today):
+    active = {k: v for k, v in previous.get("pending", {}).items()
+              if k in current and (today - date.fromisoformat(v)).days < 7}
+    active.update({host: today.isoformat() for host in current - old})
+    return active
+
+
+def health(previous, env, now):
+    prior = previous.get("health", {})
+    checks = {key: env[key.upper() + "_RESULT"] for key in ("build", "publish", "delivery")}
+    stamp = now.isoformat(timespec="seconds")
+    result = dict(checked_at=stamp, run=env["GITHUB_RUN_ID"], jobs=checks)
+    if any(v != "success" for v in checks.values()):
+        result["failed_since"] = prior.get("failed_since", stamp)
+    # Track the same path on the same mirror, not just a count of failures.
+    mirrors = json.loads(env.get("MIRRORS") or "[]")
+    since = prior.get("mirror_since", {})
+    if checks["delivery"] != "success" and not env.get("MIRRORS"):
+        mirrors = list(since)  # Skipped checks cannot establish recovery.
+    result["mirror_since"] = {k: since.get(k, stamp) for k in mirrors}
+    result["persistent"] = sorted(k for k, t in result["mirror_since"].items()
+                                  if now - datetime.fromisoformat(t) >= timedelta(hours=20))
+    return result
+
+
+def review_snapshot(sha):
+    # Older live revisions have audit.txt only.
+    if git("ls-tree", "--name-only", sha, "review.txt"):
+        return set(git("show", sha + ":review.txt").splitlines())
+    return set(review_targets(git("show", sha + ":audit.txt").splitlines(),
+                              read_snapshot(sha)["hosts"]))
+
+
 def markdown(report, repo):
     def link(sha):
         return f"[{sha[:7]}](https://github.com/{repo}/blob/{sha}/remote-mrs.yaml)"
@@ -137,6 +181,15 @@ def markdown(report, repo):
             if values:
                 lines += ["", f"### {label} · {title}", "", "```", *values, "```"]
     lines += ["", "仅比较已登记与已发布的公开片段。未连接或修改设备。"]
+    if "health" in report:
+        info = report["health"]
+        lines += ["", "## 发布检查", "", info["checked_at"],
+                  f"[Actions](https://github.com/{repo}/actions/runs/{info['run']})",
+                  " · ".join(f"{k} {v}" for k, v in info["jobs"].items()),
+                  f"镜像待同步 {len(info['mirror_since'])} 项，其中持续至少 20 小时 {len(info['persistent'])} 项。"]
+    if report.get("pending"):
+        lines += ["", "## 最近七天新增待核对域名", "", "仅提示人工核对，未自动加入住宅出口。", ""]
+        lines.extend(f"- {day} `{host}`" for host, day in sorted(report["pending"].items()))
     return "\n".join(lines) + "\n"
 
 
@@ -150,8 +203,14 @@ def main(dest):
     previous = {}
     if git("branch", "-r", "--list", "origin/guard-status"):
         previous = json.loads(git("show", prior + ":status.json"))
-    today = datetime.now(ZoneInfo("Asia/Shanghai")).date()
+    now = datetime.now(ZoneInfo("Asia/Shanghai"))
+    today = now.date()
     result = status(base, live, compare(before, current), previous, today)
+    old = previous.get("live", live)
+    targets = review_snapshot(live)
+    result["pending"] = pending(previous, targets if old == live else review_snapshot(old), targets, today)
+    if "BUILD_RESULT" in os.environ:
+        result["health"] = health(previous, os.environ, now)
     doc = markdown(result, os.environ.get("GITHUB_REPOSITORY", "marloweeeeeee/universal-rules"))
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "README.md").write_text(doc)

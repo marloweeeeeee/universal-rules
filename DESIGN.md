@@ -133,3 +133,11 @@ Guard 是配置片段内的静态保护。每天检查最近一次确认使用�
 - audit.txt 记录候选证据或搁置原因，去重、冲突处理和墓碑之后，以 [实际域名](https://github.com/marloweeeeeee/universal-rules/blob/live/text/Reject.suffix) 和 [本次发布差异](https://github.com/marloweeeeeee/universal-rules/blob/live/changes.txt) 为准。
 
 首次扩容只认可新旧文本 SHA-256 均与已检查快照一致且没有删除的变更。任何不同内容仍受 15% 限制，后续按上一版实际发布数据比较。配置片段、URL 和图标不变。规则输出是后缀匹配，包含下级域名。离线回放能验证分流结果，不能证明某个 App 的实际体验。重点观察开屏等待、激励视频、微信小程序、京东图片、淘宝跳转、视频起播与投屏。遇到误拦时先在 protect-reject.txt 保护业务主机，再验证正常出口。
+
+## v1.3.0
+
+- **默认出口**　Protect、Google 四个默认后缀和最后的 MATCH 均加同条件 REJECT。仅当该出口被内核跳过时生效，国内直连不变。回放同时检查默认组、四个专用组仅支持 TCP 的情形。额外的本地探针用于等待内核能记录路由决策，实际断言不重试。
+- **住宅与国内业务**　[Google 的接口说明](https://docs.cloud.google.com/gemini/docs/codeassist/set-up-gemini)确认 cloudcode-pa.googleapis.com、cloudaicompanion.googleapis.com 用于 Gemini Code Assist。仅加入这两个后缀。[点评页面](https://events.dianping.com/m/index.htm)使用的 dpurl.cn 进入国内直连。支付、收银、商户、运营商、电视服务增加正常分流回放。
+- **广告**　所有来源及最终产物统一检查敏感标签，SDK 初始化、配置、验证码、支付和账户等风险规则退出。专用 PCDN 和 ad.browser.qq.com 仅按列出的名字豁免额外标签检查。保护 sdkconfig.ad.intl.xiaomi.com 同时排除其父域拦截。保留开屏专项校验。部分统计也会随过滤放行。
+- **国内双栈**　撤销单个历史快照的固定回退。仅 ChinaIP.ipv6 超过 15% 时允许额外判断。要求两版均为已聚合的公网 IPv6 集合，所有网段均有对方重叠，增删条数各不超过旧条数的 35%，按地址并集计算的新增和损失分别不超过旧覆盖的 0.5%。缺历史文本不放行。5% 数量告警保留。上次 Reject 扩容所用的一次性例外已移除。
+- **发布与候选**　guard-status 记录实际运行时间和三个阶段状态。同一镜像、同一路径连续复查仍有差异且至少相隔 20 小时才列入 persistent。每次成功发布由 review.txt 记录 DLC 的 AI、Meta 精确主机与服务白名单外域名，先扣除住宅后缀覆盖。相对上次检查新增的项展示七天，已覆盖或已移除的项消失。初次接入以旧 live 的 audit.txt 为基准。不自动接受未经确认的后缀。域名候选可能包含仿冒品牌，不能作为直接导入列表。

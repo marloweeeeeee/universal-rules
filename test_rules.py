@@ -57,18 +57,14 @@ class Routing(unittest.TestCase):
                            safe_parents={"b.tenant.test", "tenant.test"}):
             self.assertFalse(b.extra_ads(hosts, hosts, hosts, hosts, set(), set()))
 
-    def test_expansion_never_accepts_arbitrary_growth(self):
-        from tempfile import TemporaryDirectory
-        from pathlib import Path
-        with TemporaryDirectory() as folder:
-            old, new = Path(folder) / "old", Path(folder) / "new"
-            old.mkdir()
-            new.mkdir()
-            name = "Reject.suffix"
-            for count, root in [(1606, old), (3021, new)]:
-                (root / name).write_text("".join(f"{i}.example.org\n" for i in range(count)))
-            self.assertFalse(b.approved_reject_change(name, old, new))
-            self.assertFalse(b.approved_reject_change("ChinaDomain.suffix", old, new))
+    def test_final_reject_risk_filter(self):
+        for label in ("ads-config", "ads.pay", "ad.otp", "ad.checkout", "ad.payment",
+                      "ad.account", "ad.sdkinit", "ads.login", "ads-sdkconfig"):
+            host = label + ".probe.example"
+            b.rules["Reject", "suffix"] = {host}
+            self.assertTrue(b.protected_block(host), host)
+            with self.assertRaises(ValueError):
+                b.final_block_check()
 
     def test_parent(self):
         self.put("Reject", "ads.example.cn")
@@ -308,16 +304,22 @@ class SourceFallback(unittest.TestCase):
     def setUp(self):
         self.enterContext(patch("builtins.print"))
 
-    def test_quarantine_only_reviewed_operator_snapshot(self):
-        import sync
-        pair = sync.sources["china6"][:2]
-        self.assertEqual(pair, sync.sources["china"][:2])
-        other = sync.sources["anti"][:2]
-        refs = {pair: "d3b9d8d54f1394aa66e73f422cb9a2cb6e1c8687", other: "a"*40}
-        self.assertEqual(sync.reviewed_refs(refs),
-                         {pair: "47dc9c6d76780205b0d7d15523dbe87527b78cc1", other: "a"*40})
-        refs[pair] = "b"*40
-        self.assertEqual(sync.reviewed_refs(refs), refs)
+    def test_ipv6_regrouping(self):
+        old = {f"240e:{i:x}::/32" for i in range(2, 20, 2)} | {"240e::/32"}
+        old.add("240e:1::/33")
+        new = (old - {"240e::/32", "240e:1::/33"}) | {"240e::/31"}
+        # One /33 would be material without a larger, unchanged block.
+        key = "ChinaIP.ipv6"
+        self.assertFalse(b.ipv6_repack(key, old, new))
+        old.add("2408::/24")
+        new.add("2408::/24")
+        self.assertTrue(b.ipv6_repack(key, old, new))
+        self.assertTrue(b.ipv6_repack(key, new, old))
+        self.assertFalse(b.ipv6_repack(key, set(), new))
+        self.assertFalse(b.ipv6_repack(key, old, new | {"2409::/64"}))
+        self.assertFalse(b.ipv6_repack(key, old | {"2409::/64"}, new))
+        self.assertFalse(b.ipv6_repack("Meta.ipv6", old, new))
+        self.assertFalse(b.ipv6_repack("Reject.suffix", old, new))
 
     def test_same_commit_and_path(self):
         import sync

@@ -64,15 +64,17 @@ jobs:
           # The manifest includes each individual subscription, except its generation time.
           test -s anywhere.sha256
           test -s bootstrap-mrs.zip
-          if git diff --cached --quiet -- text mihomo anywhere.sha256 icons.sha256 licenses NOTICE.md voice-source.json bootstrap-mrs.zip remote-mrs.yaml remote-yaml.yaml example-mrs.yaml example-yaml.yaml; then exit 0; fi
+          if git diff --cached --quiet -- text review.txt mihomo anywhere.sha256 icons.sha256 licenses NOTICE.md voice-source.json bootstrap-mrs.zip remote-mrs.yaml remote-yaml.yaml example-mrs.yaml example-yaml.yaml; then exit 0; fi
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Sync rules from $GITHUB_SHA"
           refs=(HEAD:dist HEAD:refs/heads/live)
-          if ! git show-ref --verify --quiet refs/tags/v1.2.1; then
-            refs+=("$GITHUB_SHA:refs/tags/v1.2.1")
+          if ! git show-ref --verify --quiet refs/tags/v1.3.0; then
+            refs+=("$GITHUB_SHA:refs/tags/v1.3.0")
           fi
           git push --atomic origin "${refs[@]}"
   delivery:
     needs: publish
+    outputs:
+      mirrors: ${{ steps.probe.outputs.mirrors }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
@@ -86,10 +88,11 @@ jobs:
           ref: live
           path: published
           persist-credentials: false
-      - run: python3 delivery.py
+      - id: probe
+        run: python3 delivery.py
   guard:
     name: Guard coverage
-    needs: publish
+    needs: [build, publish, delivery]
     # Inspect the actual live ref, even if the latest build kept the previous release.
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
@@ -101,6 +104,11 @@ jobs:
         with:
           fetch-depth: 0
       - name: Compare published and confirmed snapshots
+        env:
+          BUILD_RESULT: ${{ needs.build.result }}
+          PUBLISH_RESULT: ${{ needs.publish.result }}
+          DELIVERY_RESULT: ${{ needs.delivery.result }}
+          MIRRORS: ${{ needs.delivery.outputs.mirrors }}
         run: |
           set -euo pipefail
           test "$(git rev-parse origin/main)" = "$GITHUB_SHA"

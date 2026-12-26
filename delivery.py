@@ -76,6 +76,10 @@ def main():
             print(f"- {name} {total-len(missed)}/{total}", *missed, file=report)
         if failed and all(k != "Raw" for k, _ in failed):
             print("\nMirrors stale or unavailable. Prefer the verified Raw files.", file=report)
+    if "GITHUB_OUTPUT" in os.environ:
+        mirrors = sorted(f"{name}/{path}" for name, path in failed if name != "Raw")
+        with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+            print("mirrors=" + json.dumps(mirrors), file=output)
     for (name, path), error in failed.items():
         print(f"::warning::{name} {path} {error}")
     if any(k == "Raw" for k, _ in failed):

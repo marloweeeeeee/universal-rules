@@ -135,6 +135,8 @@ def protected_block(x):
         x in safe_parents
         or bool(hit(x, safe_hosts))
         or bool(sensitive.search(x))
+        # Applies to DLC, intersections, SDK lists and manual additions alike.
+        or (x not in pcdn and x != "ad.browser.qq.com" and bool(unsafe_extra.search(x)))
         or bool(hit(x, guard + protected))
         or (x not in reviewed_ads and bool(functional.search(x)))
     )
@@ -200,7 +202,7 @@ mixed_label = re.compile(
     r"goto|solutions|sso|trade|ent|dynamic|cms|data|appstore)[0-9]*[.-]"
 )
 unsafe_extra = re.compile(
-    r"config|admin|passport|captcha|secure|verify|safety|cloudscan|p2p|pcdn|"
+    r"config|sdkinit|admin|passport|captcha|secure|verify|safety|cloudscan|p2p|pcdn|"
     r"upgrade|mssdk|tpns|httpdns|apidns|notification|browser|softdl|"
     r"(^|[.-])(cfg|mpcfg|alert|forms|dns|down[0-9]*[a-z]?|driver|test|"
     r"startup|conf|auth|sso|launch(er)?|docs|otp|identity|cdnjs|callback|"
@@ -223,7 +225,7 @@ def extra_ads(awa, lite, anti, light, public, existing):
         marked = delivery_label.search(host) or adlabel.search(host)
         if ("." not in parent or parent in public or "*." + parent in public
                 or host in parents_in_use or host in reject_exclusions
-                or unsafe_extra.search(host) or host in public
+                or host in public
                 or not re.fullmatch(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+", host)
                 or protected_block(host) or host in verified_sdk
                 or host in reviewed_ads or host in mobile_ad_hosts
@@ -452,6 +454,8 @@ def subscription_digest(data):
 
 
 ai_backends = {
+    "cloudcode-pa.googleapis.com": "cloudcode-pa.googleapis.com",
+    "cloudaicompanion.googleapis.com": "cloudaicompanion.googleapis.com",
     "files.oaiusercontent.com": "oaiusercontent.com",
     "cdn.oaistatic.com": "oaistatic.com",
     "ws.chatgpt.com": "chatgpt.com",
@@ -471,7 +475,12 @@ def check_ai_backends(taken):
 def audit_blocks():
     # Classifier decisions about individual hosts do not override parent blocks.
     blocked = rules["Reject", "suffix"]
-    dedicated = {"static.doubleclick.net", "static.ads-twitter.com", "sdk.adx.adwangmai.com"}
+    dedicated = {
+        "static.doubleclick.net": "doubleclick.net",
+        "securepubads.g.doubleclick.net": "doubleclick.net",
+        "static.ads-twitter.com": "ads-twitter.com",
+        "sdk.adx.adwangmai.com": "adx.adwangmai.com",
+    }
     for row in sorted(audit):
         if not row.startswith(("hold risk ", "hold ambiguous ", "hold sdk ")):
             continue
@@ -480,7 +489,7 @@ def audit_blocks():
         if parent:
             audit.add(f"effective reject {host} via {parent}")
             if row.startswith(("hold risk ", "hold sdk ")):
-                check(host in dedicated and parent == host.split(".", 1)[1],
+                check(dedicated.get(host) == parent,
                       f"review blocked child {host} via {parent}")
 
 
@@ -687,7 +696,7 @@ def validate(taken):
         "Gaming": "steampowered.com xbox.com playstation.com nintendo.com",
         "Telegram": "telegram.org t.me",
         "Reject": "doubleclick.net google-analytics.com pcdn.xmcdn.com",
-        "ChinaDomain": "baidu.com 12306.cn qq.com steamchina.com alibaba.cdn.steampipe.steamcontent.com",
+        "ChinaDomain": "dpurl.cn shouqianba.com keruyun.com pospal.cn www.95516.com www.unionpay.com pay.weixin.qq.com api.mch.weixin.qq.com baidu.com 12306.cn qq.com steamchina.com alibaba.cdn.steampipe.steamcontent.com",
         "Protect": "github.com api.github.com",
     }
     for g, items in {
@@ -739,17 +748,29 @@ def write(path, lines):
     p.write_text("\n".join(lines) + "\n")
 
 
-def approved_reject_change(name, prior, current):
-    # Only this exact audited pair may cross the 15% threshold. A changed
-    # source, deletion, different category or later baseline cannot use it.
-    if name != "Reject.suffix" or not (prior / name).is_file():
+def ipv6_repack(name, old, new):
+    """Permit only bounded CN IPv6 regrouping. Both sets must be canonical."""
+    if name != "ChinaIP.ipv6" or not old or not new:
         return False
-    return (
-        hashlib.sha256((prior / name).read_bytes()).hexdigest()
-        == "1970dfb7e1cb20aa795c191b5b05e50cc3f7f01e608205cd6dbb04f671a61cf5"
-        and hashlib.sha256((current / name).read_bytes()).hexdigest()
-        == "bda791f93c1f2ab64d8a0dee60a96e9fd997ace2d2aff478ceb608393c095035"
-    )
+    if max(len(old - new), len(new - old)) * 100 > 35 * len(old):
+        return False
+    def ranges(rows):
+        return sorted(map(ip.IPv6Network, rows))
+    a, b = ranges(old), ranges(new)
+    for nets in (a, b):
+        if any(not net.is_global for net in nets) or list(ip.collapse_addresses(nets)) != nets:
+            return False
+    # No disjoint new prefix or wholly missing prefix, even a tiny one.
+    for left, right in ((a, b), (b, a)):
+        i = 0
+        for net in left:
+            while i < len(right) and right[i].broadcast_address < net.network_address:
+                i += 1
+            if i == len(right) or not right[i].overlaps(net):
+                return False
+    before, after, union = [sum(n.num_addresses for n in group)
+                            for group in (a, b, ip.collapse_addresses(a + b))]
+    return max(union - before, union - after) * 200 <= before
 
 
 def emit():
@@ -835,11 +856,15 @@ def emit():
             print("::warning::", name, n, counts.get(name))
         check(name in counts and (
             diff <= max(1, n * 0.15)
-            or approved_reject_change(name, base.parent / "text", out / "text")
+            or (name == "ChinaIP.ipv6" and base.exists()
+                and ipv6_repack(name, set((base.parent / "text" / name).read_text().splitlines()),
+                                set((out / "text" / name).read_text().splitlines())))
         ), (name, n, counts.get(name)))
     for filename, data in [("counts.json", counts), ("lock.json", lock)]:
         write(filename, [json.dumps(data, indent=2, sort_keys=True)])
     write("audit.txt", sorted(audit))
+    from guard import review_targets
+    write("review.txt", review_targets(audit, rules["AI", "suffix"] | rules["Meta", "suffix"]))
     write("anywhere.sha256", [
         subscription_digest(f.read_bytes()) + "  anywhere/" + f.name
         for f in sorted((out / "anywhere").glob("*.arrs"))
@@ -921,7 +946,7 @@ def config(cmds, core):
                 + names[g]
                 + (",no-resolve" if b == "ipcidr" else "")
             )
-            if g in {"AI", "Meta", "Streaming", "Telegram", "Gaming"}:
+            if g in {"AI", "Meta", "Streaming", "Telegram", "Gaming", "Protect"}:
                 # Unsupported UDP otherwise falls through to a different exit.
                 routing.append(routing[-1].replace("," + names[g], ",REJECT"))
             if key == "Meta-domain":
@@ -931,7 +956,8 @@ def config(cmds, core):
             if g == "Reject" and b == "domain":
                 for root in ("google.com", "googleapis.com", "googleusercontent.com", "gstatic.com"):
                     routing.append("DOMAIN-SUFFIX," + root + ",🚀 默认")
-        routing.append("MATCH,🚀 默认")
+                    routing.append("DOMAIN-SUFFIX," + root + ",REJECT")
+        routing.extend(["MATCH,🚀 默认", "MATCH,REJECT"])
         cfg = {"rule-providers": providers, "rules": routing}
         write(
             "example-" + fmt + ".yaml", [json.dumps(cfg, ensure_ascii=False, indent=2)]
