@@ -1,4 +1,4 @@
-import os, datetime, hashlib, json, subprocess, sys, concurrent.futures, time
+import os, datetime, hashlib, json, re, subprocess, sys, concurrent.futures, time
 from pathlib import Path
 from build import validate_voice
 
@@ -25,7 +25,7 @@ sources = {
 }
 
 
-def get(url, *, revalidate=False):
+def get(url, *, revalidate=False, raw_api=False):
     return subprocess.check_output(
         [
             "curl",
@@ -38,15 +38,25 @@ def get(url, *, revalidate=False):
             "12000000",
             "-fsSL",
             *(["-H", "Cache-Control: no-cache"] if revalidate else []),
+            *(["-H", "Accept: application/vnd.github.raw+json"] if raw_api else []),
             url,
         ]
     )
 
 
+def github_file(repo, sha, path):
+    if not re.fullmatch("[0-9a-f]{40}", sha):
+        raise ValueError("GitHub input must be pinned to a full commit")
+    if not path:
+        return get(f"https://codeload.github.com/{repo}/tar.gz/{sha}")
+    try:
+        return get(f"https://raw.githubusercontent.com/{repo}/{sha}/{path}")
+    except subprocess.CalledProcessError:
+        print(f"::warning::Raw unavailable for {repo}, retry via GitHub Contents at {sha}")
+        return get(f"https://api.github.com/repos/{repo}/contents/{path}?ref={sha}", raw_api=True)
+
+
 cache = Path(".cache")
-cache.mkdir(exist_ok=True)
-locked = "--locked" in sys.argv
-lock = json.loads(Path(sys.argv[1]).read_text()) if locked else {}
 
 
 def ref(pair):
@@ -74,37 +84,36 @@ def ref(pair):
         sha = json.loads(get(f"https://api.github.com/repos/{repo}/commits/{branch}"))[
             "sha"
         ]
-    return pair, (sha, stamp)
+    return pair, sha
 
 
-def fetch(key):
+def fetch(key, lock, refs, stamp):
+    locked = lock is not None
     if key in external:
         sha, date = "live", lock[key][1] if locked else stamp
-        url = external[key]
     else:
         repo, branch, path = sources[key]
-        sha, date = lock[key][:2] if locked else refs[repo, branch]
-        url = (
-            f"https://raw.githubusercontent.com/{repo}/{sha}/{path}"
-            if path else f"https://codeload.github.com/{repo}/tar.gz/{sha}"
-        )
+        sha, date = lock[key][:2] if locked else (refs[repo, branch], stamp)
     target = cache / key
-    if key == "official":
-        url = "https://core.telegram.org/resources/cidr.txt"
     if (
         locked
         and target.exists()
         and hashlib.sha256(target.read_bytes()).hexdigest() != lock[key][2]
     ):
         target.unlink()
-    data = target.read_bytes() if locked and target.exists() else get(url)
+    if locked and target.exists():
+        data = target.read_bytes()
+    elif key in external:
+        data = get(external[key])
+    else:
+        data = github_file(repo, sha, path)
     if key == "voice" and not locked:
         try:
             validate_voice(json.loads(data), date)
         except (ValueError, KeyError, TypeError) as exc:
             print(f"::warning::voice source rejected, retrying once: {exc}")
             time.sleep(3)
-            data = get(url, revalidate=True)
+            data = get(external[key], revalidate=True)
             validate_voice(json.loads(data), date)
     record = [sha, date, hashlib.sha256(data).hexdigest()]
     if locked and record != lock[key]:
@@ -113,9 +122,11 @@ def fetch(key):
     return key, record
 
 
-stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-with concurrent.futures.ThreadPoolExecutor(5) as pool:
-    if not locked:
-        refs = dict(pool.map(ref, {v[:2] for v in sources.values()}))
-    result = dict(pool.map(fetch, [*sources, *external]))
-(cache / "lock.json").write_text(json.dumps(result, indent=2) + "\n")
+if __name__ == "__main__":
+    cache.mkdir(exist_ok=True)
+    lock = json.loads(Path(sys.argv[1]).read_text()) if "--locked" in sys.argv else None
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with concurrent.futures.ThreadPoolExecutor(5) as pool:
+        refs = {} if lock is not None else dict(pool.map(ref, {v[:2] for v in sources.values()}))
+        result = dict(pool.map(lambda k: fetch(k, lock, refs, stamp), [*sources, *external]))
+    (cache / "lock.json").write_text(json.dumps(result, indent=2) + "\n")

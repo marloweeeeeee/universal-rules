@@ -245,3 +245,28 @@ class ReleaseSafety(unittest.TestCase):
             self.assertEqual(g["Guard-voice"]["payload"], ["20.0.0.1/32"])
             self.assertEqual(set(g["Guard-meta"]["payload"]), {"31.13.64.0/18", "2a03:2880::/32"})
             self.assertTrue(all(x["type"] == "inline" for x in g.values()))
+
+
+class SourceFallback(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(patch("builtins.print"))
+
+    def test_same_commit_and_path(self):
+        import sync
+        sha = "a" * 40
+        fault = sync.subprocess.CalledProcessError(22, "curl")
+        with patch.object(sync, "get", side_effect=[fault, b"checked"]) as get:
+            self.assertEqual(sync.github_file("owner/repo", sha, "data/list.txt"), b"checked")
+            self.assertEqual(get.call_count, 2)
+            get.assert_called_with("https://api.github.com/repos/owner/repo/contents/data/list.txt?ref="+sha,
+                                   raw_api=True)
+        with self.assertRaises(ValueError):
+            sync.github_file("owner/repo", "main", "data/list.txt")
+
+    def test_stop_when_both_unavailable(self):
+        import sync
+        fault = sync.subprocess.CalledProcessError(22, "curl")
+        with patch.object(sync, "get", side_effect=fault) as get:
+            with self.assertRaises(sync.subprocess.CalledProcessError):
+                sync.github_file("owner/repo", "b"*40, "list.txt")
+            self.assertEqual(get.call_count, 2)

@@ -99,6 +99,7 @@
 
 ### 自动验收与发布
 
+- GitHub 单文件源先固定提交，再请求 Raw。连续下载失败时通过 [GitHub Contents](https://docs.github.com/en/rest/repos/contents#get-repository-content) 获取同一仓库、路径和提交的原文。两条渠道都失败就停止，不混用历史文件。DLC 整包和两个官方服务地址仍使用各自原始来源。
 - [ChatGPT 网络依赖](https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps)中的文件上传、静态资源、会话、API 及选定语音信令域名都要求命中对应 AI 后缀。Anthropic API 和用户内容同样检查。共享的 LiveKit 父域不能代替 ChatGPT 专用域名。Muse 的后端断言继续保留。
 - [官方语音清单](https://openai.com/chatgpt-voice.json)须包含有效 UTC 时间。与抓取时刻相比最多容忍 5 分钟时钟误差。对照上次成功版，拒绝时间倒退、同一时间出现不同成员和超过 5% 的旧地址消失，新增地址不能抵消损失。正常同步复取一次，仍不合格则停止。锁定重建只使用校验通过的指定输入。长期没有变动的清单仍可用。
 - 每次在回环网络启动实际内核，逐个核对加载条数和命中策略。两种格式各测本地完整、节点不支持 UDP、缺文件、HTTP 正常、无缓存 503、有缓存 503 和损坏更新。MRS 模拟截断，YAML 模拟 HTTP 200 却仅返回五条合法规则。所有测试组在本机终止，不连接目标站点。
