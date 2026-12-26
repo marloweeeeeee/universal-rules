@@ -5,7 +5,10 @@
   },
   "changes": {
     "hosts": {
-      "added": [],
+      "added": [
+        "cloudaicompanion.googleapis.com",
+        "cloudcode-pa.googleapis.com"
+      ],
       "retired": []
     },
     "meta4": {
@@ -21,7 +24,38 @@
       "retired": []
     }
   },
-  "live": "213ed7565d0cbf5e4813a54fb539c16e1ad1ab3c",
+  "domain_notice": {
+    "date": "2026-12-26",
+    "id": "e05aa5053af4d669ea63c2ad231da341f5573d38"
+  },
+  "health": {
+    "checked_at": "2026-12-26T23:14:13+08:00",
+    "jobs": {
+      "build": "success",
+      "delivery": "success",
+      "publish": "success"
+    },
+    "mirror_since": {
+      "Fastly/anywhere/AI.arrs": "2026-12-26T23:14:13+08:00",
+      "Fastly/anywhere/ChinaDomain.arrs": "2026-12-26T23:14:13+08:00",
+      "Fastly/anywhere/ChinaIP.arrs": "2026-12-26T23:14:13+08:00",
+      "Fastly/anywhere/Reject.arrs": "2026-12-26T23:14:13+08:00",
+      "Fastly/mihomo/AI-domain.mrs": "2026-12-26T23:14:13+08:00",
+      "Fastly/mihomo/AI-domain.yaml": "2026-12-26T23:14:13+08:00",
+      "Fastly/mihomo/ChinaDomain-domain.mrs": "2026-12-26T23:14:13+08:00",
+      "Fastly/mihomo/ChinaDomain-domain.yaml": "2026-12-26T23:14:13+08:00",
+      "Fastly/mihomo/ChinaIP-ipcidr.mrs": "2026-12-26T23:14:13+08:00",
+      "Fastly/mihomo/ChinaIP-ipcidr.yaml": "2026-12-26T23:14:13+08:00",
+      "Fastly/mihomo/Reject-domain.mrs": "2026-12-26T23:14:13+08:00",
+      "Fastly/mihomo/Reject-domain.yaml": "2026-12-26T23:14:13+08:00",
+      "Fastly/remote-mrs.yaml": "2026-12-26T23:14:13+08:00",
+      "Fastly/remote-yaml.yaml": "2026-12-26T23:14:13+08:00"
+    },
+    "persistent": [],
+    "run": "51966282793"
+  },
+  "live": "e05aa5053af4d669ea63c2ad231da341f5573d38",
   "next_review": "2027-03-26",
+  "pending": {},
   "period": 0
 }
