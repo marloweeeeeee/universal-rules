@@ -46,6 +46,14 @@ Anywhere 与 mihomo 共用的分流数据。节点只在客户端选择。每天
 
 日常仍由 HTTP provider 自动更新。内联保护覆盖导入片段时的快照，日后新增或退役的域名和地址需同步更新片段才能改变保护范围。包内校验用于发现缺件和混版，不能代替来源验证。
 
+### Guard 监测
+
+[查看当前差异](https://github.com/marloweeeeeee/universal-rules/tree/guard-status) · [机器可读报告](https://github.com/marloweeeeeee/universal-rules/blob/guard-status/status.json)
+
+Actions 每天对照已登记的 Guard 和实际发布的 live。AI 与 Meta 域名覆盖变化当次提醒。语音和 Meta 双栈地址的普通变化每三个月集中复核。没有差异不提醒。报告独立保存，不访问设备，不会触发路由器重载。
+
+确认已换用完整片段后，只需把 [guard-base.json](guard-base.json) 的 `snapshot` 更新为所用 **live 产物的 40 位提交 SHA**，`confirmed` 填确认日期（北京时间）。版本标签和 main 指向源码，不能作为基准。只刷新 HTTP provider 或 Anywhere 订阅时不改此文件。不要上传路由器配置。
+
 [原始产物与审计](https://github.com/marloweeeeeee/universal-rules/tree/dist) · [设计](DESIGN.md) · [来源与许可](NOTICE.md) · [构建记录](https://github.com/marloweeeeeee/universal-rules/actions)
 
 新订阅优先 GitHub Raw，备用前缀为 `https://cdn.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/` 和 `https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/`，保留后面的文件路径。已导入的 URL 不会自动变更。回退时将 Raw 路径中的 live 替换为历史产物提交 SHA，配置内部的每个 provider 也要固定同一 SHA。

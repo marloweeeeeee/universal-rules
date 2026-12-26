@@ -87,3 +87,34 @@ jobs:
           path: published
           persist-credentials: false
       - run: python3 delivery.py
+  guard:
+    name: Guard coverage
+    needs: publish
+    # Inspect the actual live ref, even if the latest build kept the previous release.
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Compare published and confirmed snapshots
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          python3 guard.py "$RUNNER_TEMP/guard"
+      - name: Record the comparison separately from subscriptions
+        run: |
+          set -euo pipefail
+          if git show-ref --verify --quiet refs/remotes/origin/guard-status; then
+            git switch -c guard-status origin/guard-status
+          else
+            git switch --orphan guard-status
+          fi
+          cp "$RUNNER_TEMP/guard/"{README.md,status.json} .
+          git add -- README.md status.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Compare inline Guard with published coverage"
+          git push origin HEAD:refs/heads/guard-status
