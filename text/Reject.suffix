@@ -166,6 +166,7 @@ adclick.pk
 adclick.tencentmusic.com
 addata.jd.com
 adeng.hpplay.cn
+adexpo.tencentmusic.com
 adfilter.imtt.qq.com
 adfox.ru
 adfox.yandex.ru
@@ -215,9 +216,11 @@ ads-blocker.app
 ads-collector.luizalabs.com
 ads-drcn.platform.hihonorcloud.com
 ads-i1.xhscdn.com
+ads-i10.xhscdn.com
 ads-i2.xhscdn.com
 ads-i3.xhscdn.com
 ads-i4.xhscdn.com
+ads-i8.xhscdn.com
 ads-img-al.xhscdn.com
 ads-img-bak.xhscdn.com
 ads-img-qc.xhscdn.com
@@ -229,12 +232,17 @@ ads-partners.coupang.com
 ads-pixiv.net
 ads-sdk-api.ranfenghd.com
 ads-shopping.shouqianba.com
+ads-splash-i1.xhscdn.com
+ads-splash-i2.xhscdn.com
+ads-splash-v1.xhscdn.com
+ads-splash-v2.xhscdn.com
 ads-static.conde.digital
 ads-tracking.com
 ads-twitter.com
 ads-union.jd.com
 ads-uo.api.leiniao.com
 ads-ut.api.leiniao.com
+ads-v1.xhscdn.com
 ads-video-al.xhscdn.com
 ads-video-qc.xhscdn.com
 ads-vp5.xhscdn.com
@@ -324,6 +332,7 @@ adsdk.vivo.com.cn
 adsdk.yandex.ru
 adse.wsa.ximalaya.com
 adse.ximalaya.com
+adsebs.ximalaya.com
 adsense.com
 adsensecustomsearchads.com
 adsenseformobileapps.com
@@ -333,6 +342,7 @@ adserver.yahoo.com
 adserver1-images.backbeatmedia.com
 adserver1.backbeatmedia.com
 adservice.com
+adservice.kugou.com
 adservice.sigmob.cn
 adserviceretry.kglink.cn
 adserviceretry.kugou.com
@@ -373,6 +383,7 @@ adtrafficquality.google
 adtrue.com
 adv-adserver.com
 adv-analytics-collector.videograph.ai
+adv-api.shenshiads.com
 adv-sv-show.focus.cn
 adv-sv-stat.focus.cn
 adv.app.qq.com
@@ -1149,6 +1160,7 @@ mtrace.qq.com
 multiwall-ads.shop
 myadx.net
 n-analytics.io
+nadvideo.baidu.com
 nadvideo2.baidu.com
 najva.com
 native-ads-events-api2.c4s-rd.services
@@ -1163,15 +1175,19 @@ obs.mts.ru
 oc.umeng.com
 onesignal.com
 opehs.tanx.com
+openadapi.fancydsp.com
 optimus-ads.amap.com
 ournet-analytics.com
 p-log.ykimg.com
 p.aty.sohu.com
 p.tanx.com
 p1-ad.adukwai.com
+p1-lm.adkwai.com
 p2-ad.adukwai.com
+p2-lm.adkwai.com
 p3-ad-sign.byteimg.com
 p3-ad.adukwai.com
+p3-lm.adkwai.com
 p4-ad.adukwai.com
 p5-ad.adukwai.com
 p6-ad-sign.byteimg.com
@@ -1235,6 +1251,9 @@ retcode.taobao.com
 revive-adserver.net
 rmonitor.qq.com
 rs.sinajs.cn
+rtb.adxsenmeng.com
+rtb.julang.taobao.com
+rtb.voiceads.cn
 rtlog3-applog-hl.fqnovel.com
 rtlog3-applog.fqnovel.com
 rtlog5-applog-hl.fqnovel.com
@@ -1283,6 +1302,8 @@ spa-tracker.spapi.io
 speee-ad.akamaized.net
 splash-ads.cdn.unity.cn
 splash-ads.unitychina.cn
+splash-online-decision.xiaohongshu.com
+splashimgbssdl.yun.kugou.com
 sr-client-cfg.amplitude.com
 sr-client-cfg.eu.amplitude.com
 ssl-metrics.tim.it
@@ -1559,6 +1580,7 @@ wtg-ads.com
 wtr-digital-analytics.ew.r.appspot.com
 wuliao.epro.sogou.com
 wwads.cn
+xadsmartget.adgain.cn
 xy-log.tagtic.cn
 yads.tech
 yandex-metrica.ru

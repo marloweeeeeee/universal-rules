@@ -362,6 +362,7 @@ drop Reject securepubads.g.doubleclick.net Reject doubleclick.net
 drop Reject t.applovin.com Reject applovin.com
 drop Reject t.gdt.qq.com Reject gdt.qq.com
 drop Reject td.doubleclick.net Reject doubleclick.net
+drop Reject v.gdt.qq.com Reject gdt.qq.com
 drop Reject v2.gdt.qq.com Reject gdt.qq.com
 drop Reject v2mi.gdt.qq.com Reject gdt.qq.com
 drop Reject v3.gdt.qq.com Reject gdt.qq.com
@@ -416,6 +417,7 @@ exception Reject before ChinaDomain adkwai.com
 exception Reject before ChinaDomain adukwai.com
 exception Reject before ChinaDomain advlion.com
 exception Reject before ChinaDomain adwangmai.com
+exception Reject before ChinaDomain adxsenmeng.com
 exception Reject before ChinaDomain ali213.net
 exception Reject before ChinaDomain alibaba.com
 exception Reject before ChinaDomain alibabadns.com
@@ -452,6 +454,7 @@ exception Reject before ChinaDomain duoduo.link
 exception Reject before ChinaDomain duokanbox.com
 exception Reject before ChinaDomain ele.me
 exception Reject before ChinaDomain ellechina.com
+exception Reject before ChinaDomain fancydsp.com
 exception Reject before ChinaDomain fengkongcloud.com
 exception Reject before ChinaDomain focus.cn
 exception Reject before ChinaDomain ford.com
@@ -578,6 +581,7 @@ exception Reject before ChinaDomain wps.cn
 exception Reject before ChinaDomain wtzw.com
 exception Reject before ChinaDomain xhscdn.com
 exception Reject before ChinaDomain xiaodutv.com
+exception Reject before ChinaDomain xiaohongshu.com
 exception Reject before ChinaDomain xiaomi.com
 exception Reject before ChinaDomain xiaomi.net
 exception Reject before ChinaDomain xiaomixiaoai.com
@@ -943,7 +947,6 @@ hold ambiguous adcs-ap.myappsget.com
 hold ambiguous adcs-ue.myappsget.com
 hold ambiguous adexp.chinaliftoff.io
 hold ambiguous adexp.liftoff.io
-hold ambiguous adexpo.tencentmusic.com
 hold ambiguous adfuture.cn
 hold ambiguous adgeo.163.com
 hold ambiguous adguanggao.eee114.com
@@ -975,7 +978,6 @@ hold ambiguous adrs.sdo.com
 hold ambiguous adsapi.manhuaren.com
 hold ambiguous adsc.wasu.tv
 hold ambiguous adse.test.ximalaya.com
-hold ambiguous adsebs.ximalaya.com
 hold ambiguous adsfs-in.oppomobile.com
 hold ambiguous adsfs-sdkconfig.heytapimage.com
 hold ambiguous adsgroup.qq.com
@@ -995,7 +997,6 @@ hold ambiguous adtracker.medproad.com
 hold ambiguous adui.tg.meitu.com
 hold ambiguous adups.cn
 hold ambiguous aduu.cn
-hold ambiguous adv-api.shenshiads.com
 hold ambiguous advertise.baicizhan.com
 hold ambiguous advertpay-vip-ssl.xunlei.com
 hold ambiguous advertpay.vip.xunlei.com
@@ -1893,6 +1894,7 @@ hold ambiguous magicwindow.cn
 hold ambiguous mam.netease.com
 hold ambiguous manage.wdfans.cn
 hold ambiguous market.duowan.com
+hold ambiguous marketing.net.daraz.pk
 hold ambiguous mars.jd.com
 hold ambiguous masdk.3g.qq.com
 hold ambiguous masdkv6.3g.qq.com
@@ -1997,7 +1999,6 @@ hold ambiguous n-st.vip.com
 hold ambiguous n.baminw.com.cn
 hold ambiguous n.mark.letv.com
 hold ambiguous n4d3ev3m1.com
-hold ambiguous nadvideo.baidu.com
 hold ambiguous nativeapp.toutiao.com
 hold ambiguous netapm.music.163.com
 hold ambiguous netstat.yunnan.cn
@@ -2034,7 +2035,6 @@ hold ambiguous online.hnoexpo.com
 hold ambiguous onrt-stsdk.vivo.com.cn
 hold ambiguous oozushirp.com
 hold ambiguous open-set-api.shenshiads.com
-hold ambiguous openadapi.fancydsp.com
 hold ambiguous openapi-news.meizu.com
 hold ambiguous openjmacs.m.taobao.com
 hold ambiguous openrcv.baidu.com
@@ -2058,15 +2058,12 @@ hold ambiguous p.store.qq.com
 hold ambiguous p.vq6nsu.cn
 hold ambiguous p.zol-img.com.cn
 hold ambiguous p1-be-pack-sign.pglstatp-toutiao.com
-hold ambiguous p1-lm.adkwai.com
 hold ambiguous p1.360soucha.com
 hold ambiguous p2-be-pack-sign.pglstatp-toutiao.com
-hold ambiguous p2-lm.adkwai.com
 hold ambiguous p2pchunk-table.douyucdn.cn
 hold ambiguous p2plive-ali.douyucdn.cn
 hold ambiguous p2pupgrade.gamedl.qq.com
 hold ambiguous p3-be-pack-sign.pglstatp-toutiao.com
-hold ambiguous p3-lm.adkwai.com
 hold ambiguous p3p.sogou.com
 hold ambiguous p4-be-pack-sign.pglstatp-toutiao.com
 hold ambiguous p4psearch.china.alibaba.com
@@ -2211,9 +2208,6 @@ hold ambiguous rovz7ekw3r.com
 hold ambiguous rp.hpplay.cn
 hold ambiguous rps.hpplay.cn
 hold ambiguous rt.applvn.com
-hold ambiguous rtb.adxsenmeng.com
-hold ambiguous rtb.julang.taobao.com
-hold ambiguous rtb.voiceads.cn
 hold ambiguous rua50s4es8.com
 hold ambiguous rudtrack.theepochtimes.com
 hold ambiguous rum-openway.guance.com
@@ -2342,7 +2336,6 @@ hold ambiguous somni.australia.cn
 hold ambiguous sp.dnqc.com
 hold ambiguous sp.qf.56.com
 hold ambiguous spinfo.wps.cn
-hold ambiguous splashimgbssdl.yun.kugou.com
 hold ambiguous src.leju.com
 hold ambiguous srd.simba.taobao.com
 hold ambiguous srtb.msn.cn
@@ -2703,7 +2696,6 @@ hold ambiguous wzjs1.oss-accelerate.aliyuncs.com
 hold ambiguous x.120ask.com
 hold ambiguous x.jd.com
 hold ambiguous x4hu95mh0t.com
-hold ambiguous xadsmartget.adgain.cn
 hold ambiguous xc.macd.cn
 hold ambiguous xcx.dcad01.com
 hold ambiguous xdcs-collector.ximalaya.com
@@ -4924,6 +4916,28 @@ hold risk zhugeapi.net
 hold risk zhugeio.com
 hold risk zoossoft.net
 hold risk zsjxwj.com
+mobile candidate adexpo.tencentmusic.com anti,awa,lite
+mobile candidate ads-i10.xhscdn.com lite,light
+mobile candidate ads-i8.xhscdn.com lite,light
+mobile candidate ads-splash-i1.xhscdn.com lite,light
+mobile candidate ads-splash-i2.xhscdn.com lite,light
+mobile candidate ads-splash-v1.xhscdn.com lite,light
+mobile candidate ads-splash-v2.xhscdn.com lite,light
+mobile candidate ads-v1.xhscdn.com lite,light
+mobile candidate adsebs.ximalaya.com anti,awa
+mobile candidate adservice.kugou.com lite,light
+mobile candidate adv-api.shenshiads.com anti,awa
+mobile candidate nadvideo.baidu.com anti,lite,light
+mobile candidate openadapi.fancydsp.com anti,awa
+mobile candidate p1-lm.adkwai.com anti,awa
+mobile candidate p2-lm.adkwai.com anti,awa
+mobile candidate p3-lm.adkwai.com anti,awa
+mobile candidate rtb.adxsenmeng.com anti,awa,lite
+mobile candidate rtb.julang.taobao.com anti,lite,light
+mobile candidate rtb.voiceads.cn anti,awa
+mobile candidate splash-online-decision.xiaohongshu.com lite,light
+mobile candidate splashimgbssdl.yun.kugou.com anti,lite
+mobile candidate xadsmartget.adgain.cn anti,awa,lite,light
 review Gaming 100classicbooks.com
 review Gaming ac-pocketcamp.com
 review Gaming amiibo.com

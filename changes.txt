@@ -1,6 +1,6 @@
-source anti sha256 c764cb0984894d53
-source light sha256 c8d441006edcc12e
-source lite sha256 e38d588a74c74475
+source awa sha256 71d54c48fa247c54
+source light sha256 3a210abda72aed5c
+source lite sha256 1e2f210096de4957
 AI.ipv4  853 -> 853  +0 -0
 AI.suffix  89 -> 89  +0 -0
 ChinaDomain.suffix  109885 -> 109885  +0 -0
@@ -11,10 +11,30 @@ Meta.ipv4  80 -> 80  +0 -0
 Meta.ipv6  45 -> 45  +0 -0
 Meta.suffix  46 -> 46  +0 -0
 Protect.suffix  3 -> 3  +0 -0
-Reject.suffix  1582 -> 1584  +2 -0
+Reject.suffix  1584 -> 1606  +22 -0
 Streaming.suffix  229 -> 229  +0 -0
 Telegram.ipv4  7 -> 7  +0 -0
 Telegram.ipv6  4 -> 4  +0 -0
 Telegram.suffix  19 -> 19  +0 -0
-+ Reject.suffix analytics.formassembly.com
-+ Reject.suffix tracker-ec-force.com
++ Reject.suffix adexpo.tencentmusic.com
++ Reject.suffix ads-i10.xhscdn.com
++ Reject.suffix ads-i8.xhscdn.com
++ Reject.suffix ads-splash-i1.xhscdn.com
++ Reject.suffix ads-splash-i2.xhscdn.com
++ Reject.suffix ads-splash-v1.xhscdn.com
++ Reject.suffix ads-splash-v2.xhscdn.com
++ Reject.suffix ads-v1.xhscdn.com
++ Reject.suffix adsebs.ximalaya.com
++ Reject.suffix adservice.kugou.com
++ Reject.suffix adv-api.shenshiads.com
++ Reject.suffix nadvideo.baidu.com
++ Reject.suffix openadapi.fancydsp.com
++ Reject.suffix p1-lm.adkwai.com
++ Reject.suffix p2-lm.adkwai.com
++ Reject.suffix p3-lm.adkwai.com
++ Reject.suffix rtb.adxsenmeng.com
++ Reject.suffix rtb.julang.taobao.com
++ Reject.suffix rtb.voiceads.cn
++ Reject.suffix splash-online-decision.xiaohongshu.com
++ Reject.suffix splashimgbssdl.yun.kugou.com
++ Reject.suffix xadsmartget.adgain.cn
