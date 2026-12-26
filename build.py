@@ -72,8 +72,7 @@ families = {
 }
 
 
-# Every new advertising host must be present in anti-AD and one other
-# aggregator. Lite already consumes AWAvenue; their votes are not independent.
+# Lite aggregates other lists. List counts alone do not establish safety.
 sensitive = re.compile(
     r"(login|oauth|passport|captcha|payment|wallet|verify|download|update|bank|security|push|auth|qrcode|weixin|wechat|alipay|unionpay|safebrowsing|riskcontrol|safecenter|bootcdn|bootcss|baidustatic|publicsuffix|jsdelivr)"
 )
@@ -151,6 +150,99 @@ def final_block_check():
         check(
             not protected_block(x) and x not in reject_exclusions, "unsafe reject " + x
         )
+
+
+# Additional mobile coverage. Shared product domains require clear ad or
+# telemetry labels even when all four lists contain the same hostname.
+shared_services = set("""
+    qq.com qq.com.cn gtimg.com qcloud.com tencent.com wxamedia.com
+    baidu.com bdstatic.com bdimg.com amap.com jd.com 360buyimg.com
+    alicdn.com 1688.com taobao.com alibaba.com ele.me meituan.com
+    dianping.com weidian.com xiaohongshu.com weibo.com weibo.cn
+    126.net 126.com 163.com 163yun.com netease.com 10010.com
+    kugou.com kuwo.cn ximalaya.com iqiyi.com bilibili.com biliapi.com
+    huya.com mgtv.com youku.com miguvideo.com atianqi.com qy.net
+    qiyi.com gitv.tv cibntv.net letvimg.com pptv.com funshion.com
+    sohu.com doubao.com chatglm.cn xunlei.com sandai.net
+    ixigua.com bytedance.com snssdk.com zijieapi.com toutiaoapi.com
+    yximgs.com tiktok.com douyin.com douyucdn.cn toutiao.com
+    xiaomi.com mi.com miui.com wps.cn kingsoft.com meizu.com
+    heytapmobi.com vivo.com.cn hicloud.com 360.cn ucweb.com uc.cn
+    sogou.com smart-tv.cn hismarttv.com hpplay.cn hpplay.com.cn
+    aliyuncs.com bcebos.com myqcloud.com 71edge.com hubcloud.com.cn
+    avlyun.com globalsources.com airwallex.com sina.cn lenovo.com smart.com
+    ctyun.cn acs.org 56.com aliexpress.com duokan.com volces.com
+    baofeng.com qingting.fm letv.com vivo.com 360safe.com le.com
+    ganjing.world zhuanzhuan.com iqiyipic.com 360tpcdn.com todesk.com
+    algolianet.com amazonaws.com.cn sinaapp.com xmcimg.com gov.cn edu.cn
+    alibabachengdun.com wechat.com taobaocdn.com mi.com.cn joybuy.com
+    pospal.cn qunar.com suning.com suning.cn dangdang.com fkw.com
+    moomoo.com gtimg.cn sm.cn vip.com feishu.cn douyinpic.com
+    didiglobal.com xiaojukeji.com dongqiudi.com 58.com
+""".split())
+delivery_label = re.compile(
+    r"(^|[.-])(dsp|ssp|rtb|bid|bidder|adexp|adimage|adstore|adtracker|adsapi|"
+    r"appadapi|adproxy|adsmart|adlink|adshow|adtrack|adim|dspsdk|adwbs|"
+    r"adbehavior|mvads|ykad|adse|adsmind|mqqad|adsgroup|adsrich|adui|adsfs|"
+    r"webstat|tongji|count|counter|logs?|applog|stat|stats|smetrics|tracklog|"
+    r"track|metrics|logreport|statistic|statistics|webanalytics)[0-9]*[.-]"
+)
+mixed_label = re.compile(
+    r"(^|[.-])(cdn|images?|img|pic|pics|js|jquery|static|statics|res|resource|"
+    r"assets|files?|icons|font|app|game|vpic|wximg|www|m|mail|news|store|"
+    r"search|media|play|player|vod|live|music|video|audio|vodplayer|drm|"
+    r"launcher|browser|miniapp|api|dns|httpdns|hdns|gslb|doh|stun|ntp|"
+    r"account|device|identity|safe|verify|upgrade|install|dl|down|"
+    r"msg|im|policy|pay|sec|vip|chat|share|redirect|link|open|go|"
+    r"cfg|conf|config|sdkconfig|sdkinit|init|p2p|pcdn|admin|portal|"
+    r"notify|oss|svc|support|help|shop|docs|member|order|forms|click|widgets|"
+    r"email|dispatcher|corp|market|alert|bill|manage|message|list|feedback|info|"
+    r"goto|solutions|sso|trade|ent|dynamic|cms|data|appstore)[0-9]*[.-]"
+)
+unsafe_extra = re.compile(
+    r"config|admin|passport|captcha|secure|verify|safety|cloudscan|p2p|pcdn|"
+    r"upgrade|mssdk|tpns|httpdns|apidns|notification|browser|softdl|"
+    r"(^|[.-])(cfg|mpcfg|alert|forms|dns|down[0-9]*[a-z]?|driver|test|"
+    r"startup|conf|auth|sso|launch(er)?|docs|otp|identity|cdnjs|callback|"
+    r"login|session|pay|payment|checkout|passport|sms|captcha|push|account|"
+    r"license|token|redirect|signin|oauth|wallet|support|verification|orders?)[.-]"
+)
+
+
+def extra_ads(awa, lite, anti, light, public, existing):
+    # Existing narrower entries must not be widened by a new parent.
+    parents_in_use = {p for h in existing for p in parents(h)}
+    # Explicit analytics subdomains only. No parent promotion.
+    tracking = {x for x in anti & light if x.startswith(("smetrics.", "webanalytics."))}
+    pool = awa | (lite & (anti | light)) | tracking
+    chosen = set()
+    for host in pool:
+        if hit(host, existing):
+            continue
+        parent = host.partition(".")[2]
+        marked = delivery_label.search(host) or adlabel.search(host)
+        if ("." not in parent or parent in public or "*." + parent in public
+                or host in parents_in_use or host in reject_exclusions
+                or unsafe_extra.search(host) or host in public
+                or not re.fullmatch(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+", host)
+                or protected_block(host) or host in verified_sdk
+                or host in reviewed_ads or host in mobile_ad_hosts
+                or host in pcdn or host.startswith(("public.", "review.", "qzs."))):
+            audit.add("hold expansion " + host)
+            continue
+        # A generic short prefix is weak evidence on ordinary sites.
+        short = len(host.split(".", 1)[0]) <= 2
+        if not marked and (
+            mixed_label.search(host) or hit(host, shared_services)
+            or (host not in awa and host not in anti)
+            or (host in awa and host not in anti and host not in light)
+            or (short and host not in awa and host not in light)
+        ):
+            audit.add("hold mixed " + host)
+            continue
+        audit.discard("hold ambiguous " + host)
+        chosen.add(domain(host))
+    return chosen
 
 
 def enrich():
@@ -293,8 +385,14 @@ def enrich():
                 audit.add("hold ambiguous " + x)
             continue
         existing.add(domain(x))
+    extra = extra_ads(awa, lite, anti, light, public, existing)
+    existing.update(extra)
+    for host in extra:
+        sources = ",".join(k for k, src in (("awa", awa), ("anti", anti),
+                           ("lite", lite), ("light", light)) if host in src)
+        audit.add(f"extra candidate {host} {sources}")
     check(pcdn <= existing, "check PCDN sources")
-    print("eligible CN", len(accelerated), "ad corroboration", len(candidates))
+    print("eligible CN", len(accelerated), "ad corroboration", len(candidates), "extra", len(extra))
 
 
 core_cn = set()
@@ -641,6 +739,19 @@ def write(path, lines):
     p.write_text("\n".join(lines) + "\n")
 
 
+def approved_reject_change(name, prior, current):
+    # Only this exact audited pair may cross the 15% threshold. A changed
+    # source, deletion, different category or later baseline cannot use it.
+    if name != "Reject.suffix" or not (prior / name).is_file():
+        return False
+    return (
+        hashlib.sha256((prior / name).read_bytes()).hexdigest()
+        == "1970dfb7e1cb20aa795c191b5b05e50cc3f7f01e608205cd6dbb04f671a61cf5"
+        and hashlib.sha256((current / name).read_bytes()).hexdigest()
+        == "bda791f93c1f2ab64d8a0dee60a96e9fd997ace2d2aff478ceb608393c095035"
+    )
+
+
 def emit():
     icon_data=P("icons/icons.json").read_bytes()
     icons=json.loads(icon_data)
@@ -722,7 +833,10 @@ def emit():
         diff = abs(counts.get(name, 0) - n)
         if diff > n * 0.05:
             print("::warning::", name, n, counts.get(name))
-        check(name in counts and diff <= max(1, n * 0.15), (name, n, counts.get(name)))
+        check(name in counts and (
+            diff <= max(1, n * 0.15)
+            or approved_reject_change(name, base.parent / "text", out / "text")
+        ), (name, n, counts.get(name)))
     for filename, data in [("counts.json", counts), ("lock.json", lock)]:
         write(filename, [json.dumps(data, indent=2, sort_keys=True)])
     write("audit.txt", sorted(audit))

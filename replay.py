@@ -21,6 +21,13 @@ cases = {
     "测试直连": "www.apple.com.cn www.icloud.com.cn assets1.xboxlive.cn p0.meituan.net e.dianping.com e.meituan.com waimaie.meituan.com www.dpfile.com xhslink.com pgy.xiaohongshu.com ad.xiaohongshu.com ark.xiaohongshu.com ad.weixin.qq.com ad.oceanengine.com ad.qq.com e.qq.com jzt.jd.com e.kuaishou.com open.e.kuaishou.cn g.click.taobao.com baichuan-sdk.alicdn.com sms.ads.oppomobile.com api.ad.xiaomi.com api.cupid.iqiyi.com mmbiz.qpic.cn www.xiaopeng.com wh.gov.cn hust.edu.cn www.12306.cn login.taobao.com mapi.m.jd.com passport.jd.com api.mch.weixin.qq.com weixin.qq.com alipay.com alipayobjects.com tenpay.com www.bilibili.com douyin.com douyinvod.com xiaohongshu.com xhscdn.com sns-webpic-qc.xhscdn.com edith.xiaohongshu.com www.kugou.com www.ximalaya.com qpic.cn baidustatic.com alicdn.com 360buyimg.com amap.com ctrip.com meituan.com dianping.com cnnic.cn aqara.cn ctldl.windowsupdate.com iosapps.itunes.apple.com swcdn.apple.com download.windowsupdate.com alibaba.cdn.steampipe.steamcontent.com 223.5.5.5 2400:3200::1",
     "REJECT": "doubleclick.net google-analytics.com pcdn.xmcdn.com ad.browser.qq.com ads-video-qc.xhscdn.com adserver.unityads.unity3d.com",
 }
+cases["测试直连"] += (
+    " img2.360buyimg.com hybrid.miniapp.taobao.com amdcopen.m.taobao.com"
+    " wxa.wxs.qq.com wximg.wxs.qq.com wxsnsdy.tc.qq.com tdc.qq.com"
+    " sdkconfig.video.qq.com vpic.video.qq.com feed-image.baidu.com"
+    " search.ixigua.com client-api.ele.me store.xiaohongshu.com"
+    " miniapp.bilibili.com pay.weixin.qq.com pay.jd.com"
+)
 udp = ["chatgpt.com", "hatch.ecto1.ai", "31.13.64.1", "telegram.org",
        "149.154.160.1", "youtube.com", "xbox.com"]
 
@@ -213,7 +220,15 @@ def replay(fmt, server):
 if __name__ == "__main__":
     # Upstreams can retire a host. Exercise all reviewed entries actually emitted.
     published = set((out / "text/Reject.suffix").read_text().splitlines())
-    cases["REJECT"] += " " + " ".join(sorted(mobile_ad_hosts & published))
+    sample_ads = set("""
+        p1-be-pack-sign.pglstatp-toutiao.com p6-be-pack-sign.pglstatp-toutiao.com
+        adstore-1252524079.file.myqcloud.com adstore-index-1252524079.file.myqcloud.com
+        adimage.bwton.com adproxy.autohome.com.cn ads-api.vivo.com dsp-x.jd.com
+        t-dsp.pinduoduo.com video-dsp.pddpic.com sdk-adx.shanghailingye.cn
+        adexp.liftoff.io hc-ssp.sm.cn ad.v6.kuaishou.com ykad-gateway.youku.com
+        splashqqlive.gtimg.com adx-core.youku.com
+    """.split())
+    cases["REJECT"] += " " + " ".join(sorted((mobile_ad_hosts | sample_ads) & published))
     with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Source) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:

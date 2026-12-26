@@ -16,6 +16,8 @@ Anywhere 与 mihomo 共用的分流数据。节点只在客户端选择。每天
  
 版本 v1.0 增补 Apple 与微软下载主机，收窄 Unity Ads 拒绝范围。已有订阅刷新后生效。手机使用内置国家分流时，如需新增下载规则，请同时启用下面两份 ChinaDomain。核验 Reject 时请检查 adserver.unityads.unity3d.com 已收录、unityads.unity3d.com 整域已移除，不能只看总数。
 
+Reject 在 2026-12-26 扩展了开屏、广告投放和追踪规则，新增的正常业务保护涵盖微信、购物、播放、投屏和设备更新。[筛选方法与首批差异](DESIGN.md#reject-扩容)列出了收录依据和限制。路由器使用 live 远程 provider 时自动拉取，固定快照需另行更新。不要同时叠加旧广告库。
+
 手机只要增强去广告，刷新原有 Reject 即可。国内长尾直连为可选增强，保留内置中国分流，额外启用 ChinaDomain 与 ChinaDomain-2 并都指定 DIRECT。两份合起来才是完整的自维护域名集。第一份包含原核心域名及部分新增域名，第二份按新增域名首字符分流。不要和其他完整国内列表重复订阅。已明确指定动作的内置服务仍优先。广告子域在同一自定义层按更具体后缀匹配。
 
 路由器继续引用一份 ChinaDomain-domain.mrs 和一份 ChinaIP-ipcidr.mrs。优先使用 MRS 节省设备空间。默认没有修改任何客户端设置。

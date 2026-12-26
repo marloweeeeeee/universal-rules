@@ -3,7 +3,7 @@ from pathlib import Path
 from ipaddress import ip_network, collapse_addresses
 import json
 import os
-from build import check, parents, clean
+from build import approved_reject_change, check, parents, clean
 
 def risks(name, old, new):
     added = new - old
@@ -54,7 +54,10 @@ def main():
                   "voice onboarding")
             continue
         if max(len(plus),len(minus)) > max(1,len(old)*.15):
-            issues.append(name+" excessive turnover")
+            if not minus and approved_reject_change(name, prior, current):
+                report.append("Verified exact Reject expansion from reviewed snapshot")
+            else:
+                issues.append(name+" excessive turnover")
         issues.extend(name+" "+r for r in risks(name,old,new))
     data = "\n".join(report+issues)
     print(data)

@@ -28,6 +28,48 @@ class Routing(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "unsafe reject"):
                 b.final_block_check()
 
+    def test_extra_sources_and_signals(self):
+        awa = {"ad.example.org", "shared.example.org"}
+        lite = {"serve.publisher.test", "adimage.rail.test", "unknown.rail.test"}
+        anti = {"serve.publisher.test", "smetrics.example.org", "tracking-only.test"}
+        light = {"smetrics.example.org", "adimage.rail.test", "unknown.rail.test"}
+        self.assertEqual(b.extra_ads(awa, lite, anti, light, {"org", "test"}, set()),
+                         {"ad.example.org", "serve.publisher.test",
+                          "adimage.rail.test", "smetrics.example.org"})
+
+    def test_extra_rejects_broad_and_mixed_even_if_unanimous(self):
+        hosts = {"ads.com", "ads.com.cn", "ads.example.org", "static.news.test",
+                 "ads.login.news.test", "sdkconfig.video.qq.com", "wxa.wxs.qq.com",
+                 "feed-image.baidu.com", "hybrid.miniapp.taobao.com",
+                 "img2.360buyimg.com", "client-api.ele.me", "search.ixigua.com",
+                 "sdkinit.taobao.com", "nonad.jd.com", "launcher.smart-tv.cn",
+                 "userimg.qunar.com", "bid.pay.publisher.test", "sensitive.qq.com"}
+        self.assertFalse(b.extra_ads(hosts, hosts, hosts, hosts, {"com.cn"},
+                                     {"narrow.ads.example.org"}))
+
+    def test_extra_does_not_relax_reviewed_evidence(self):
+        hosts = set(b.reviewed_ads) | b.mobile_ad_hosts | b.verified_sdk | b.pcdn
+        self.assertFalse(b.extra_ads(hosts, hosts, hosts, hosts, {"cn"}, set()))
+
+    def test_extra_respects_protected_children(self):
+        hosts = {"b.tenant.test", "cdn.b.tenant.test", "ad.sub.tenant.test"}
+        with patch.multiple(b, safe_hosts={"sub.tenant.test", "shop.b.tenant.test"},
+                           safe_parents={"b.tenant.test", "tenant.test"}):
+            self.assertFalse(b.extra_ads(hosts, hosts, hosts, hosts, set(), set()))
+
+    def test_expansion_never_accepts_arbitrary_growth(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        with TemporaryDirectory() as folder:
+            old, new = Path(folder) / "old", Path(folder) / "new"
+            old.mkdir()
+            new.mkdir()
+            name = "Reject.suffix"
+            for count, root in [(1606, old), (3021, new)]:
+                (root / name).write_text("".join(f"{i}.example.org\n" for i in range(count)))
+            self.assertFalse(b.approved_reject_change(name, old, new))
+            self.assertFalse(b.approved_reject_change("ChinaDomain.suffix", old, new))
+
     def test_parent(self):
         self.put("Reject", "ads.example.cn")
         self.put("ChinaDomain", "example.cn")

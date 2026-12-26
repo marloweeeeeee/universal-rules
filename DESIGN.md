@@ -35,7 +35,7 @@
 ## 2026-12-25 第二轮核查
 
 - 直连采用 [felixonmars](https://github.com/felixonmars/dnsmasq-china-list) 的 accelerated-domains.china.conf 加 DLC 核心。只取启用的域名，绝不使用文件中的 DNS 服务器。与 MetaCubeX CN、Loyalsoldier direct-list 的同名交集都超过 10 万，属于高度相关的引用链，不作独立投票。DLC 海外服务、公共后缀、共享云和高风险品牌由过滤及审计处理。保留既有 edu.cn、gov.cn、mil.cn，不整段导入 cn、top、wang。
-- 拒绝保留 DLC 基础库，普通新增候选须命中 [anti-AD](https://github.com/privacy-protection-tools/anti-AD) 以及 [HaGeZi Light](https://github.com/hagezi/dns-blocklists)、[AWAvenue](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)、217heidai Lite 中至少一份，并有广告或追踪标识，PCDN 限专用名单。聚合源可能共享输入。抽样对照 Sukka Reject Base、AdGuard DNS，仅作旁证。没有把交集当作无误伤证明。
+- 拒绝保留 DLC 基础库，原有通用候选须命中 [anti-AD](https://github.com/privacy-protection-tools/anti-AD) 以及 [HaGeZi Light](https://github.com/hagezi/dns-blocklists)、[AWAvenue](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)、217heidai Lite 中至少一份，并有广告或追踪标识，PCDN 限专用名单。聚合源可能共享输入。抽样对照 Sukka Reject Base、AdGuard DNS，仅作旁证。没有把交集当作无误伤证明。
 - 抽样发现多源同时包含 baidustatic.com、bootcss.com、bootcdn.cn 等公共资源域名，以及 mapi.m.jd.com 等功能接口。新增候选如覆盖已知国内主域、有敏感词或无足够业务证据，隔离或忽略。audit.txt 记录 hold risk、hold ambiguous 等，海量海外无信号项直接忽略。保留更具体的已有广告子域。
 - 扩容前后分别为 8,105 → 109,824 个直连后缀，691 → 1,646 个拒绝后缀。原始数量变化不等于实际命中率。首次迁移仅识别旧版两个计数同时相等的快照，按新的已审基线检查，之后按上次发布数量判断。双分片合并后与 YAML、MRS 的解析结果分别做等值检查。
 - 真机上建议回放微信登录与支付、京东下单、支付宝、12306、视频起播与拖动、应用商店及 Steam 下载。域名规则无法区分同一主机的广告与正文。无业务日志不能承诺零误伤。
@@ -45,7 +45,7 @@
 2026-12-25 以同一份输入比较。删除 96 条、加入 27 条，16 条是从宽泛父域收窄到专用主机，11 条为原来未覆盖的主机。总数 1646 → 1577。原来被整域拒绝的部分国内域名重新参与直连分类。未在手机回放真实流量，这些数字只表示规则覆盖。
 
 - protect-reject.txt 是独立的功能保护表。拒绝规则若匹配受保护主机、其子域或覆盖它的父域就排除。它不指定节点或直连，不会覆盖其他订阅和内置规则。
-- 基础库须有外部名单旁证。普通新增候选要求 anti-AD 与另一个来源交叉命中。开屏和移动广告例外见下文。七项额外广告主机需四源精确收录。穿山甲仅对交叉收录的特定接口放行进入候选。多源可能引用相同数据，仍有误判可能。
+- 基础库须有外部名单旁证。原有通用候选要求 anti-AD 与另一个来源交叉命中。移动端补充规则及最新扩容条件见下文。七项额外广告主机需四源精确收录。穿山甲仅对交叉收录的特定接口放行进入候选。多源可能引用相同数据，仍有误判可能。
 - 上游和增补统一执行功能保护。Reject 禁止关键词与 IP 规则。保护表适用于本仓库输出，无法限制客户端内置拦截。全域屏蔽会影响同主机正常功能时，保留正常请求优先。
 - 真机重点复查 QQ 与微信消息、支付、应用更新、视频拖动和外链跳转。遇到异常先查命中来源。保存必要的公开域名，别提交请求路径、账号或日志。
 
@@ -119,3 +119,17 @@ Guard 是配置片段内的静态保护。每天检查最近一次确认使用�
 - 原流程漏掉了未被 anti-AD 收录的小红书开屏素材，也漏掉了名称不符合通用广告标识的酷狗开屏主机。仅对 build.py 的 `mobile_ad_hosts` 逐项核对四份名单。anti-AD、AWAvenue、217heidai Lite、HaGeZi Light 至少两份精确收录相同主机才进入额外候选。父域命中不计票。每次构建重算，audit.txt 的 `mobile candidate` 和 `mobile hold` 记录证据，最终以 text/Reject.suffix 为准。
 - 这些来源有重叠。2026-12-26 本地快照中，至少两份精确列出的 34,599 个域名有 30 个也出现在功能保护表中，四份都列出了 mapi.m.jd.com。不能将票数直接用作全库的拦截标准。AdGuard Mobile 和 Chinese 的广告服务器清单列出过 adkwai.com、fancydsp.com，本次只选具体投放主机，保留父域和其他服务。
 - 保留公共后缀、功能保护、国内业务子域检查、墓碑和变更阈值。输出仍是后缀匹配，覆盖所选主机的下级域名。回放检查当次产出的移动广告条目以及小红书正文图片、音乐站点、京东、微信支付等对照域名。命中测试无法证明 App 启动速度、广告消失或不存在误伤。手机和路由器沿用原订阅。
+
+## Reject 扩容
+
+2026-12-26 使用同一份上游快照对比，1,606 → 3,021，增 1,415，删 0。其余分类的文本完全一致。新增规则里有 411 条以 `smetrics.` 或 `webanalytics.` 开头，统计追踪覆盖和实际开屏拦截效果需分开看。秋风文件标注的 1,000 行中包含 4 条通配表达式与 5 行重复项。按 991 个不同的域名计算，含父域匹配的覆盖由 386 提高到 559。Lite 的对应数字由 497 提高到 1,432。该统计仅表示名单覆盖。
+
+先构建原有基础库和经过专项复核的主机，再由 build.py 的 extra_ads 补充。每日从同一组上游重新判断，不增加订阅和外部依赖。
+
+- 秋风作为移动候选库。普通主机需 anti-AD 或 HaGeZi Light 旁证，具有明确投放或统计标识的秋风主机可以单源入选。217heidai Lite 聚合了其他名单，不能视为秋风的独立佐证。
+- Lite 与 anti-AD 交集可补充不含广告关键词的主机。仅 Lite 与 Light 交叉收录的主机须具备明确标识。另从 anti-AD 和 Light 共同收录的 `smetrics.`、`webanalytics.` 主机补充追踪拦截。
+- 共享业务域、短前缀及混合功能名称加严筛选。禁止扩容规则直接拉黑注册根域、替换已有更窄规则、越过功能保护或降低原有专项 SDK 的证据标准。保留有单独证据的穿山甲编号主机，不拦其整个父域。秋风通配表达式不转换成宽泛关键词。
+- `splashqqlive.gtimg.com` 和 `adx-core.youku.com` 是本次两条人工增补，依据是 Lite 与 [blackmatrix7 Advertising](https://github.com/blackmatrix7/ios_rule_script/blob/master/rule/Clash/Advertising/Advertising_Domain.yaml) 的交叉检查。后者仅作本次复核。人工项如需退役，先删除增补，再按需加墓碑。
+- audit.txt 记录候选证据或搁置原因，去重、冲突处理和墓碑之后，以 [实际域名](https://github.com/marloweeeeeee/universal-rules/blob/live/text/Reject.suffix) 和 [本次发布差异](https://github.com/marloweeeeeee/universal-rules/blob/live/changes.txt) 为准。
+
+首次扩容只认可新旧文本 SHA-256 均与已检查快照一致且没有删除的变更。任何不同内容仍受 15% 限制，后续按上一版实际发布数据比较。配置片段、URL 和图标不变。规则输出是后缀匹配，包含下级域名。离线回放能验证分流结果，不能证明某个 App 的实际体验。重点观察开屏等待、激励视频、微信小程序、京东图片、淘宝跳转、视频起播与投屏。遇到误拦时先在 protect-reject.txt 保护业务主机，再验证正常出口。
