@@ -1,0 +1,27 @@
+{
+  "base": {
+    "confirmed": "2026-12-26",
+    "snapshot": "b60dd94b7fbd705c320985cf61563f798c0afc5c"
+  },
+  "changes": {
+    "hosts": {
+      "added": [],
+      "retired": []
+    },
+    "meta4": {
+      "added": [],
+      "retired": []
+    },
+    "meta6": {
+      "added": [],
+      "retired": []
+    },
+    "voice4": {
+      "added": [],
+      "retired": []
+    }
+  },
+  "live": "b60dd94b7fbd705c320985cf61563f798c0afc5c",
+  "next_review": "2027-03-26",
+  "period": 0
+}
