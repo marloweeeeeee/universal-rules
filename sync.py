@@ -1,5 +1,6 @@
-import os, datetime, hashlib, json, subprocess, sys, concurrent.futures
+import os, datetime, hashlib, json, subprocess, sys, concurrent.futures, time
 from pathlib import Path
+from build import validate_voice
 
 external = {
     "official": "https://core.telegram.org/resources/cidr.txt",
@@ -24,7 +25,7 @@ sources = {
 }
 
 
-def get(url):
+def get(url, *, revalidate=False):
     return subprocess.check_output(
         [
             "curl",
@@ -36,6 +37,7 @@ def get(url):
             "--max-filesize",
             "12000000",
             "-fsSL",
+            *(["-H", "Cache-Control: no-cache"] if revalidate else []),
             url,
         ]
     )
@@ -50,8 +52,6 @@ lock = json.loads(Path(sys.argv[1]).read_text()) if locked else {}
 def ref(pair):
     repo, branch = pair
     if os.environ.get("GITHUB_ACTIONS") == "true":
-        import time
-
         for attempt in range(3):
             try:
                 sha = subprocess.check_output(
@@ -98,6 +98,14 @@ def fetch(key):
     ):
         target.unlink()
     data = target.read_bytes() if locked and target.exists() else get(url)
+    if key == "voice" and not locked:
+        try:
+            validate_voice(json.loads(data), date)
+        except (ValueError, KeyError, TypeError) as exc:
+            print(f"::warning::voice source rejected, retrying once: {exc}")
+            time.sleep(3)
+            data = get(url, revalidate=True)
+            validate_voice(json.loads(data), date)
     record = [sha, date, hashlib.sha256(data).hexdigest()]
     if locked and record != lock[key]:
         raise ValueError(key)

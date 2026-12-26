@@ -163,3 +163,85 @@ class DriftTests(unittest.TestCase):
                     rows+[{"ipv4Prefix":"20.1.0.0/16"}], rows+[{"ipv6Prefix":"2606:4700::/32"}]]:
             with self.assertRaises(ValueError):
                 parse(bad)
+
+
+class ReleaseSafety(unittest.TestCase):
+    def test_ai_backend_loss(self):
+        owners = dict.fromkeys(b.ai_backends.values(), "AI")
+        b.check_ai_backends(owners)
+        for host, suffix in b.ai_backends.items():
+            without = owners.copy()
+            del without[suffix]
+            for broken in (without, {**owners, suffix: "ChinaDomain"}):
+                with self.subTest(host=host), self.assertRaisesRegex(ValueError, "AI backend"):
+                    b.check_ai_backends(broken)
+
+    def test_shared_livekit_is_not_a_signal_host(self):
+        owners = dict.fromkeys(b.ai_backends.values(), "AI")
+        del owners["chatgpt.livekit.cloud"]
+        owners["livekit.cloud"] = "AI"
+        with self.assertRaises(ValueError):
+            b.check_ai_backends(owners)
+
+    def setUp(self):
+        import tempfile
+        from pathlib import Path
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.prior = Path(tmp.name)
+        self.rows = [{"ipv4Prefix": f"20.0.{x//256}.{x%256}/32"} for x in range(859)]
+        self.before = "2026-12-11T18:32:40.905095+00:00"
+        self.later = "2026-12-12T00:00:00Z"
+        self.snapshot = self.prior / "voice-source.json"
+        self.snapshot.write_text(b.json.dumps(dict(creationTime=self.before, prefixes=self.rows)))
+
+    def validate(self, stamp, rows):
+        return b.validate_voice(dict(creationTime=stamp, prefixes=rows), self.later, self.prior)
+
+    def test_voice_dates(self):
+        for stamp in ["not-a-date", "2026-12-12T00:00:00", "2026-12-01T00:00:00Z",
+                      "2027-01-01T00:00:00Z", None]:
+            with self.subTest(stamp=stamp), self.assertRaises(ValueError):
+                self.validate(stamp, self.rows)
+
+    def test_voice_unchanged_timestamp(self):
+        self.assertEqual(len(self.validate(self.before, self.rows[::-1])), 859)
+        with self.assertRaisesRegex(ValueError, "without a new timestamp"):
+            self.validate(self.before, self.rows[1:])
+
+    def test_voice_loss_and_replacement(self):
+        self.assertEqual(len(self.validate(self.later, self.rows[42:])), 817)
+        replacement = [{"ipv4Prefix": f"20.1.0.{x}/32"} for x in range(100)]
+        for rows in (self.rows[43:], self.rows[100:], self.rows[100:] + replacement):
+            with self.assertRaisesRegex(ValueError, "voice loss"):
+                self.validate(self.later, rows)
+
+    def test_missing_voice_baseline(self):
+        self.snapshot.unlink()
+        self.assertEqual(len(self.validate(self.later, self.rows)), 859)
+        (self.prior / "counts.json").write_text('{"AI.ipv4":853}')
+        with self.assertRaisesRegex(ValueError, "missing prior"):
+            self.validate(self.later, self.rows)
+
+    def test_subscription_only_change(self):
+        from delivery import difference
+        row = b"# 2026-12-26T00:00:00Z | source | 1\nname = AI\nicon-light = A\n2, ai.dev\n"
+        later = row.replace(b"00:00:00", b"01:02:03")
+        self.assertEqual(b.subscription_digest(row), b.subscription_digest(later))
+        self.assertIsNone(difference("Fastly", "AI.arrs", later, row))
+        self.assertTrue(difference("Raw", "AI.arrs", later, row))
+        for key in [b"source", b"name", b"icon-light", b"ai.dev"]:
+            change = later.replace(key, b"x")
+            self.assertNotEqual(b.subscription_digest(row), b.subscription_digest(change))
+            self.assertTrue(difference("jsDelivr", "AI.arrs", change, row))
+
+    def test_offline_guards_generated_from_same_data(self):
+        items = {("AI","suffix"): {"chatgpt.com"}, ("Meta","suffix"): {"muse.ai"},
+                 ("Meta","ipv4"): {"31.13.64.0/18"}, ("Meta","ipv6"): {"2a03:2880::/32"},
+                 ("AI","ipv4"): {"20.0.0.1/32"}}
+        with patch.object(b, "rules", items):
+            g = b.residential_guards()
+            self.assertEqual(g["Guard-hosts"]["payload"], ["+.chatgpt.com", "+.muse.ai"])
+            self.assertEqual(g["Guard-voice"]["payload"], ["20.0.0.1/32"])
+            self.assertEqual(set(g["Guard-meta"]["payload"]), {"31.13.64.0/18", "2a03:2880::/32"})
+            self.assertTrue(all(x["type"] == "inline" for x in g.values()))

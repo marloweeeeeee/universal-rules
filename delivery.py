@@ -1,10 +1,14 @@
-"""Check real subscription URLs, without cache-busting the URLs clients use."""
+"""Probe the actual unmodified subscription URLs and recheck stale mirrors."""
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
+from http.client import HTTPException
 from pathlib import Path
 from urllib.request import urlopen
+import json
 import os
 import time
+
+from build import subscription_digest
 
 repo = "marloweeeeeee/universal-rules"
 bases = {
@@ -14,49 +18,67 @@ bases = {
 }
 
 
+def difference(name, path, actual, expected):
+    if actual == expected:
+        return None
+    if path.endswith(".arrs"):
+        if name != "Raw" and subscription_digest(actual) == subscription_digest(expected):
+            return None  # Mirror timestamp only. Names, icons and individual entries match.
+        return f"subscription differs ({len(actual.splitlines())} vs {len(expected.splitlines())} lines)"
+    return "different digest " + sha256(actual).hexdigest()[:12]
+
+
 def check_url(job):
-    name, path, digest = job
+    name, path, expected = job
     try:
-        with urlopen(bases[name] + path, timeout=12) as response:
-            actual = sha256(response.read(6 * 1024 * 1024)).digest()
-        return None if actual == digest else "different digest"
-    except OSError as exc:
+        with urlopen(bases[name] + path, timeout=10) as response:
+            return difference(name, path, response.read(6 * 1024 * 1024), expected)
+    except (OSError, HTTPException) as exc:
         return str(exc)[:120]
 
 
 def refresh(path):
+    url = f"https://purge.jsdelivr.net/gh/{repo}@live/{path}"
     try:
-        with urlopen(f"https://purge.jsdelivr.net/gh/{repo}@live/{path}", timeout=10) as response:
-            response.read(4096)
-    except OSError:
-        pass  # Only the subsequent digest check determines the result.
+        with urlopen(url, timeout=10) as response:
+            state = json.loads(response.read(65536))
+        print("Purge requested", path, state.get("status") if isinstance(state, dict) else "unknown")
+    except (OSError, HTTPException, ValueError) as exc:
+        print("Purge unavailable", path, str(exc)[:120])
+    # A purge receipt does not guarantee convergence at the client's edge.
 
 
 def main():
     root = Path("published")
-    files = {p.relative_to(root).as_posix(): sha256(p.read_bytes()).digest()
+    files = {p.relative_to(root).as_posix(): p.read_bytes()
              for pattern in ("anywhere/*.arrs", "mihomo/*.mrs", "mihomo/*.yaml", "remote-*.yaml")
              for p in root.glob(pattern)}
-    if not files or "mihomo/AI-ipcidr.mrs" not in files:
+    if len(list((root / "anywhere").glob("*.arrs"))) != 10 or "mihomo/AI-ipcidr.mrs" not in files:
         raise ValueError("incomplete checkout")
-    jobs = [(name, path, digest) for name in bases for path, digest in sorted(files.items())]
-    with ThreadPoolExecutor(6) as pool:
-        for attempt in range(2):
-            failed = {j: error for j, error in zip(jobs, pool.map(check_url, jobs)) if error}
-            if not failed or attempt:
+    jobs = [(name, path, data) for name in bases for path, data in sorted(files.items())]
+    jobs.append(("Raw", "bootstrap-mrs.zip", (root / "bootstrap-mrs.zip").read_bytes()))
+    with ThreadPoolExecutor(8) as pool:
+        pending = jobs
+        for attempt, delay in enumerate((0, 15, 45)):
+            time.sleep(delay)
+            failed = {(j[0], j[1]): error for j, error in zip(pending, pool.map(check_url, pending)) if error}
+            if not failed:
                 break
-            stale = {path for name, path, _ in failed if name != "Raw"}
-            list(pool.map(refresh, sorted(stale)))
-            time.sleep(15)
-            jobs = list(failed)
+            if attempt == 0:
+                stale = {path for name, path in failed if name != "Raw"}
+                list(pool.map(refresh, sorted(stale)))
+            pending = [j for j in pending if (j[0], j[1]) in failed]
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as report:
-        print("### Subscription checks (SHA-256)", file=report)
+        print("### Subscription checks\n\nRaw exact. Mirrors ignore only arrs generation time.\n", file=report)
         for name in bases:
-            missed = [path for key, path, _ in failed if name == key]
-            print(f"- {name} {len(files)-len(missed)}/{len(files)}", *missed, file=report)
-    for (name, path, _), error in failed.items():
+            total = sum(k == name for k, _, _ in jobs)
+            missed = [path for k, path in failed if k == name]
+            print(f"- {name} {total-len(missed)}/{total}", *missed, file=report)
+        if failed and all(k != "Raw" for k, _ in failed):
+            print("\nMirrors stale or unavailable. Prefer the verified Raw files.", file=report)
+    for (name, path), error in failed.items():
         print(f"::warning::{name} {path} {error}")
-    if any(k == "Raw" for k, _, _ in failed):
+    if any(k == "Raw" for k, _ in failed):
         raise SystemExit("Published commit retained. Primary delivery could not be verified.")
 
 

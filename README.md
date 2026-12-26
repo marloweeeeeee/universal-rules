@@ -1,10 +1,10 @@
-# Universal Rules · v1.2
+# Universal Rules · v1.2.1
 
 Anywhere 与 mihomo 共用的分流数据。节点只在客户端选择。每天北京时间 09:17 构建，全部检查通过才将同一提交原子推送至 dist 与 live。订阅使用 live，dist 用于对照审计。
 
-**v1.2** 现有 Anywhere 订阅直接刷新。AI 加入 ChatGPT 官方语音地址，继续和 Meta 选择同一住宅出口。手机的 IP 规则覆盖该地址全部端口。Apple 中国区、商户入口、Rockstar 与 YouTube 头像也已调整。[设计与验证](DESIGN.md) · [本次变更](https://github.com/marloweeeeeee/universal-rules/blob/live/changes.txt)
+**Anywhere**　现有订阅刷新即可，名称、图标和分组不变。AI 和 Meta 选同一住宅出口，内置 ChatGPT、Claude 若已指定出口也要与它们一致。AI 的语音 IP 匹配所有端口。新订阅首选 GitHub Raw。若刷新后 AI 仍是旧版 89 条，检查来源，切换时避免启用两份同名订阅。[当前条数](https://github.com/marloweeeeeee/universal-rules/blob/live/counts.json) 中 AI 的域名数与 IPv4 网段数相加即为手机条数。
 
-**mihomo 用户** 新版片段增加 AI-ipcidr 和两条仅限 UDP 3478 的组合规则，需同时合并 provider 和 rules。不要把语音 IP 列表直接用作全端口规则。仅更新原有 provider 无法启用新条件。保留现有五组选择、DNS 与局域网配置。
+**mihomo**　v1.2.1 加入住宅出口保护。远程规则失效且缓存缺失时，片段内已知的 AI、Meta 域名、Meta 双栈 IP 和语音 UDP 3478 请求会被拒绝，避免走默认组。正常命中仍按原五组分流。升级需要合并整份新版片段的 `rule-providers` 和 `rules`，只刷新旧 provider 无法添加保护。手机升级与家庭网关切换互相独立。[设计与验证](DESIGN.md) · [发布差异](https://github.com/marloweeeeeee/universal-rules/blob/live/changes.txt)
 
 ## [在 Anywhere 中导入规则 ↗](https://marloweeeeeee.github.io/universal-rules/index.html)
 
@@ -38,13 +38,19 @@ Anywhere 与 mihomo 共用的分流数据。节点只在客户端选择。每天
 
 配置片段含全部 provider 和引用顺序。 [MRS 示例](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/remote-mrs.yaml) [YAML 示例](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/remote-yaml.yaml)
 
-合并前保留现有 LAN、本机保护、DNS、节点与策略组，核对组名。示例采用 JSON 兼容 YAML。Protect 是小型例外集，普通海外流量靠 MATCH。局域网和客户端内置分流均不写入订阅。
+### mihomo 首次接入或迁移
+
+1. 下载 [同一版 MRS 首次加载包](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/bootstrap-mrs.zip)，在临时目录解压，在解压目录执行 `sha256sum -c SHA256SUMS` 或 macOS 的 `shasum -a 256 -c SHA256SUMS`。任何文件缺失或失败都保留原配置。
+2. 在候选配置目录保留包内 `mihomo/` 的相对路径。自动更新用 `remote-mrs.yaml`，固定快照用 `example-mrs.yaml`，二选一。它们都是片段，保留原 LAN、本机保护、DNS、节点和五个策略组。三份 `Guard-*` 是自动生成的内联规则，无需单独订阅或选节点。
+3. 切换前核对实际加载结果。四个住宅 provider 的条数须与包内 `counts.json` 一致，Meta IP 取双栈之和。检查 ChatGPT 上传、Muse、语音 UDP 3478 均命中 AI，GitHub API 走默认，国内支付直连。只通过 `mihomo -t` 无法证明规则已加载。未通过时不要让候选配置接管。
+
+日常仍由 HTTP provider 自动更新。内联保护覆盖导入片段时的快照，日后新增或退役的域名和地址需同步更新片段才能改变保护范围。包内校验用于发现缺件和混版，不能代替来源验证。
 
 [原始产物与审计](https://github.com/marloweeeeeee/universal-rules/tree/dist) · [设计](DESIGN.md) · [来源与许可](NOTICE.md) · [构建记录](https://github.com/marloweeeeeee/universal-rules/actions)
 
 新订阅优先 GitHub Raw，备用前缀为 `https://cdn.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/` 和 `https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/`，保留后面的文件路径。已导入的 URL 不会自动变更。回退时将 Raw 路径中的 live 替换为历史产物提交 SHA，配置内部的每个 provider 也要固定同一 SHA。
 
-发布后的 delivery 任务对照 GitHub live 检查三个渠道的订阅、provider 和远程片段，按文件验证 SHA-256。CDN 不一致会尝试刷新一次并复查，仍不一致会告警。主源验证失败时单独标记分发异常，已发布版本仍保留。详情见 Actions 摘要，检查仅代表执行节点。
+发布后的 delivery 任务逐字节核对 Raw 的订阅、provider、远程片段和首次加载包。两个备用 CDN 单独复查订阅、provider 和远程片段，只有 arrs 的生成时间可忽略。差异会触发刷新并在 15 秒、再 45 秒后复查。主源异常标记失败，备用源异常告警，均保留已发布版本。检查仅代表执行节点。
 
 ## 维护
 
@@ -66,7 +72,7 @@ python3 replay.py
 
 candidate/ 包含可读 text、anywhere、mihomo、counts.json、audit.txt 和 lock.json。复现某次产物时检出当次发布说明中的源提交，把该 dist 快照的 telegram-source.txt 与 voice-source.json 分别复制到 .cache/official 与 .cache/voice，改用 python3 sync.py 路径/lock.json --locked。输入摘要不一致会停止。编译器固定版本与 SHA-256。
 
-每日与 main 推送触发。按分类和类型比较上次成功数量，变化超过 5% 告警，超过 15% 且多于一条阻断，缺类型也阻断。首次使用 baseline.json。检查关键域名、双栈、冲突、格式回读及内核加载。构建失败保留旧 dist。只在输出发生有效变化时提交。若上游改版，先核查差异，避免直接放宽阈值。
+每日与 main 推送触发。按分类和类型比较上次成功数量，变化超过 5% 告警，超过 15% 且多于一条阻断，缺类型也阻断。语音地址另按单个 IP 比较，损失超过 5% 时复取一次，仍异常就保留旧版。首次使用 baseline.json。检查关键域名、双栈、冲突、格式回读、内核加载和订阅故障。构建失败保留旧版。手机任一分片的名称、图标或内容变化都会触发发布，只有生成时间变化时跳过。
 
 ## 误拦处理
 

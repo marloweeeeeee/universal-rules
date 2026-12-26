@@ -1,5 +1,10 @@
 """Exercise actual rule selection in a loopback-only mihomo process."""
 import json
+import http.client
+import http.server
+import shutil
+import threading
+from pathlib import Path
 import os
 import socket
 import subprocess
@@ -8,11 +13,11 @@ import time
 from build import check, out
 
 cases = {
-    "🤖 AI": "chatgpt.com api.openai.com cdn.oaistatic.com claude.ai claudeusercontent.com gemini.google.com generativelanguage.googleapis.com grok.x.com perplexity.ai cursor.com sora.com muse.ai production.museai.com hatch.ecto1.ai meta-agents-apps.workers.dev meta.ai graph.facebook.com graph.instagram.com web.whatsapp.com threads.net 31.13.64.1 57.144.0.1 2a03:2880::1",
+    "🤖 AI": "chatgpt.com api.openai.com cdn.oaistatic.com files.oaiusercontent.com ws.chatgpt.com chatgpt.livekit.cloud api.anthropic.com claude.ai claudeusercontent.com gemini.google.com generativelanguage.googleapis.com grok.x.com perplexity.ai cursor.com sora.com muse.ai production.museai.com hatch.ecto1.ai meta-agents-apps.workers.dev meta.ai graph.facebook.com graph.instagram.com web.whatsapp.com threads.net 31.13.64.1 57.144.0.1 2a03:2880::1",
     "📲 Telegram": "api.telegram.org t.me 149.154.160.1 2001:b28:f23d::1",
     "🎬 流媒体": "www.youtube.com youtubei.googleapis.com yt3.ggpht.com i.ytimg.com r1.googlevideo.com netflix.com spotify.com disneyplus.com",
     "🎮 游戏": "store.steampowered.com socialclub.rockstargames.com rockstargames.com rsg.sc user.auth.xboxlive.com xsts.auth.xboxlive.com xbox.com playstation.com nintendo.com",
-    "🚀 默认": "google.com www.google.com api.github.com raw.githubusercontent.com other.workers.dev notmuse.ai login.microsoftonline.com appleid.apple.com www.apple.com lh3.ggpht.com photo.ggpht.com unknown.invalid",
+    "🚀 默认": "google.com www.google.com api.github.com raw.githubusercontent.com other.workers.dev other.livekit.cloud notmuse.ai login.microsoftonline.com appleid.apple.com www.apple.com lh3.ggpht.com photo.ggpht.com unknown.invalid",
     "测试直连": "www.apple.com.cn www.icloud.com.cn assets1.xboxlive.cn p0.meituan.net e.dianping.com e.meituan.com waimaie.meituan.com www.dpfile.com xhslink.com pgy.xiaohongshu.com ad.xiaohongshu.com ark.xiaohongshu.com ad.weixin.qq.com ad.oceanengine.com ad.qq.com e.qq.com jzt.jd.com e.kuaishou.com open.e.kuaishou.cn g.click.taobao.com baichuan-sdk.alicdn.com sms.ads.oppomobile.com api.ad.xiaomi.com api.cupid.iqiyi.com mmbiz.qpic.cn www.xiaopeng.com wh.gov.cn hust.edu.cn www.12306.cn login.taobao.com mapi.m.jd.com passport.jd.com api.mch.weixin.qq.com weixin.qq.com alipay.com alipayobjects.com tenpay.com www.bilibili.com douyin.com douyinvod.com xiaohongshu.com xhscdn.com qpic.cn baidustatic.com alicdn.com 360buyimg.com amap.com ctrip.com meituan.com dianping.com cnnic.cn aqara.cn ctldl.windowsupdate.com iosapps.itunes.apple.com swcdn.apple.com download.windowsupdate.com alibaba.cdn.steampipe.steamcontent.com 223.5.5.5 2400:3200::1",
     "REJECT": "doubleclick.net google-analytics.com pcdn.xmcdn.com ad.browser.qq.com ads-video-qc.xhscdn.com adserver.unityads.unity3d.com",
 }
@@ -24,89 +29,192 @@ def port(kind):
         s.bind(("127.0.0.1", 0))
         return s.getsockname()[1]
 
-def replay(fmt):
-    cfg = json.loads((out / f"example-{fmt}.yaml").read_text())
-    remote = json.loads((out / f"remote-{fmt}.yaml").read_text())
-    check(cfg["rules"] == remote["rules"], "remote rule drift")
-    for key, info in cfg["rule-providers"].items():
-        entry = remote["rule-providers"][key]
-        check(entry["path"] == info["path"] and entry["url"].endswith(info["path"][1:]), key)
+critical = {"AI-domain", "AI-ipcidr", "Meta-domain", "Meta-ipcidr"}
+
+
+class Source(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def do_GET(self):
+        self.server.seen.add(self.path)
+        body = self.server.responses.get(self.path)
+        self.send_response(503 if body is None else 200)
+        self.send_header("Content-Length", str(len(body or b"")))
+        self.end_headers()
+        if body:
+            self.wfile.write(body)
+
+
+def ready(proc, api, tcp, counts, server, requested):
+    # A valid config and an open listener do not imply populated rule sets.
+    state = {}
+    for _ in range(260):
+        if proc.poll() is not None:
+            break
+        conn = http.client.HTTPConnection("127.0.0.1", api, timeout=1)
+        try:
+            conn.request("GET", "/providers/rules")
+            # The controller can respond before the provider registry is populated.
+            data = json.loads(conn.getresponse().read()).get("providers") or {}
+            state = {k: v["ruleCount"] for k, v in data.items()}
+            if counts == state and requested <= server.seen:
+                with socket.create_connection(("127.0.0.1", tcp), timeout=1):
+                    pass
+                return
+        except (OSError, http.client.HTTPException):
+            pass
+        finally:
+            conn.close()
+        time.sleep(.05)
+    raise ValueError(("provider check failed", state, counts, requested-server.seen))
+
+
+def send_tcp(h, tcp):
+    addr = f"[{h}]" if ":" in h else h
+    with socket.create_connection(("127.0.0.1", tcp), timeout=2) as sock:
+        sock.sendall(f"CONNECT {addr}:443 HTTP/1.1\r\nHost: {addr}:443\r\n\r\n".encode())
+        sock.recv(160)
+        try:
+            sock.sendall(b"test")
+            sock.recv(16)
+        except (ConnectionResetError, BrokenPipeError):
+            pass
+
+
+def exercise(cfg, root, counts, targets, server, requested):
     tcp = port(socket.SOCK_STREAM)
+    api = port(socket.SOCK_STREAM)
+    while api == tcp:
+        api = port(socket.SOCK_STREAM)
     cfg["mixed-port"] = tcp
-    cfg["proxies"] = [dict(name="tcp-only", type="socks5", server="127.0.0.1", port=9, udp=False)]
-    # A TCP-only group member is used in a separate run to prevent real dials.
+    cfg["external-controller"] = f"127.0.0.1:{api}"
     cfg["rules"] = [r.replace(",DIRECT", ",测试直连") for r in cfg["rules"]]
+    tunnels = {}
+    for mode, h, dest in targets:
+        if mode == "UDP":
+            p = port(socket.SOCK_DGRAM)
+            while p in tunnels or p == tcp:
+                p = port(socket.SOCK_DGRAM)
+            tunnels[p] = dict(network=["udp"], address=f"127.0.0.1:{p}", target=f"{h}:{dest}")
+    cfg["tunnels"] = list(tunnels.values())
+    path = root / "config.yaml"
+    path.write_text(json.dumps(cfg, ensure_ascii=False))
+    with tempfile.TemporaryFile() as log:
+        proc = subprocess.Popen([os.getenv("MIHOMO", ".cache/mihomo"), "-d", str(root)],
+                                stdout=log, stderr=subprocess.STDOUT)
+        try:
+            ready(proc, api, tcp, counts, server, requested)
+            for mode, h, dest in targets:
+                if mode == "TCP":
+                    send_tcp(h, tcp)
+            for p in tunnels:
+                with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+                    sock.sendto(b"test", ("127.0.0.1", p))
+            time.sleep(.4)
+        except Exception:
+            print(os.pread(log.fileno(), 100000, 0).decode()[-1800:])
+            raise
+        finally:
+            proc.terminate()
+            proc.wait(timeout=5)
+        log.seek(0)
+        logs = log.read().decode().splitlines()
+    for (mode, h, dest), policy in targets.items():
+        lines = [l for l in logs if f"[{mode}]" in l and f"--> {h}:{dest} " in l.replace(f"[{h}]", h)]
+        token = 'using REJECT"' if policy == "REJECT" else "using "+policy+"[REJECT]"
+        check(lines and all(token in l for l in lines), (mode, h, policy, lines or logs[-2:]))
+
+
+def replay(fmt, server):
+    local = json.loads((out / f"example-{fmt}.yaml").read_text())
+    remote = json.loads((out / f"remote-{fmt}.yaml").read_text())
+    check(local["rules"] == remote["rules"], "remote rule drift")
+    providers = local["rule-providers"]
+    check(providers.keys() == remote["rule-providers"].keys(), "remote provider drift")
+    counts = {}
+    for key, info in providers.items():
+        entry = remote["rule-providers"][key]
+        if info["type"] == "inline":
+            check(entry == info, key)
+            counts[key] = len(info["payload"])
+        else:
+            url = "https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/"
+            check(entry == dict(info, type="http", interval=86400, url=url+info["path"][2:]), key)
+            counts[key] = len((out / "mihomo" / (key+".yaml")).read_text().splitlines()) - 1
     ips = sorted(x["ipv4Prefix"].split("/")[0] for x in
                  json.loads((out / "voice-source.json").read_text())["prefixes"])
     sample = ips[::max(1, len(ips)//6)]
-    for scenario in ("TCP", "blocked", "voice", "other-port"):
-        mode = "TCP" if scenario == "TCP" else "UDP"
-        target_port = 3478 if scenario in ("voice", "blocked") else 443
-        cfg["proxy-groups"] = [
-            dict(name=k, type="select", proxies=["tcp-only" if scenario == "blocked" and k not in ("🚀 默认","测试直连") else "REJECT"])
-            for k in cases if k != "REJECT"]
-        targets = {h: k for k,v in cases.items() for h in v.split()}
-        targets.update(dict.fromkeys(sample, "🚀 默认"))
-        ports = set()
-        if mode == "UDP":
-            if scenario == "blocked":
-                targets = dict.fromkeys(udp + sample, "REJECT")
+    for scenario in ("file", "blocked", "missing", "online", "cold", "warm", "damaged"):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            cfg = json.loads(json.dumps(local))
+            expected = counts.copy()
+            server.responses, server.seen = {}, set()
+            requested = set()
+            for key, info in providers.items():
+                if info["type"] == "inline":
+                    continue
+                src = out / info["path"]
+                dest = root / info["path"]
+                dest.parent.mkdir(exist_ok=True)
+                if key in critical and scenario in ("missing", "cold"):
+                    expected[key] = 0
+                    if scenario == "missing":
+                        continue
+                elif scenario != "online":
+                    shutil.copyfile(src, dest)
+                    os.utime(dest, (1, 1))
+                if scenario != "online" and not (key in critical and scenario in ("cold", "warm", "damaged")):
+                    continue
+                path = info["path"][1:]
+                requested.add(path)
+                cfg["rule-providers"][key] = dict(remote["rule-providers"][key], proxy="DIRECT",
+                    url=f"http://127.0.0.1:{server.server_port}{path}")
+                if scenario == "online":
+                    server.responses[path] = src.read_bytes()
+                if scenario == "damaged" and key == "Meta-domain":
+                    body = src.read_bytes()
+                    if fmt == "mrs":
+                        server.responses[path] = body[:len(body)//2]
+                    else:
+                        server.responses[path] = b"\n".join(body.splitlines()[:6])+b"\n"
+                        expected[key] = 5
+
+            blocked = scenario == "blocked"
+            cold = scenario in ("missing", "cold")
+            cfg["proxies"] = [dict(name="tcp-only", type="socks5", server="127.0.0.1", port=9, udp=False)]
+            cfg["proxy-groups"] = [
+                dict(name=k, type="select", proxies=["tcp-only" if blocked and k not in ("🚀 默认","测试直连") else "REJECT"])
+                for k in cases if k != "REJECT"]
+            targets = {}
+            if blocked:
+                targets.update({("UDP", h, 3478): "REJECT" for h in udp})
+            elif scenario == "damaged" and fmt == "yaml":
+                for h in ("muse.ai", "production.museai.com", "hatch.ecto1.ai", "meta-agents-apps.workers.dev"):
+                    targets["TCP", h, 443] = "REJECT"
+                targets["TCP", "chatgpt.com", 443] = "🤖 AI"
+                targets["TCP", "api.github.com", 443] = "🚀 默认"
             else:
-                targets = dict.fromkeys(sample, "🤖 AI" if scenario == "voice" else "🚀 默认")
-            targets.update({"1.1.1.1": "🚀 默认", "223.5.5.5": "测试直连"})
-            while len(ports) < len(targets):
-                ports.add(port(socket.SOCK_DGRAM))
-            cfg["tunnels"] = [dict(network=["udp"], address=f"127.0.0.1:{p}", target=f"{h}:{target_port}")
-                              for p,h in zip(ports,targets)]
-        with tempfile.TemporaryDirectory(dir=out) as tmp, tempfile.TemporaryFile() as log:
-            path = (out.resolve() / os.path.basename(tmp) / "test.yaml")
-            path.write_text(json.dumps(cfg, ensure_ascii=False))
-            proc = subprocess.Popen([os.getenv("MIHOMO",".cache/mihomo"), "-d",str(out.resolve()),"-f",str(path)],
-                                    stdout=log, stderr=subprocess.STDOUT)
-            try:
-                for i in range(150):
-                    if proc.poll() is not None:
-                        break
-                    try:
-                        with socket.create_connection(("127.0.0.1",tcp), timeout=1):
-                            break
-                    except OSError:
-                        time.sleep(.05)
-                for i in range(300):
-                    data = os.pread(log.fileno(), 200000, 0)
-                    if all(("Start initial provider "+k).encode() in data for k in cfg["rule-providers"]):
-                        break
-                    time.sleep(.05)
-                time.sleep(5 if fmt == "yaml" else 1)
-                if mode == "UDP":
-                    for p in ports:
-                        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
-                            sock.sendto(b"test",("127.0.0.1",p))
-                else:
-                    for h in targets:
-                        addr = f"[{h}]" if ":" in h else h
-                        with socket.create_connection(("127.0.0.1",tcp),timeout=2) as sock:
-                            sock.sendall(f"CONNECT {addr}:443 HTTP/1.1\r\nHost: {addr}:443\r\n\r\n".encode())
-                            sock.recv(160)
-                            # Ensure the CONNECT tunnel has payload.
-                            try:
-                                sock.sendall(b"test")
-                                sock.recv(16)
-                            except (ConnectionResetError, BrokenPipeError):
-                                pass
-                time.sleep(.45)
-            finally:
-                proc.terminate()
-                proc.wait(timeout=5)
-            log.seek(0)
-            logs = log.read().decode().splitlines()
-            for h, policy in targets.items():
-                lines = [l for l in logs if f"[{mode}]" in l and f"--> {h}:{target_port} " in l.replace(f"[{h}]",h)]
-                token = 'using REJECT"' if policy == "REJECT" else "using "+policy+"[REJECT]"
-                check(lines and all(token in l for l in lines), (mode,h,policy,lines or logs[-2:]))
-            print(fmt, scenario, len(targets), "passed")
+                for policy, hosts in cases.items():
+                    for h in hosts.split():
+                        targets["TCP", h, 443] = "REJECT" if cold and policy == "🤖 AI" else policy
+                targets.update({("TCP", h, 443): "🚀 默认" for h in sample})
+                targets.update({("UDP", h, 443): "🚀 默认" for h in sample})
+            for h in sample:
+                targets["UDP", h, 3478] = "REJECT" if cold or blocked else "🤖 AI"
+            for dest in (3478, 443):
+                targets["UDP", "1.1.1.1", dest] = "🚀 默认"
+                targets["UDP", "223.5.5.5", dest] = "测试直连"
+            exercise(cfg, root, expected, targets, server, requested)
+            print(fmt, scenario, len(targets), "passed", flush=True)
+
 
 if __name__ == "__main__":
-    for fmt in ("mrs","yaml"):
-        replay(fmt)
-    (out / "cache.db").unlink(missing_ok=True)
+    with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Source) as server:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            for fmt in ("mrs", "yaml"):
+                replay(fmt, server)
+        finally:
+            server.shutdown()

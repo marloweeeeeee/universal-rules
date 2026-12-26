@@ -61,11 +61,14 @@ jobs:
           fi
           cp -r /tmp/verified/. .
           git add .
-          if git diff --cached --quiet -- text mihomo icons.sha256 licenses NOTICE.md remote-mrs.yaml remote-yaml.yaml example-mrs.yaml example-yaml.yaml; then exit 0; fi
+          # The manifest includes each individual subscription, except its generation time.
+          test -s anywhere.sha256
+          test -s bootstrap-mrs.zip
+          if git diff --cached --quiet -- text mihomo anywhere.sha256 icons.sha256 licenses NOTICE.md voice-source.json bootstrap-mrs.zip remote-mrs.yaml remote-yaml.yaml example-mrs.yaml example-yaml.yaml; then exit 0; fi
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Sync rules from $GITHUB_SHA"
           refs=(HEAD:dist HEAD:refs/heads/live)
-          if ! git show-ref --verify --quiet refs/tags/v1.2; then
-            refs+=("$GITHUB_SHA:refs/tags/v1.2")
+          if ! git show-ref --verify --quiet refs/tags/v1.2.1; then
+            refs+=("$GITHUB_SHA:refs/tags/v1.2.1")
           fi
           git push --atomic origin "${refs[@]}"
   delivery:

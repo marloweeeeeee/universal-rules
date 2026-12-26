@@ -1,4 +1,7 @@
 import tarfile, re, json, ipaddress as ip, subprocess, shutil, os
+import hashlib
+from zipfile import ZipFile, ZipInfo
+from datetime import datetime, timedelta
 from pathlib import Path as P
 from collections import defaultdict
 
@@ -270,10 +273,20 @@ def enrich():
 core_cn = set()
 
 
+def voice_time(data):
+    raw = data.get("creationTime")
+    check(isinstance(raw, str) and "T" in raw, "voice creationTime missing")
+    stamp = datetime.fromisoformat(raw)
+    check(stamp.utcoffset() == timedelta(0), "voice creationTime must be UTC")
+    return stamp
+
+
 def voice_hosts(data):
     # A wider prefix could route unrelated cloud services through AI on iOS.
-    rows = data["prefixes"]
-    check(isinstance(rows, list) and data.get("creationTime"), "voice schema")
+    check(isinstance(data, dict), "voice schema")
+    voice_time(data)
+    rows = data.get("prefixes")
+    check(isinstance(rows, list), "voice prefixes")
     hosts = set()
     for item in rows:
         check(set(item) == {"ipv4Prefix"}, "review new voice schema")
@@ -283,6 +296,51 @@ def voice_hosts(data):
     check(len(hosts) == len(rows) and 730 <= len(hosts) <= 990,
           ("review voice source", len(hosts), len(rows)))
     return hosts
+
+
+def validate_voice(data, fetched, prior=P("previous")):
+    new = voice_hosts(data)
+    stamp = voice_time(data)
+    check(stamp <= datetime.fromisoformat(fetched) + timedelta(minutes=5),
+          "voice creationTime later than fetch")
+    archive = prior / "voice-source.json"
+    if not archive.exists():
+        counts = prior / "counts.json"
+        check(not counts.exists() or "AI.ipv4" not in json.loads(counts.read_text()),
+              "missing prior voice source")
+        return new
+    previous = json.loads(archive.read_text())
+    old = voice_hosts(previous)
+    before = voice_time(previous)
+    check(stamp >= before, "voice source rolled back")
+    check(stamp != before or new == old, "voice members changed without a new timestamp")
+    # A small net change can hide a large replacement. Compare individual hosts.
+    lost = len(old - new)
+    check(100 * lost <= 5 * len(old), f"review voice loss: {lost}/{len(old)} hosts")
+    return new
+
+
+def subscription_digest(data):
+    # Only the generation time is volatile. Keep source, count, icons and file split.
+    stable = re.sub(rb"^# \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z \| ", b"# ", data, count=1)
+    return hashlib.sha256(stable).hexdigest()
+
+
+ai_backends = {
+    "files.oaiusercontent.com": "oaiusercontent.com",
+    "cdn.oaistatic.com": "oaistatic.com",
+    "ws.chatgpt.com": "chatgpt.com",
+    "chatgpt.livekit.cloud": "chatgpt.livekit.cloud",
+    "api.openai.com": "openai.com",
+    "api.anthropic.com": "anthropic.com",
+    "claudeusercontent.com": "claudeusercontent.com",
+}
+
+
+def check_ai_backends(taken):
+    for host, suffix in ai_backends.items():
+        check(hit(host, taken) == suffix and taken.get(suffix) == "AI",
+              "AI backend lost or misrouted: " + host)
 
 
 def audit_blocks():
@@ -338,7 +396,8 @@ def load():
                     continue
                 rules[g2, "suffix"].add(domain(x))
     enrich()
-    rules["AI", "ipv4"].update(voice_hosts(json.loads((cache / "voice").read_text())))
+    fetched = json.loads((cache / "lock.json").read_text())["voice"][1]
+    rules["AI", "ipv4"].update(validate_voice(json.loads((cache / "voice").read_text()), fetched))
     for key, g in [
         ("official", "Telegram"),
         ("facebook", "Meta"),
@@ -488,6 +547,7 @@ def check_downloads(taken):
         check(taken.get(hit(host,taken))!="Reject",host)
 
 def validate(taken):
+    check_ai_backends(taken)
     check_downloads(taken)
     final_block_check()
     audit_blocks()
@@ -555,7 +615,6 @@ def write(path, lines):
 
 
 def emit():
-    import hashlib
     icon_data=P("icons/icons.json").read_bytes()
     icons=json.loads(icon_data)
     write("icons.sha256",[hashlib.sha256(icon_data).hexdigest()])
@@ -640,11 +699,48 @@ def emit():
     for filename, data in [("counts.json", counts), ("lock.json", lock)]:
         write(filename, [json.dumps(data, indent=2, sort_keys=True)])
     write("audit.txt", sorted(audit))
+    write("anywhere.sha256", [
+        subscription_digest(f.read_bytes()) + "  anywhere/" + f.name
+        for f in sorted((out / "anywhere").glob("*.arrs"))
+    ])
     shutil.copytree("licenses", out / "licenses")
     shutil.copy("NOTICE.md", out)
     config(cmds, core)
     shutil.copy(cache / "voice", out / "voice-source.json")
     shutil.copy(cache / "official", out / "telegram-source.txt")
+    bootstrap()
+
+
+def bootstrap():
+    """Bundle first-start files from this build only. No device configuration."""
+    files = [out / name for name in ("remote-mrs.yaml", "example-mrs.yaml",
+                                     "counts.json", "NOTICE.md")]
+    files.extend(sorted((out / "mihomo").glob("*.mrs")))
+    files.extend(sorted((out / "licenses").glob("*")))
+    sums = []
+    # Explicit ZipInfo keeps timestamps and permissions independent of the runner.
+    with ZipFile(out / "bootstrap-mrs.zip", "w") as archive:
+        for f in files:
+            name = f.relative_to(out).as_posix()
+            data = f.read_bytes()
+            archive.writestr(ZipInfo(name), data)
+            sums.append(hashlib.sha256(data).hexdigest() + "  " + name)
+        archive.writestr(ZipInfo("SHA256SUMS"), "\n".join(sums) + "\n")
+
+
+def residential_guards():
+    # Offline copies only deny a miss. Routing and updates stay with the main providers.
+    def inline(behavior, values):
+        check(values, "empty residential guard")
+        return dict(type="inline", behavior=behavior, payload=sorted(values))
+
+    return {
+        "Guard-hosts": inline("domain", {
+            "+." + x for g in ("AI", "Meta") for x in rules[g, "suffix"]
+        }),
+        "Guard-voice": inline("ipcidr", rules["AI", "ipv4"]),
+        "Guard-meta": inline("ipcidr", rules["Meta", "ipv4"] | rules["Meta", "ipv6"]),
+    }
 
 
 def config(cmds, core):
@@ -664,7 +760,7 @@ def config(cmds, core):
     )
     cmds.sort(key=lambda c: (c[1] == "ipcidr", order.index(c[0])))
     for fmt in ["yaml", "mrs"]:
-        providers = {}
+        providers = residential_guards()
         routing = []
         for g, b, stem in cmds:
             key = P(stem).name
@@ -675,6 +771,7 @@ def config(cmds, core):
             if g == "AI" and b == "ipcidr":
                 match = f"AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,{key},no-resolve)),"
                 routing.extend([match + names[g], match + "REJECT"])
+                routing.append(match.replace(key, "Guard-voice") + "REJECT")
                 continue
             routing.append(
                 "RULE-SET,"
@@ -686,6 +783,10 @@ def config(cmds, core):
             if g in {"AI", "Meta", "Streaming", "Telegram", "Gaming"}:
                 # Unsupported UDP otherwise falls through to a different exit.
                 routing.append(routing[-1].replace("," + names[g], ",REJECT"))
+            if key == "Meta-domain":
+                routing.append("RULE-SET,Guard-hosts,REJECT")
+            if key == "Meta-ipcidr":
+                routing.append("RULE-SET,Guard-meta,REJECT,no-resolve")
             if g == "Reject" and b == "domain":
                 for root in ("google.com", "googleapis.com", "googleusercontent.com", "gstatic.com"):
                     routing.append("DOMAIN-SUFFIX," + root + ",🚀 默认")
@@ -696,6 +797,9 @@ def config(cmds, core):
         )
         remote = {}
         for key, info in providers.items():
+            if info["type"] == "inline":
+                remote[key] = info
+                continue
             remote[key] = dict(
                 info,
                 type="http",
@@ -725,11 +829,10 @@ def config(cmds, core):
             stdout=subprocess.DEVNULL,
         )
         test.unlink()
+    (out / "cache.db").unlink(missing_ok=True)
 
 
 if __name__ == "__main__":
-    import hashlib
-
     for k, record in json.loads((cache / "lock.json").read_text()).items():
         check(
             hashlib.sha256((cache / k).read_bytes()).hexdigest() == record[2],
