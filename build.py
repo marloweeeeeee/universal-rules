@@ -900,55 +900,67 @@ def residential_guards():
     }
 
 
+def routing_rules(providers):
+    """Keep primary rules individually visible. Share only UDP fallback checks."""
+    ruleset = []
+    used = set()
+    ai, default = "🤖 AI", "🚀 默认"
+
+    def match(key):
+        used.add(key)
+        suffix = ",no-resolve" if providers[key]["behavior"] == "ipcidr" else ""
+        return f"RULE-SET,{key}{suffix}"
+
+    def route(condition, policy):
+        # no-resolve goes after the policy in a standalone RULE-SET.
+        tail = ",no-resolve" if condition.endswith(",no-resolve") else ""
+        ruleset.append(condition.removesuffix(tail) + "," + policy + tail)
+
+    def services(entries, port=None):
+        tests = []
+        for key, target in entries:
+            test = match(key)
+            tests.append(test)
+            if port:
+                test = f"AND,((NETWORK,UDP),(DST-PORT,{port}),({test}))"
+            route(test, target)
+        # Only matching UDP may switch groups. Never fall through to ChinaIP.
+        scope = "OR,((" + "),(".join(tests) + "))" if len(tests) > 1 else tests[0]
+        limit = f",(DST-PORT,{port})" if port else ""
+        fallback = f"AND,((NETWORK,UDP){limit},({scope}))"
+        route(fallback, default)
+        route(fallback, "REJECT")
+
+    services([("AI-domain", ai), ("Meta-domain", ai), ("Guard-hosts", ai)])
+    services([("Telegram-domain", "📲 Telegram"), ("Streaming-domain", "🎬 流媒体"),
+              ("Gaming-domain", "🎮 游戏")])
+    route(match("Protect-domain"), default)
+    route(match("Protect-domain"), "REJECT")
+    route(match("Reject-domain"), "REJECT")
+    for root in ("google.com", "googleapis.com", "googleusercontent.com", "gstatic.com"):
+        route("DOMAIN-SUFFIX," + root, default)
+        route("DOMAIN-SUFFIX," + root, "REJECT")
+    route(match("ChinaDomain-domain"), "DIRECT")
+    services([("AI-ipcidr", ai), ("Guard-voice", ai)], port=3478)
+    services([("Meta-ipcidr", ai), ("Guard-meta", ai)])
+    services([("Telegram-ipcidr", "📲 Telegram")])
+    route(match("ChinaIP-ipcidr"), "DIRECT")
+    route("MATCH", default)
+    route("MATCH", "REJECT")
+    check(used == set(providers), ("unrouted provider", set(providers) - used))
+    return ruleset
+
+
 def config(cmds, core):
-    names = dict(
-        AI="🤖 AI",
-        Meta="🤖 AI",
-        Streaming="🎬 流媒体",
-        Gaming="🎮 游戏",
-        Telegram="📲 Telegram",
-        Reject="REJECT",
-        Protect="🚀 默认",
-        ChinaDomain="DIRECT",
-        ChinaIP="DIRECT",
-    )
-    order = (
-        "AI Meta Telegram Streaming Gaming Protect Reject ChinaDomain ChinaIP".split()
-    )
-    cmds.sort(key=lambda c: (c[1] == "ipcidr", order.index(c[0])))
     for fmt in ["yaml", "mrs"]:
         providers = residential_guards()
-        routing = []
         for g, b, stem in cmds:
             key = P(stem).name
             ext = "yaml" if b == "classical" else fmt
             providers[key] = dict(
                 type="file", behavior=b, format=ext, path="./" + stem + "." + ext
             )
-            if g == "AI" and b == "ipcidr":
-                match = f"AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,{key},no-resolve)),"
-                routing.extend([match + names[g], match + "REJECT"])
-                routing.append(match.replace(key, "Guard-voice") + "REJECT")
-                continue
-            routing.append(
-                "RULE-SET,"
-                + key
-                + ","
-                + names[g]
-                + (",no-resolve" if b == "ipcidr" else "")
-            )
-            if g in {"AI", "Meta", "Streaming", "Telegram", "Gaming", "Protect"}:
-                # Unsupported UDP otherwise falls through to a different exit.
-                routing.append(routing[-1].replace("," + names[g], ",REJECT"))
-            if key == "Meta-domain":
-                routing.append("RULE-SET,Guard-hosts,REJECT")
-            if key == "Meta-ipcidr":
-                routing.append("RULE-SET,Guard-meta,REJECT,no-resolve")
-            if g == "Reject" and b == "domain":
-                for root in ("google.com", "googleapis.com", "googleusercontent.com", "gstatic.com"):
-                    routing.append("DOMAIN-SUFFIX," + root + ",🚀 默认")
-                    routing.append("DOMAIN-SUFFIX," + root + ",REJECT")
-        routing.extend(["MATCH,🚀 默认", "MATCH,REJECT"])
+        routing = routing_rules(providers)
         cfg = {"rule-providers": providers, "rules": routing}
         write(
             "example-" + fmt + ".yaml", [json.dumps(cfg, ensure_ascii=False, indent=2)]
@@ -977,7 +989,7 @@ def config(cmds, core):
         )
         cfg["proxy-groups"] = [
             dict(name=n, type="select", proxies=["DIRECT"])
-            for n in sorted(set(names.values()) - {"DIRECT", "REJECT"})
+            for n in ("🚀 默认", "🤖 AI", "📲 Telegram", "🎬 流媒体", "🎮 游戏")
         ]
         test = out / "test.yaml"
         test.write_text(json.dumps(cfg, ensure_ascii=False))

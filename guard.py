@@ -174,7 +174,7 @@ def markdown(report, repo):
         row = diff[key]
         lines.append(f"| {label} | {len(row['added'])} | {len(row['retired'])} |")
     lines += ["", "新增项在旧快照中缺少保护，远程规则失效时可能走默认组。"
-              "退役项仍可能被旧快照拒绝。域名按后缀、IP 按实际覆盖差集计算，表内 IP 数为合并后的网段数。"]
+              "退役项仍可能被旧快照命中，v1.4 会送至 AI 组，更早版本可能拒绝。域名按后缀、IP 按实际覆盖差集计算，表内 IP 数为合并后的网段数。"]
     for key, label in LABELS.items():
         for kind, title in (("added", "新增"), ("retired", "退役")):
             values = diff[key][kind]

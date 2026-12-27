@@ -1,10 +1,10 @@
-# Universal Rules · v1.3.0
+# Universal Rules · v1.4.0
 
 Anywhere 与 mihomo 共用的分流数据。节点只在客户端选择。每天北京时间 09:17 构建，全部检查通过才将同一提交原子推送至 dist 与 live。订阅使用 live，dist 用于对照审计。
 
 **Anywhere**　国内域名已合并，已使用 ChinaDomain-Full 的用户刷新即可。AI 和 Meta 选同一住宅出口，内置 ChatGPT、Claude 若已指定出口也要与它们一致。AI 的语音 IP 匹配所有端口。新订阅首选 GitHub Raw。切换时避免启用两份同名订阅。[当前条数](https://github.com/marloweeeeeee/universal-rules/blob/live/counts.json) 中 AI 的域名数与 IPv4 网段数相加即为手机条数。
 
-**mihomo**　v1.3.0 在住宅出口保护基础上补齐默认组的 UDP 兜底。默认节点不支持 UDP 时，默认组流量会拒绝该次 UDP 请求。国内直连照常。远程规则失效且缓存缺失时，片段内已知的 AI、Meta 域名、Meta 双栈 IP 和语音 UDP 3478 请求会被拒绝，避免走默认组。正常命中仍按原五组分流。升级需要合并整份新版片段的 `rule-providers` 和 `rules`，只刷新旧 provider 无法添加保护。手机升级与家庭网关切换互相独立。[设计与验证](DESIGN.md) · [发布差异](https://github.com/marloweeeeeee/universal-rules/blob/live/changes.txt)
+**mihomo**　v1.4.0 保留五个手选组。AI、Meta 优先使用 AI 组。远程条目缺失时，内联 Guard 为已知目标继续选择 AI 组。专用组不支持 UDP 时，仅该 UDP 请求转交默认组。默认组也不支持时拒绝该请求，避免落入国内直连。升级需把新片段的 `rules`、`rule-providers` 一起合并，刷新旧订阅不会改变路由顺序。[设计与验证](DESIGN.md) · [发布差异](https://github.com/marloweeeeeee/universal-rules/blob/live/changes.txt)
 
 ## [在 Anywhere 中导入规则 ↗](https://marloweeeeeee.github.io/universal-rules/index.html)
 
@@ -49,6 +49,12 @@ Reject 在 2026-12-26 扩展了开屏、广告投放和追踪规则，新增的�
 3. 切换前核对实际加载结果。四个住宅 provider 的条数须与包内 `counts.json` 一致，Meta IP 取双栈之和。检查 ChatGPT 上传、Muse、语音 UDP 3478 均命中 AI，GitHub API 走默认，国内支付直连。只通过 `mihomo -t` 无法证明规则已加载。未通过时不要让候选配置接管。
 
 日常仍由 HTTP provider 自动更新。内联保护覆盖导入片段时的快照，日后新增或退役的域名和地址需同步更新片段才能改变保护范围。包内校验用于发现缺件和混版，不能代替来源验证。
+
+### UDP 与手动切换
+
+- AI 组平时选固定出口，默认组选可用的代理。不要将这些组指向 DIRECT。UDP 回落不改变组内选择，TCP 仍走原组，同一应用可能同时使用两个出口。
+- mihomo 报告节点不支持 UDP 或组设置了 `disable-udp: true` 时，才会继续匹配。声明支持但链路丢包、节点失联、出口被服务拒绝时，需要在对应组手动切换备用节点并重连。默认组和专用组选中同一故障节点时也要另选节点。
+- Guard 按目标逐条匹配，无法区分下载失败和上游主动删除。退役目标可能继续命中 AI，需根据差异更新快照。Guard-voice 仅作用于命中语音地址的 UDP 3478。
 
 ### Guard 与发布监测
 

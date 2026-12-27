@@ -340,3 +340,41 @@ class SourceFallback(unittest.TestCase):
             with self.assertRaises(sync.subprocess.CalledProcessError):
                 sync.github_file("owner/repo", "b"*40, "list.txt")
             self.assertEqual(get.call_count, 2)
+
+
+class Availability(unittest.TestCase):
+    def setUp(self):
+        domains = "AI-domain Meta-domain Telegram-domain Streaming-domain Gaming-domain Guard-hosts Protect-domain Reject-domain ChinaDomain-domain"
+        ips = "AI-ipcidr Meta-ipcidr Telegram-ipcidr Guard-meta Guard-voice ChinaIP-ipcidr"
+        self.providers = {k: {"behavior": behavior} for behavior, names in
+                          (("domain", domains), ("ipcidr", ips)) for k in names.split()}
+        self.routes = b.routing_rules(self.providers)
+
+    def test_guard_uses_selected_ai_group(self):
+        for live, guard in [("Meta-domain", "Guard-hosts"), ("Meta-ipcidr", "Guard-meta"),
+                            ("AI-ipcidr", "Guard-voice")]:
+            indices = [next(i for i, rule in enumerate(self.routes)
+                            if key in rule and "🤖 AI" in rule) for key in (live, guard)]
+            self.assertLess(*indices)
+            rule = self.routes[indices[1]]
+            if guard == "Guard-voice":
+                self.assertIn("(NETWORK,UDP),(DST-PORT,3478)", rule)
+            self.assertEqual("no-resolve" in rule, guard != "Guard-hosts")
+
+    def test_fallback_stops_before_direct(self):
+        for key in self.providers:
+            if key.startswith(("Reject", "Protect", "China")):
+                continue
+            stop = "ChinaIP-ipcidr" if self.providers[key]["behavior"] == "ipcidr" else "ChinaDomain-domain"
+            first_direct = self.routes.index(next(r for r in self.routes if stop in r))
+            hits = [r for r in self.routes[:first_direct] if "RULE-SET," + key in r]
+            self.assertEqual(len(hits), 3, key)
+            self.assertIn("(NETWORK,UDP)", hits[1])
+            self.assertTrue(hits[1].endswith(",🚀 默认"))
+            self.assertEqual(hits[2], hits[1].replace(",🚀 默认", ",REJECT"))
+        self.assertEqual(self.routes[-2:], ["MATCH,🚀 默认", "MATCH,REJECT"])
+
+    def test_unused_provider_blocks_release(self):
+        self.providers["Forgotten-domain"] = {"behavior": "domain"}
+        with self.assertRaisesRegex(ValueError, "unrouted provider"):
+            b.routing_rules(self.providers)

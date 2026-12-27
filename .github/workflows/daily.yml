@@ -67,8 +67,8 @@ jobs:
           if git diff --cached --quiet -- text review.txt mihomo anywhere.sha256 icons.sha256 licenses NOTICE.md voice-source.json bootstrap-mrs.zip remote-mrs.yaml remote-yaml.yaml example-mrs.yaml example-yaml.yaml; then exit 0; fi
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Sync rules from $GITHUB_SHA"
           refs=(HEAD:dist HEAD:refs/heads/live)
-          if ! git show-ref --verify --quiet refs/tags/v1.3.0; then
-            refs+=("$GITHUB_SHA:refs/tags/v1.3.0")
+          if ! git show-ref --verify --quiet refs/tags/v1.4.0; then
+            refs+=("$GITHUB_SHA:refs/tags/v1.4.0")
           fi
           git push --atomic origin "${refs[@]}"
   delivery:

@@ -7,6 +7,7 @@ import threading
 from pathlib import Path
 import os
 import socket
+import secrets
 import subprocess
 import tempfile
 import time
@@ -31,8 +32,6 @@ cases["测试直连"] += (
     " search.ixigua.com client-api.ele.me store.xiaohongshu.com"
     " miniapp.bilibili.com pay.weixin.qq.com pay.jd.com"
 )
-udp = ["chatgpt.com", "hatch.ecto1.ai", "31.13.64.1", "telegram.org",
-       "149.154.160.1", "youtube.com", "xbox.com"]
 
 def port(kind):
     with socket.socket(socket.AF_INET, kind) as s:
@@ -110,7 +109,7 @@ def exercise(cfg, root, counts, targets, server, requested):
             p = port(socket.SOCK_DGRAM)
             while p in tunnels or p == tcp:
                 p = port(socket.SOCK_DGRAM)
-            tunnels[p] = dict(network=["udp"], address=f"127.0.0.1:{p}", target=f"{h}:{dest}")
+            tunnels[p] = dict(network=["udp"], address=f"127.0.0.1:{p}", target=f"[{h}]:{dest}" if ":" in h else f"{h}:{dest}")
     cfg["tunnels"] = list(tunnels.values())
     path = root / "config.yaml"
     path.write_text(json.dumps(cfg, ensure_ascii=False))
@@ -148,7 +147,10 @@ def exercise(cfg, root, counts, targets, server, requested):
         logs = log.read().decode().splitlines()
     for (mode, h, dest), policy in targets.items():
         lines = [l for l in logs if f"[{mode}]" in l and f"--> {h}:{dest} " in l.replace(f"[{h}]", h)]
-        token = 'using REJECT"' if policy == "REJECT" else "using "+policy+"[REJECT]"
+        if policy == "silent":
+            token = "using 🤖 AI[drop-probe]"
+        else:
+            token = 'using REJECT"' if policy == "REJECT" else "using "+policy+"[REJECT]"
         check(lines and all(token in l for l in lines), (mode, h, policy, lines or logs[-2:]))
 
 
@@ -171,7 +173,9 @@ def replay(fmt, server):
     ips = sorted(x["ipv4Prefix"].split("/")[0] for x in
                  json.loads((out / "voice-source.json").read_text())["prefixes"])
     sample = ips[::max(1, len(ips)//6)]
-    for scenario in ("file", "blocked", "missing", "online", "cold", "warm", "damaged"):
+    for scenario in ("file", "fallback", "blocked", "missing", "online", "cold", "warm",
+                     "damaged", "cold-fallback", "cold-blocked", "silent"):
+        cold = scenario in ("cold", "cold-fallback", "cold-blocked")
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
             cfg = json.loads(json.dumps(local))
@@ -184,14 +188,14 @@ def replay(fmt, server):
                 src = out / info["path"]
                 dest = root / info["path"]
                 dest.parent.mkdir(exist_ok=True)
-                if key in critical and scenario in ("missing", "cold"):
+                if key in critical and (scenario == "missing" or cold):
                     expected[key] = 0
                     if scenario == "missing":
                         continue
                 elif scenario != "online":
                     shutil.copyfile(src, dest)
                     os.utime(dest, (1, 1))
-                if scenario != "online" and not (key in critical and scenario in ("cold", "warm", "damaged")):
+                if scenario != "online" and not (key in critical and (cold or scenario in ("warm", "damaged"))):
                     continue
                 path = info["path"][1:]
                 requested.add(path)
@@ -207,34 +211,69 @@ def replay(fmt, server):
                         server.responses[path] = b"\n".join(body.splitlines()[:6])+b"\n"
                         expected[key] = 5
 
-            blocked = scenario == "blocked"
-            cold = scenario in ("missing", "cold")
+            blocked = scenario in ("blocked", "cold-blocked")
+            fallback = scenario in ("fallback", "cold-fallback")
+            def selected(group):
+                if group == "测试直连":
+                    return "REJECT"
+                if blocked or (fallback and group != "🚀 默认"):
+                    return "tcp-only"
+                return "REJECT"
+
             cfg["proxies"] = [dict(name="tcp-only", type="socks5", server="127.0.0.1", port=9, udp=False)]
-            cfg["proxy-groups"] = [
-                dict(name=k, type="select", proxies=["tcp-only" if blocked and k != "测试直连" else "REJECT"])
-                for k in cases if k != "REJECT"]
+            cfg["proxy-groups"] = [dict(name=k, type="select", proxies=[selected(k)])
+                                   for k in cases if k != "REJECT"]
             targets = {}
-            if blocked:
-                targets.update({("UDP", h, 3478): "REJECT" for h in udp})
-                for h in ("api.github.com", "www.google.com", "unknown.invalid",
-                          "other.googleapis.com", "lh3.googleusercontent.com", "www.gstatic.com"):
-                    targets["UDP", h, 443] = "REJECT"
-                targets["UDP", "www.12306.cn", 443] = "测试直连"
-            elif scenario == "damaged" and fmt == "yaml":
-                for h in ("muse.ai", "production.museai.com", "hatch.ecto1.ai", "meta-agents-apps.workers.dev"):
-                    targets["TCP", h, 443] = "REJECT"
+            if scenario == "cold-fallback":
+                # A group can disable UDP even when its selected node supports it.
+                for group in cfg["proxy-groups"]:
+                    if group["name"] not in ("测试直连", "🚀 默认"):
+                        group["disable-udp"] = True
+                        group["proxies"] = ["REJECT"]
                 targets["TCP", "chatgpt.com", 443] = "🤖 AI"
-                targets["TCP", "api.github.com", 443] = "🚀 默认"
-            else:
+                targets["TCP", "production.museai.com", 443] = "🤖 AI"
+            if scenario == "silent":
+                # An advertised UDP relay that never responds is still selected.
+                # Use an ephemeral loopback receiver. No packets leave the runner.
+                with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sink:
+                    sink.bind(("127.0.0.1", 0))
+                    sink.settimeout(2)
+                    cfg["proxies"].append(dict(name="drop-probe", type="ss", server="127.0.0.1",
+                        port=sink.getsockname()[1], udp=True, cipher="aes-128-gcm",
+                        password=secrets.token_hex(16)))
+                    next(x for x in cfg["proxy-groups"] if x["name"] == "🤖 AI")["proxies"] = ["drop-probe"]
+                    targets["UDP", "31.13.64.1", 443] = "silent"
+                    exercise(cfg, root, expected, targets, server, requested)
+                    check(sink.recvfrom(2048)[0], "relay received no UDP payload")
+                print(fmt, scenario, len(targets), "passed", flush=True)
+                continue
+
+            default = "REJECT" if blocked else "🚀 默认"
+            if not (blocked or fallback):
                 for policy, hosts in cases.items():
                     for h in hosts.split():
-                        targets["TCP", h, 443] = "REJECT" if cold and policy == "🤖 AI" else policy
+                        targets["TCP", h, 443] = policy
                 targets.update({("TCP", h, 443): "🚀 默认" for h in sample})
-                targets.update({("UDP", h, 443): "🚀 默认" for h in sample})
+            else:
+                # A realistic direct overlap must never win when both exits skip UDP.
+                cfg["rule-providers"]["direct-probe"] = dict(type="inline", behavior="ipcidr",
+                                                              payload=["31.13.64.1/32", "149.154.160.1/32"])
+                expected["direct-probe"] = 2
+                pos = cfg["rules"].index("RULE-SET,ChinaIP-ipcidr,DIRECT,no-resolve")
+                cfg["rules"].insert(pos, "RULE-SET,direct-probe,DIRECT,no-resolve")
+            for policy in ("🤖 AI", "📲 Telegram", "🎬 流媒体", "🎮 游戏"):
+                for h in cases[policy].split():
+                    targets["UDP", h, 443] = default if blocked or fallback else policy
+            for h in ("api.github.com", "www.google.com", "unknown.invalid",
+                      "other.googleapis.com", "lh3.googleusercontent.com", "www.gstatic.com"):
+                targets["UDP", h, 443] = default
+            targets["UDP", "www.12306.cn", 443] = "测试直连"
+            targets["UDP", "doubleclick.net", 443] = "REJECT"
             for h in sample:
-                targets["UDP", h, 3478] = "REJECT" if cold or blocked else "🤖 AI"
+                targets["UDP", h, 3478] = default if blocked or fallback else "🤖 AI"
+                targets["UDP", h, 443] = default
             for dest in (3478, 443):
-                targets["UDP", "1.1.1.1", dest] = "REJECT" if blocked else "🚀 默认"
+                targets["UDP", "1.1.1.1", dest] = default
                 targets["UDP", "223.5.5.5", dest] = "测试直连"
             exercise(cfg, root, expected, targets, server, requested)
             print(fmt, scenario, len(targets), "passed", flush=True)

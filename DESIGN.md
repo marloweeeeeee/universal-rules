@@ -1,5 +1,21 @@
 # 设计与取舍
 
+## v1.4.0 · 专用出口优先，UDP 按需回落
+
+以下策略适用于 mihomo，取代旧版本的专用组拒绝逻辑。Anywhere 沿用现有订阅和绑定。
+
+| 匹配目标 | 正常出口 | 规则缺失时 |
+| --- | --- | --- |
+| AI、Meta 域名 | AI | Guard-hosts 命中后仍走 AI |
+| Meta 双栈地址 | AI | Guard-meta 命中后仍走 AI |
+| 语音地址且为 UDP 3478 | AI | Guard-voice 命中后仍走 AI |
+| Telegram、流媒体、游戏 | 各自的手选组 | 无内联快照，按后续规则处理 |
+
+1. 常规规则在前。Guard 是常驻备用集合，只能覆盖生成时已知的目标。过期快照可能将退役域名或重新分配的 IP 送往 AI 组，需结合差异及时复核。端口与 no-resolve 条件不放宽。
+2. [mihomo 的匹配顺序](https://wiki.metacubex.one/config/rules/)允许不支持 UDP 的节点被跳过。将同类规则的匹配条件用 OR 合并，仅对 UDP 追加默认代理和同范围拒绝。两者均在可能接管目标的直连规则之前。Protect、Google 四个后缀和最终 MATCH 保留原保护。LAN、本机、广告和国内直连策略不变。
+3. 此处没有探活或自动改选。节点宣称支持 UDP 却不回包时，连接已选好出口，后续规则不会接管。用户可手动换节点并重连。避免在 AI 和默认组选择 DIRECT。若两组实际上指向同一失效节点，回落无法修复链路。
+4. replay.py 对 MRS 和 YAML 分别启动实际内核，覆盖完整规则、专用组仅 TCP、所有组仅 TCP、缺文件、正常 HTTP、无缓存 503、旧缓存 503、损坏更新、无缓存且专用组禁 UDP、无缓存且各组仅 TCP、声明支持 UDP 但丢包。测试把特定地址额外放入模拟直连集，验证两级回落不误直连。丢包场景用临时本机 SS 接收器确认数据已发往指定组，其他回放以本地拒绝节点记录所选策略。测试不访问真实节点，也不代表外部链路可用。
+
 ## 两种客户端
 
 [Anywhere 官方说明](https://github.com/NodePassProject/Anywhere/blob/main/Documentations/Routing.md) 的显式内置服务高于显式自定义，随后是默认、国家分流。内置广告拦截更高，同层按最长后缀匹配。MITM 主机可能豁免拒绝。列表位置无法覆盖更高层。以请求日志实际出口为验收依据。若内置 Google 抢走 Gemini 或 X 抢走 Grok，先把对应内置服务改回「默认」。内置 ChatGPT、Claude 保持与自定义 AI 一致。直连模式下分流交回网关。
@@ -67,7 +83,7 @@
 
 ## v1.1 · 出口和误伤验证
 
-- [mihomo 优先级](https://wiki.metacubex.one/config/rules/)规定不支持 UDP 的代理会被跳过。旧片段在本机用仅 TCP 的节点复现了 chatgpt.com 落到默认组。新片段让每个专用组匹配后紧接同条件 REJECT，包含 Meta、Telegram 双栈地址。后者只处理前一条被跳过的情况。Google 常用后缀在专用域名和拒绝规则之后、直连之前。此保护依赖 provider 已成功加载，无法识别手选节点的 IP 身份，也无法修复组内回退或客户端删掉节点。住宅组应只用允许的住宅节点。
+- [mihomo 优先级](https://wiki.metacubex.one/config/rules/)规定不支持 UDP 的代理会被跳过。旧片段在本机用仅 TCP 的节点复现了 chatgpt.com 落到默认组。v1.4 之前的片段让每个专用组匹配后紧接同条件 REJECT，包含 Meta、Telegram 双栈地址。后者只处理前一条被跳过的情况。Google 常用后缀在专用域名和拒绝规则之后、直连之前。此保护依赖 provider 已成功加载，无法识别手选节点的 IP 身份，也无法修复组内回退或客户端删掉节点。住宅组应只用允许的住宅节点。
 - replay.py 启动本机 mihomo，使用 HTTP CONNECT 与 UDP tunnel 检查日志。测试组均在本机终止，测试不访问目标站。覆盖 AI、Muse 后端、GitHub API、视频、游戏、双栈 IP、国内业务、广告与未知域名。仅验证分类和 UDP 跳过行为，不模拟透明网关或 iOS。Anywhere 需要保留显式绑定，节点变动后复核。
 - 复核 [MetaCubeX CN](https://github.com/MetaCubeX/meta-rules-dat/blob/meta/geo/geosite/cn.yaml)、[Loyalsoldier](https://github.com/Loyalsoldier/v2ray-rules-dat/blob/release/direct-list.txt)、[Sukka](https://ruleset.skk.moe/Clash/non_ip/domestic.txt) 的共同后缀，未自动引入共享云 aliyuncs.com 或跨境证券 futunn.com、futu5.com。仅补 [CNNIC](https://www.cnnic.cn/)、[Aqara 中国](https://www.aqara.cn/) 及[微软证书列表下载](https://learn.microsoft.com/en-us/windows/privacy/windows-11-endpoints-non-enterprise-editions)。不一刀切 .cn，保留 no-resolve，避免为未知域名主动发起 DNS 查询。无已知 IP 的未收录域名仍可能走默认。
 - 用 [Sukka Reject](https://ruleset.skk.moe/Clash/domainset/reject.txt) 和 AdGuard DNS 复核广告候选。七个新增主机均命中 Sukka、anti-AD、217 Lite，并命中 AWAvenue 或 HaGeZi Light。列表存在相互引用，只采纳明确广告素材或开屏主机。共享域、登录、支付、更新和推送优先保护。上述额外参考源仅供本轮审阅，不增加每日依赖。
@@ -76,14 +92,14 @@
 ## v1.2 · 语音与高频业务
 
 - [OpenAI 网络要求](https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps)列明语音优先走 UDP 3478。每次同步获取[语音 IP](https://openai.com/chatgpt-voice.json)，限定唯一、公开的 IPv4 /32，首版基准 859 个，超出 730–990 或出现新格式须复核。聚合后逐地址验证。清单失败则保留上一版。没有把 Azure 或 LiveKit 整域导入。
-- mihomo 仅对命中官方地址的 UDP 3478 使用 AI 组。节点不支持 UDP 时由同条件 REJECT 接住，其他端口维持原分类。要求网关实际截获目标流量，且 provider 已能加载。域名优先，IP 规则不主动解析。出口策略由客户端选择。Anywhere 没有端口条件，沿用 AI 一份订阅，匹配到这些 IP 时也会影响其他端口。显式内置规则、SNI 和客户端模式可能影响最终动作。在家直连模式由网关决定。回放验证分类，不验证通话质量。
+- mihomo 仅对命中官方地址的 UDP 3478 使用 AI 组。v1.4 起节点不支持 UDP 时先尝试默认组，其他端口维持原分类。要求网关实际截获目标流量，且 provider 已能加载。域名优先，IP 规则不主动解析。出口策略由客户端选择。Anywhere 没有端口条件，沿用 AI 一份订阅，匹配到这些 IP 时也会影响其他端口。显式内置规则、SNI 和客户端模式可能影响最终动作。在家直连模式由网关决定。回放验证分类，不验证通话质量。
 - 补充 [Apple 中国官网](https://www.apple.com.cn/) 和[中国区 iCloud](https://support.apple.com/en-us/101555) 的 apple.com.cn、icloud.com.cn。保留全球账号、共享资源、推送及海外服务原策略。Gaming 按 DLC rockstar 选择四个后缀，不放大 Akamai。Streaming 仅再补 yt3.ggpht.com，不含整个 ggpht.com。PS、Xbox、Steam 国内下载例外不变。
 - 商户后台、电商跳转和共享 SDK 优先解封。对被风险筛选排除、最终仍被父域拦截的主机做复查，除三处明列的专用广告父域与子域组合外阻断。歧义候选中的剩余父域命中以 effective reject 记录供复核。仅解除拒绝，不强制指定路由。订阅之外的广告过滤仍可能独立生效。
 - 同时按地址集合的新增与损失检查，任一超过上次覆盖量的 15% 即阻断，包括纯删除和等量置换。首次引入 AI.ipv4 由独立输入和完整性校验把关。一旦建立基线，执行同样的增减检查。changes.txt 记录输入摘要变动和发布差异。每日回放加入语音命中、非语音端口、仅 TCP 节点及常用商户、支付和下载主机。
 
 ## v1.2.1 · 订阅不完整时保护住宅出口
 
-### 正常与异常分流
+### 历史行为（v1.2.1 至 v1.3）
 
 [路由顺序](https://wiki.metacubex.one/config/rules/)保持域名优先。每份专用 provider 后仍紧跟同条件 REJECT，防止仅 TCP 的节点使匹配的 UDP 请求继续往下走。若 provider 没有加载，原先两条规则都匹配不到。现在从同一份已验证数据生成三份[内联集合](https://wiki.metacubex.one/config/rule-providers/)，不再依赖下载。它们不增加策略组，也不改变手机订阅。
 
