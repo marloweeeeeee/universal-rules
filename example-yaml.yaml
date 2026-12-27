@@ -1133,17 +1133,35 @@
         "74.119.76.0/22"
       ]
     },
+    "AI-ipcidr": {
+      "type": "file",
+      "behavior": "ipcidr",
+      "format": "yaml",
+      "path": "./mihomo/AI-ipcidr.yaml"
+    },
     "AI-domain": {
       "type": "file",
       "behavior": "domain",
       "format": "yaml",
       "path": "./mihomo/AI-domain.yaml"
     },
+    "Meta-ipcidr": {
+      "type": "file",
+      "behavior": "ipcidr",
+      "format": "yaml",
+      "path": "./mihomo/Meta-ipcidr.yaml"
+    },
     "Meta-domain": {
       "type": "file",
       "behavior": "domain",
       "format": "yaml",
       "path": "./mihomo/Meta-domain.yaml"
+    },
+    "Telegram-ipcidr": {
+      "type": "file",
+      "behavior": "ipcidr",
+      "format": "yaml",
+      "path": "./mihomo/Telegram-ipcidr.yaml"
     },
     "Telegram-domain": {
       "type": "file",
@@ -1163,12 +1181,6 @@
       "format": "yaml",
       "path": "./mihomo/Gaming-domain.yaml"
     },
-    "Protect-domain": {
-      "type": "file",
-      "behavior": "domain",
-      "format": "yaml",
-      "path": "./mihomo/Protect-domain.yaml"
-    },
     "Reject-domain": {
       "type": "file",
       "behavior": "domain",
@@ -1181,23 +1193,11 @@
       "format": "yaml",
       "path": "./mihomo/ChinaDomain-domain.yaml"
     },
-    "AI-ipcidr": {
+    "Protect-domain": {
       "type": "file",
-      "behavior": "ipcidr",
+      "behavior": "domain",
       "format": "yaml",
-      "path": "./mihomo/AI-ipcidr.yaml"
-    },
-    "Meta-ipcidr": {
-      "type": "file",
-      "behavior": "ipcidr",
-      "format": "yaml",
-      "path": "./mihomo/Meta-ipcidr.yaml"
-    },
-    "Telegram-ipcidr": {
-      "type": "file",
-      "behavior": "ipcidr",
-      "format": "yaml",
-      "path": "./mihomo/Telegram-ipcidr.yaml"
+      "path": "./mihomo/Protect-domain.yaml"
     },
     "ChinaIP-ipcidr": {
       "type": "file",
@@ -1208,16 +1208,15 @@
   },
   "rules": [
     "RULE-SET,AI-domain,🤖 AI",
-    "RULE-SET,AI-domain,REJECT",
     "RULE-SET,Meta-domain,🤖 AI",
-    "RULE-SET,Meta-domain,REJECT",
-    "RULE-SET,Guard-hosts,REJECT",
+    "RULE-SET,Guard-hosts,🤖 AI",
+    "AND,((NETWORK,UDP),(OR,((RULE-SET,AI-domain),(RULE-SET,Meta-domain),(RULE-SET,Guard-hosts)))),🚀 默认",
+    "AND,((NETWORK,UDP),(OR,((RULE-SET,AI-domain),(RULE-SET,Meta-domain),(RULE-SET,Guard-hosts)))),REJECT",
     "RULE-SET,Telegram-domain,📲 Telegram",
-    "RULE-SET,Telegram-domain,REJECT",
     "RULE-SET,Streaming-domain,🎬 流媒体",
-    "RULE-SET,Streaming-domain,REJECT",
     "RULE-SET,Gaming-domain,🎮 游戏",
-    "RULE-SET,Gaming-domain,REJECT",
+    "AND,((NETWORK,UDP),(OR,((RULE-SET,Telegram-domain),(RULE-SET,Streaming-domain),(RULE-SET,Gaming-domain)))),🚀 默认",
+    "AND,((NETWORK,UDP),(OR,((RULE-SET,Telegram-domain),(RULE-SET,Streaming-domain),(RULE-SET,Gaming-domain)))),REJECT",
     "RULE-SET,Protect-domain,🚀 默认",
     "RULE-SET,Protect-domain,REJECT",
     "RULE-SET,Reject-domain,REJECT",
@@ -1231,13 +1230,16 @@
     "DOMAIN-SUFFIX,gstatic.com,REJECT",
     "RULE-SET,ChinaDomain-domain,DIRECT",
     "AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,AI-ipcidr,no-resolve)),🤖 AI",
-    "AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,AI-ipcidr,no-resolve)),REJECT",
-    "AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,Guard-voice,no-resolve)),REJECT",
+    "AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,Guard-voice,no-resolve)),🤖 AI",
+    "AND,((NETWORK,UDP),(DST-PORT,3478),(OR,((RULE-SET,AI-ipcidr,no-resolve),(RULE-SET,Guard-voice,no-resolve)))),🚀 默认",
+    "AND,((NETWORK,UDP),(DST-PORT,3478),(OR,((RULE-SET,AI-ipcidr,no-resolve),(RULE-SET,Guard-voice,no-resolve)))),REJECT",
     "RULE-SET,Meta-ipcidr,🤖 AI,no-resolve",
-    "RULE-SET,Meta-ipcidr,REJECT,no-resolve",
-    "RULE-SET,Guard-meta,REJECT,no-resolve",
+    "RULE-SET,Guard-meta,🤖 AI,no-resolve",
+    "AND,((NETWORK,UDP),(OR,((RULE-SET,Meta-ipcidr,no-resolve),(RULE-SET,Guard-meta,no-resolve)))),🚀 默认",
+    "AND,((NETWORK,UDP),(OR,((RULE-SET,Meta-ipcidr,no-resolve),(RULE-SET,Guard-meta,no-resolve)))),REJECT",
     "RULE-SET,Telegram-ipcidr,📲 Telegram,no-resolve",
-    "RULE-SET,Telegram-ipcidr,REJECT,no-resolve",
+    "AND,((NETWORK,UDP),(RULE-SET,Telegram-ipcidr,no-resolve)),🚀 默认",
+    "AND,((NETWORK,UDP),(RULE-SET,Telegram-ipcidr,no-resolve)),REJECT",
     "RULE-SET,ChinaIP-ipcidr,DIRECT,no-resolve",
     "MATCH,🚀 默认",
     "MATCH,REJECT"
