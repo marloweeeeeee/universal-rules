@@ -104,8 +104,9 @@ def main():
                   f"{group} round trip changed rules")
             for path in (source, binary):
                 check(0 < path.stat().st_size < 6 * 1024 * 1024, path)
+                fmt = "binary" if path == binary else "source"
                 for host, want in probes(group, entries):
-                    output = run("match", path, host)
+                    output = run("match", "--format", fmt, path, host)
                     check(("match rules.[" in output) == want, (path, host, output[:120]))
             print(group, "verified JSON + SRS", source.stat().st_size, binary.stat().st_size)
 
