@@ -1068,7 +1068,7 @@ extra candidate ad.mh.163.com lite,light
 extra candidate ad.mingruidata.com lite,light
 extra candidate ad.missionhillschina.com lite,light
 extra candidate ad.moonton.cn lite,light
-extra candidate ad.nbxskeji.com awa
+extra candidate ad.nbxskeji.com awa,lite
 extra candidate ad.new.oe.hmgreat.com lite,light
 extra candidate ad.nmjsjs.com lite,light
 extra candidate ad.nvdvr.cn lite,light
@@ -1750,7 +1750,7 @@ extra candidate sbbd1.qulishi.com anti,lite
 extra candidate script-bd.baixing.net anti,lite
 extra candidate scs.openspeech.cn awa,anti
 extra candidate sdd.hi1718.com anti,lite
-extra candidate sdk-adx.shanghailingye.cn awa,light
+extra candidate sdk-adx.shanghailingye.cn awa,lite,light
 extra candidate sdk-log-inter.youdao.com lite,light
 extra candidate sdk-log-upload-os.hoyoverse.com lite,light
 extra candidate sdk-log-upload.mihoyo.com lite,light
@@ -3178,7 +3178,6 @@ hold ambiguous j-0-09g-9bh-h-ggf-1324992141.cos.ap-bangkok.myqcloud.com
 hold ambiguous janapi.jd.com
 hold ambiguous jb.ecar168.cn
 hold ambiguous jcm.jd.com
-hold ambiguous jiayuwl.com
 hold ambiguous jihehuaban.com.cn
 hold ambiguous jing.58.com
 hold ambiguous jmgehn.cn
@@ -3366,6 +3365,7 @@ hold ambiguous nl-rcd.iqiyi.com
 hold ambiguous norma-external-collect.meizu.com
 hold ambiguous notice.game.xiaomi.com
 hold ambiguous ntfsformac.cn
+hold ambiguous nuffnang.com.cn
 hold ambiguous o.027eat.com
 hold ambiguous o2o.api.xiaomi.com
 hold ambiguous obv3epx22d.com
@@ -4811,7 +4811,6 @@ hold expansion jddaw.com
 hold expansion jesgoo.com
 hold expansion jiankongbao.com
 hold expansion jiaopei.com
-hold expansion jiayuwl.com
 hold expansion jieanguoji.com
 hold expansion jiedaibao.com
 hold expansion jiguang.cn
@@ -4899,6 +4898,7 @@ hold expansion lingjunedu.com
 hold expansion linkhaitao.com
 hold expansion list.z.qingting.fm
 hold expansion litchiads.com
+hold expansion littlecdn.com
 hold expansion livewebbs2pcdn.msstatic.com
 hold expansion liyelaowu.cn
 hold expansion ljsyxx.cn
@@ -5051,6 +5051,7 @@ hold expansion novabeyond.com
 hold expansion nq6jitu4y.com
 hold expansion ntfsformac.cc
 hold expansion ntfsformac.cn
+hold expansion nuffnang.com.cn
 hold expansion o-sdk.mediation.unity3d.com
 hold expansion oaclrst.cn
 hold expansion oadz.com
@@ -5273,7 +5274,6 @@ hold expansion smetrics.handelsbanken.se
 hold expansion smetrics.hdfcbank.com
 hold expansion smetrics.hellobank.fr
 hold expansion smetrics.icicibank.com
-hold expansion smetrics.sbishinseibank.co.jp
 hold expansion smetrics.usbank.com
 hold expansion smetrics.worldbank.org
 hold expansion sms.ads.oppomobile.com
@@ -5449,7 +5449,6 @@ hold expansion vungle.com
 hold expansion vwe5pjt0jq.com
 hold expansion vx2tbw9xin.com
 hold expansion w8.com.cn
-hold expansion wangbiaowangzhan.cn
 hold expansion watson.microsoft.com
 hold expansion watson.telemetry.microsoft.com
 hold expansion weather-analytics-events.apple.com
@@ -9352,7 +9351,6 @@ hold risk reauthenticator.com
 hold risk recommend-drcn.hms.dbankcloud.cn
 hold risk redirect.simba.taobao.com
 hold risk regionconfig.amplitude.com
-hold risk renewbanks.click
 hold risk revampcdn.com
 hold risk review.gdtimg.com
 hold risk rms-drcn.platform.dbankcloud.cn
@@ -9450,7 +9448,6 @@ hold risk smetrics.handelsbanken.se
 hold risk smetrics.hdfcbank.com
 hold risk smetrics.hellobank.fr
 hold risk smetrics.icicibank.com
-hold risk smetrics.sbishinseibank.co.jp
 hold risk smetrics.usbank.com
 hold risk smetrics.worldbank.org
 hold risk sms.ads.oppomobile.com
