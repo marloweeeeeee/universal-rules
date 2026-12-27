@@ -29,7 +29,7 @@
     "id": "e05aa5053af4d669ea63c2ad231da341f5573d38"
   },
   "health": {
-    "checked_at": "2026-12-27T15:28:54+08:00",
+    "checked_at": "2026-12-27T15:32:55+08:00",
     "jobs": {
       "build": "success",
       "delivery": "success",
@@ -37,9 +37,9 @@
     },
     "mirror_since": {},
     "persistent": [],
-    "run": "52075052821"
+    "run": "52075465933"
   },
-  "live": "75a9b2214d1cb694a5e00cbe3245578c5887567d",
+  "live": "4c7980cbd201ffdb14a4a71060ff154ea8daea21",
   "next_review": "2027-03-26",
   "pending": {},
   "period": 0

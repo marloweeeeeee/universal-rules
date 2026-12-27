@@ -2,7 +2,7 @@
 
 住宅域名有变化，建议优先复核。
 
-登记基准 [b60dd94](https://github.com/marloweeeeeee/universal-rules/blob/b60dd94b7fbd705c320985cf61563f798c0afc5c/remote-mrs.yaml) · 当前发布 [75a9b22](https://github.com/marloweeeeeee/universal-rules/blob/75a9b2214d1cb694a5e00cbe3245578c5887567d/remote-mrs.yaml)
+登记基准 [b60dd94](https://github.com/marloweeeeeee/universal-rules/blob/b60dd94b7fbd705c320985cf61563f798c0afc5c/remote-mrs.yaml) · 当前发布 [4c7980c](https://github.com/marloweeeeeee/universal-rules/blob/4c7980cbd201ffdb14a4a71060ff154ea8daea21/remote-mrs.yaml)
 
 下次 IP 复核 2027-03-26（北京时间）。没有差异时不提醒。
 
@@ -26,7 +26,7 @@ cloudcode-pa.googleapis.com
 
 ## 发布检查
 
-2026-12-27T15:28:54+08:00
-[Actions](https://github.com/marloweeeeeee/universal-rules/actions/runs/52075052821)
+2026-12-27T15:32:55+08:00
+[Actions](https://github.com/marloweeeeeee/universal-rules/actions/runs/52075465933)
 build success · publish success · delivery success
 镜像待同步 0 项，其中持续至少 20 小时 0 项。
