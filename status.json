@@ -29,22 +29,17 @@
     "id": "e05aa5053af4d669ea63c2ad231da341f5573d38"
   },
   "health": {
-    "checked_at": "2026-12-27T16:05:16+08:00",
+    "checked_at": "2026-12-28T06:15:17+08:00",
     "jobs": {
       "build": "success",
       "delivery": "success",
       "publish": "success"
     },
-    "mirror_since": {
-      "Fastly/remote-mrs.yaml": "2026-12-27T16:05:16+08:00",
-      "Fastly/remote-yaml.yaml": "2026-12-27T16:05:16+08:00",
-      "jsDelivr/remote-mrs.yaml": "2026-12-27T16:05:16+08:00",
-      "jsDelivr/remote-yaml.yaml": "2026-12-27T16:05:16+08:00"
-    },
+    "mirror_since": {},
     "persistent": [],
-    "run": "52078664308"
+    "run": "52179508614"
   },
-  "live": "f4186c383b7f4535c3b7ea3603c4542095451809",
+  "live": "87a5425da7f0e5291ab3fd05f6dc95cce047fb4d",
   "next_review": "2027-03-26",
   "pending": {},
   "period": 0
