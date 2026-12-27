@@ -8,7 +8,7 @@ import json
 import os
 import time
 
-from build import subscription_digest
+from build import groups, subscription_digest
 
 repo = "marloweeeeeee/universal-rules"
 bases = {
@@ -51,10 +51,15 @@ def refresh(path):
 def main():
     root = Path("published")
     files = {p.relative_to(root).as_posix(): p.read_bytes()
-             for pattern in ("anywhere/*.arrs", "mihomo/*.mrs", "mihomo/*.yaml", "remote-*.yaml")
+             for pattern in ("anywhere/*.arrs", "mihomo/*.mrs", "mihomo/*.yaml", "remote-*.yaml",
+                             "sing-box/*.srs", "sing-box/*.json")
              for p in root.glob(pattern)}
     if len(list((root / "anywhere").glob("*.arrs"))) != 9 or not (root / "anywhere/ChinaDomain-Full.arrs").is_file() or "mihomo/AI-ipcidr.mrs" not in files:
         raise ValueError("incomplete checkout")
+    for group in groups:
+        for ext in ("srs", "json"):
+            if not files.get(f"sing-box/{group}.{ext}"):
+                raise ValueError(f"missing sing-box {group}.{ext}")
     jobs = [(name, path, data) for name in bases for path, data in sorted(files.items())]
     jobs.append(("Raw", "bootstrap-mrs.zip", (root / "bootstrap-mrs.zip").read_bytes()))
     with ThreadPoolExecutor(8) as pool:

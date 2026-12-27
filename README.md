@@ -1,14 +1,16 @@
-# Universal Rules · v1.4.0
+# Universal Rules · v1.5.0
 
-Anywhere 与 mihomo 共用的分流数据。节点只在客户端选择。每天北京时间 09:17 构建，全部检查通过才将同一提交原子推送至 dist 与 live。订阅使用 live，dist 用于对照审计。
+Anywhere、mihomo 和 sing-box 共用的分流数据。节点只在客户端选择。每天北京时间 09:17 构建，全部检查通过才将同一提交原子推送至 dist 与 live。订阅使用 live，dist 用于对照审计。
 
 **Anywhere**　国内域名已合并，已使用 ChinaDomain-Full 的用户刷新即可。AI 和 Meta 选同一住宅出口，内置 ChatGPT、Claude 若已指定出口也要与它们一致。AI 的语音 IP 匹配所有端口。新订阅首选 GitHub Raw。切换时避免启用两份同名订阅。[当前条数](https://github.com/marloweeeeeee/universal-rules/blob/live/counts.json) 中 AI 的域名数与 IPv4 网段数相加即为手机条数。
 
 **mihomo**　v1.4.0 保留五个手选组。AI、Meta 优先使用 AI 组。远程条目缺失时，内联 Guard 为已知目标继续选择 AI 组。专用组不支持 UDP 时，仅该 UDP 请求转交默认组。默认组也不支持时拒绝该请求，避免落入国内直连。升级需把新片段的 `rules`、`rule-providers` 一起合并，刷新旧订阅不会改变路由顺序。[设计与验证](DESIGN.md) · [发布差异](https://github.com/marloweeeeeee/universal-rules/blob/live/changes.txt)
 
-## [在 Anywhere 中导入规则 ↗](https://marloweeeeeee.github.io/universal-rules/index.html)
+## [打开规则集订阅页 ↗](https://marloweeeeeee.github.io/universal-rules/index.html)
 
-在 iPhone 或 iPad 上用 Safari 打开导入页，点所需规则右侧的「导入」，在 Anywhere 预览并确认。每次一份。已订阅的规则直接刷新，避免重复添加。AI、Meta 需手动选住宅出口，Reject 选拒绝。若无法唤起 App，可点「复制」后手动添加。
+[Anywhere](https://marloweeeeeee.github.io/universal-rules/index.html#anywhere) · [mihomo](https://marloweeeeeee.github.io/universal-rules/index.html#mihomo) · [sing-box](https://marloweeeeeee.github.io/universal-rules/index.html#sing-box)。选择客户端、格式与来源，复制所需订阅。已有 Anywhere 和 mihomo 用户无需迁移。
+
+在 iPhone 或 iPad 上用 Safari 打开 Anywhere 页签，点所需规则右侧的「导入」，在 Anywhere 预览并确认。每次一份。已订阅的规则直接刷新，避免重复添加。AI、Meta 需手动选住宅出口，Reject 选拒绝。若无法唤起 App，可点「复制」后手动添加。
 
 九份 Anywhere 订阅均内置透明背景的布偶猫图标，浅色与深色共用。已有订阅刷新后即可更新，原有名称与策略保留。
 
@@ -41,6 +43,24 @@ Reject 在 2026-12-26 扩展了开屏、广告投放和追踪规则，新增的�
 |Protect|[导入](https://marloweeeeeee.github.io/universal-rules/index.html#Protect) · [原文件](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/anywhere/Protect.arrs)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Protect-domain.yaml)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Protect-domain.mrs)|默认|
 
 配置片段含全部 provider 和引用顺序。 [MRS 示例](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/remote-mrs.yaml) [YAML 示例](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/remote-yaml.yaml)
+
+### sing-box 远程规则集
+
+点「添加自定义远程规则集」，粘贴单个 SRS 地址，支持 source 格式时也可选 JSON。同一分类只选一种。建议更新周期设为每天，首次立即更新。导入后在策略里引用，确认新规则生效后停用重复的内置分流。下表为建议匹配顺序，保留局域网直连，最后未命中的流量走默认代理。
+
+|分类|二进制|源文件|建议策略|
+|---|---|---|---|
+|AI|[SRS](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/sing-box/AI.srs)|[JSON](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/sing-box/AI.json)|AI（住宅优先）|
+|Meta|[SRS](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/sing-box/Meta.srs)|[JSON](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/sing-box/Meta.json)|AI（含 Muse）|
+|Telegram|[SRS](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/sing-box/Telegram.srs)|[JSON](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/sing-box/Telegram.json)|Telegram|
+|Streaming|[SRS](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/sing-box/Streaming.srs)|[JSON](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/sing-box/Streaming.json)|流媒体|
+|Gaming|[SRS](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/sing-box/Gaming.srs)|[JSON](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/sing-box/Gaming.json)|游戏|
+|Protect|[SRS](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/sing-box/Protect.srs)|[JSON](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/sing-box/Protect.json)|默认代理|
+|Reject|[SRS](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/sing-box/Reject.srs)|[JSON](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/sing-box/Reject.json)|拒绝|
+|ChinaDomain|[SRS](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/sing-box/ChinaDomain.srs)|[JSON](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/sing-box/ChinaDomain.json)|直连|
+|ChinaIP|[SRS](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/sing-box/ChinaIP.srs)|[JSON](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/sing-box/ChinaIP.json)|直连|
+
+AI 的语音网段只匹配 UDP 3478。Meta、Telegram 各自包含域名和双栈 IP。若客户端仅支持域名分流或无法设置优先级，需通过活动日志核对实际匹配。远程规则集只提供匹配条件，mihomo 的 Guard、UDP 回落和手选组不会随文件导入。
 
 ### mihomo 首次接入或迁移
 
@@ -76,7 +96,7 @@ Actions 每天对照已登记的 Guard 和实际发布的 live。AI 与 Meta 域
 
 常规增补只编辑 add 或 remove。AI 的 IP 专用于官方语音清单，禁止手工拓宽。文件名为 分类.类型，例如 add/Meta.suffix 和 remove/AI.suffix。每行一条，可用 # 注释。类型支持 suffix、ipv4、ipv6、keyword。关键词会匹配任意子串，默认不用。墓碑按同类同值删除，父域或更宽 CIDR 仍覆盖时构建失败。不要提交私人域名、账号、节点、日志或 token。
 
-Linux x86_64，Python 3.12+、curl、gzip。运行以下命令。
+Linux x86_64，Python 3.12+、curl、gzip、tar、sha256sum。运行以下命令。
 
 ```sh
 set -e
@@ -86,11 +106,12 @@ python3 -m unittest
 python3 sync.py
 python3 build.py
 python3 verify.py
+python3 singbox.py
 python3 changes.py
 python3 replay.py
 ```
 
-candidate/ 包含可读 text、anywhere、mihomo、counts.json、audit.txt 和 lock.json。复现某次产物时检出当次发布说明中的源提交，把该 dist 快照的 telegram-source.txt 与 voice-source.json 分别复制到 .cache/official 与 .cache/voice，改用 python3 sync.py 路径/lock.json --locked。输入摘要不一致会停止。编译器固定版本与 SHA-256。
+candidate/ 包含可读 text、anywhere、mihomo、sing-box、counts.json、audit.txt 和 lock.json。复现某次产物时检出当次发布说明中的源提交，把该 dist 快照的 telegram-source.txt 与 voice-source.json 分别复制到 .cache/official 与 .cache/voice，改用 python3 sync.py 路径/lock.json --locked。输入摘要不一致会停止。编译器固定版本与 SHA-256。
 
 每日与 main 推送触发。按分类和类型比较上次成功数量，变化超过 5% 告警，超过 15% 且多于一条阻断，缺类型也阻断。唯一的数量例外是通过双向重叠、地址增减与条目变动三项检查的国内 IPv6 重聚合。语音地址另按单个 IP 比较，损失超过 5% 时复取一次，仍异常就保留旧版。首次使用 baseline.json。检查关键域名、双栈、冲突、格式回读、内核加载和订阅故障。构建失败保留旧版。手机任一订阅的名称、图标或内容变化都会触发发布，只有生成时间变化时跳过。
 

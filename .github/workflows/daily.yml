@@ -29,6 +29,7 @@ jobs:
           python3 sync.py
           MIHOMO=.cache/mihomo python3 build.py
           MIHOMO=.cache/mihomo python3 verify.py
+          python3 singbox.py
           python3 changes.py
           MIHOMO=.cache/mihomo python3 replay.py
       - uses: actions/upload-artifact@v4
@@ -63,12 +64,14 @@ jobs:
           git add .
           # The manifest includes each individual subscription, except its generation time.
           test -s anywhere.sha256
+          test -s sing-box/AI.srs
+          test -s sing-box/AI.json
           test -s bootstrap-mrs.zip
-          if git diff --cached --quiet -- text review.txt mihomo anywhere.sha256 icons.sha256 licenses NOTICE.md voice-source.json bootstrap-mrs.zip remote-mrs.yaml remote-yaml.yaml example-mrs.yaml example-yaml.yaml; then exit 0; fi
+          if git diff --cached --quiet -- text review.txt mihomo sing-box anywhere.sha256 icons.sha256 licenses NOTICE.md voice-source.json bootstrap-mrs.zip remote-mrs.yaml remote-yaml.yaml example-mrs.yaml example-yaml.yaml; then exit 0; fi
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Sync rules from $GITHUB_SHA"
           refs=(HEAD:dist HEAD:refs/heads/live)
-          if ! git show-ref --verify --quiet refs/tags/v1.4.0; then
-            refs+=("$GITHUB_SHA:refs/tags/v1.4.0")
+          if ! git show-ref --verify --quiet refs/tags/v1.5.0; then
+            refs+=("$GITHUB_SHA:refs/tags/v1.5.0")
           fi
           git push --atomic origin "${refs[@]}"
   delivery:
