@@ -44,6 +44,10 @@ for group in groups:
             group,
         )
         rows += second[2:]
+        full = (out / "anywhere/ChinaDomain-Full.arrs").read_text().splitlines()
+        full = check_icons(full, "ChinaDomain-Full")
+        check(full[2:] == sorted(rows[2:]) and len(set(full[2:])) == len(full)-2,
+              "combined subscription must equal both shards without duplicates")
     arr = [
         (("ipv4", "ipv6", "suffix", "keyword")[int(c)], x)
         for c, x in (r.split(", ", 1) for r in rows[2:])
@@ -122,7 +126,7 @@ official = {ip_address(row["ipv4Prefix"].split("/")[0])
 voice = [ip_network(row) for row in (out / "text/AI.ipv4").read_text().splitlines()]
 check(sum(n.num_addresses for n in voice) == len(official), "voice size")
 check(all(any(x in net for net in voice) for x in official), "voice membership")
-check(len(list((out / "anywhere").glob("*.arrs"))) == 10, "subscription count")
+check(len(list((out / "anywhere").glob("*.arrs"))) == 11, "subscription count")
 check((out / "anywhere.sha256").read_text().splitlines() == [
     subscription_digest(f.read_bytes()) + "  anywhere/" + f.name
     for f in sorted((out / "anywhere").glob("*.arrs"))

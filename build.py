@@ -815,15 +815,20 @@ def emit():
             x = row[3:]
             second = g == "ChinaDomain" and x not in core_cn and x[0] in "nopqrstuvwxyz"
             parts[g + "-2" if second else g].append(row)
+        if g == "ChinaDomain":
+            parts["ChinaDomain-Full"] = rows
         for title, entries in parts.items():
-            check(0 < len(entries) <= 100000, title)
+            # Only the opt-in compatibility trial may exceed the documented limit.
+            trial = title == "ChinaDomain-Full"
+            check(entries and (trial or len(entries) <= 100000), title)
+            icon = icons["ChinaDomain" if trial else title]
             write(
                 f"anywhere/{title}.arrs",
                 [
                     f"# {lock['dlc'][1]} | {src} | overrides | {len(entries)}",
                     f"name = {title}",
-                    f"icon-light = {icons[title]['light']}",
-                    f"icon-dark = {icons[title]['dark']}",
+                    f"icon-light = {icon['light']}",
+                    f"icon-dark = {icon['dark']}",
                     *entries,
                 ],
             )
