@@ -14,12 +14,12 @@ small{color:var(--accent);font-weight:700;letter-spacing:.16em}h1{font-size:30px
 <footer>每次导入一份。AI 和 Meta 需手动选择住宅出口。AI 内的语音 IP 匹配所有端口。若无法唤起，请复制地址到 Anywhere 添加规则订阅。切换来源只影响新链接。<br><a href="https://github.com/marloweeeeeee/universal-rules">查看源代码与使用说明 ↗</a></footer>
 <script>
 const base={cdn:'https://cdn.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/',fastly:'https://fastly.jsdelivr.net/gh/marloweeeeeee/universal-rules@live/',raw:'https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/'};
-const groups=[['常用规则',[['AI','住宅出口 · 含语音 IP'],['Meta','住宅出口 · 含 Muse'],['Reject','拒绝']]],['国内直连',[['ChinaDomain-Full','直连 · 合并试用，替代两份域名分片'],['ChinaDomain','直连 · 域名 1/2'],['ChinaDomain-2','直连 · 域名 2/2'],['ChinaIP','直连 · IPv4 / IPv6']]],['按需添加',[['Streaming','流媒体'],['Telegram','Telegram'],['Gaming','游戏'],['Protect','默认代理 · PROXY']]]];
+const groups=[['常用规则',[['AI','住宅出口 · 含语音 IP'],['Meta','住宅出口 · 含 Muse'],['Reject','拒绝']]],['国内直连',[['ChinaDomain-Full','直连 · 国内域名'],['ChinaIP','直连 · IPv4 / IPv6']]],['按需添加',[['Streaming','流媒体'],['Telegram','Telegram'],['Gaming','游戏'],['Protect','默认代理 · PROXY']]]];
 const el=(tag,s)=>{const n=document.createElement(tag);n.textContent=s||'';return n};
 const select=document.querySelector('select'), main=document.querySelector('main');
 function render(){
  document.querySelector('#hint').textContent=select.value==='raw'
- ?'合并版超过 10 万条。请核对导入和刷新后的条数，与双分片二选一，保留 ChinaIP。'
+ ?'国内域名只需订阅 ChinaDomain-Full。核对条数后删除旧分片，保留 ChinaIP。'
  :'备用 CDN 可能滞后。若条数不符，切回 GitHub Raw，再复制对应地址。';
  main.replaceChildren();
  for(const [title,rules] of groups){
@@ -36,6 +36,7 @@ function render(){
  }
 }
 select.onchange=render;render();
+if(['#ChinaDomain','#ChinaDomain-2'].includes(location.hash))history.replaceState(null,'','#ChinaDomain-Full');
 if(location.hash==='#ChinaDomain-Full')document.getElementById('ChinaDomain-Full').scrollIntoView({block:'center'});
 // Import links work even if Raw cannot be reached from this network.
 fetch(base.raw+'counts.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{
@@ -45,6 +46,6 @@ fetch(base.raw+'counts.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).the
  const [a,b,c,d,e,f]=n;
  document.querySelector('#counts').textContent='Raw 条数 · AI '+(a+b)+' / Meta '+(c+d+e)+' / Reject '+f;
  const total=data['ChinaDomain.suffix'];
- if(Number.isSafeInteger(total)&&total>0) document.querySelector('#ChinaDomain-Full span').textContent='直连 · 合并试用 · '+total.toLocaleString('zh-CN')+' 条';
+ if(Number.isSafeInteger(total)&&total>0) document.querySelector('#ChinaDomain-Full span').textContent='直连 · 域名 · '+total.toLocaleString('zh-CN')+' 条';
 }).catch(()=>{});
 </script></html>
