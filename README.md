@@ -2,7 +2,7 @@
 
 Anywhere 与 mihomo 共用的分流数据。节点只在客户端选择。每天北京时间 09:17 构建，全部检查通过才将同一提交原子推送至 dist 与 live。订阅使用 live，dist 用于对照审计。
 
-**Anywhere**　现有订阅刷新即可，名称、图标和分组不变。AI 和 Meta 选同一住宅出口，内置 ChatGPT、Claude 若已指定出口也要与它们一致。AI 的语音 IP 匹配所有端口。新订阅首选 GitHub Raw。切换时避免启用两份同名订阅。[当前条数](https://github.com/marloweeeeeee/universal-rules/blob/live/counts.json) 中 AI 的域名数与 IPv4 网段数相加即为手机条数。
+**Anywhere**　国内域名已合并，已使用 ChinaDomain-Full 的用户刷新即可。AI 和 Meta 选同一住宅出口，内置 ChatGPT、Claude 若已指定出口也要与它们一致。AI 的语音 IP 匹配所有端口。新订阅首选 GitHub Raw。切换时避免启用两份同名订阅。[当前条数](https://github.com/marloweeeeeee/universal-rules/blob/live/counts.json) 中 AI 的域名数与 IPv4 网段数相加即为手机条数。
 
 **mihomo**　v1.3.0 在住宅出口保护基础上补齐默认组的 UDP 兜底。默认节点不支持 UDP 时，默认组流量会拒绝该次 UDP 请求。国内直连照常。远程规则失效且缓存缺失时，片段内已知的 AI、Meta 域名、Meta 双栈 IP 和语音 UDP 3478 请求会被拒绝，避免走默认组。正常命中仍按原五组分流。升级需要合并整份新版片段的 `rule-providers` 和 `rules`，只刷新旧 provider 无法添加保护。手机升级与家庭网关切换互相独立。[设计与验证](DESIGN.md) · [发布差异](https://github.com/marloweeeeeee/universal-rules/blob/live/changes.txt)
 
@@ -10,17 +10,17 @@ Anywhere 与 mihomo 共用的分流数据。节点只在客户端选择。每天
 
 在 iPhone 或 iPad 上用 Safari 打开导入页，点所需规则右侧的「导入」，在 Anywhere 预览并确认。每次一份。已订阅的规则直接刷新，避免重复添加。AI、Meta 需手动选住宅出口，Reject 选拒绝。若无法唤起 App，可点「复制」后手动添加。
 
-十一份 Anywhere 订阅均内置透明背景的布偶猫图标，浅色与深色共用。已有订阅刷新后即可更新，原有名称与策略保留。
+九份 Anywhere 订阅均内置透明背景的布偶猫图标，浅色与深色共用。已有订阅刷新后即可更新，原有名称与策略保留。
 
 ## 国内直连与去广告
 
-**单文件试用**　[导入 ChinaDomain-Full](https://marloweeeeeee.github.io/universal-rules/index.html#ChinaDomain-Full) · [Raw 订阅](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/anywhere/ChinaDomain-Full.arrs)。内容等于下面两份 ChinaDomain 的并集，使用单猫图标，选直连。超过官方文档的十万条上限，请先核对导入和刷新后的条数。完整单集与双分片二选一，ChinaIP 保留。
+**旧订阅迁移**　ChinaDomain 与 ChinaDomain-2 已停止发布。请导入 ChinaDomain-Full，选择直连，核对导入和手动刷新后的条数，再删除旧分片。保留 ChinaIP。完整域名集超过官方文档的十万条上限，旧客户端可能拒绝导入。
  
-版本 v1.0 增补 Apple 与微软下载主机，收窄 Unity Ads 拒绝范围。已有订阅刷新后生效。手机使用内置国家分流时，如需新增下载规则，请同时启用下面两份 ChinaDomain。核验 Reject 时请检查 adserver.unityads.unity3d.com 已收录、unityads.unity3d.com 整域已移除，不能只看总数。
+版本 v1.0 增补 Apple 与微软下载主机，收窄 Unity Ads 拒绝范围。已有订阅刷新后生效。手机使用内置国家分流时，如需新增下载规则，请启用 ChinaDomain-Full。核验 Reject 时请检查 adserver.unityads.unity3d.com 已收录、unityads.unity3d.com 整域已移除，不能只看总数。
 
 Reject 在 2026-12-26 扩展了开屏、广告投放和追踪规则，新增的正常业务保护涵盖微信、购物、播放、投屏和设备更新。[筛选方法与首批差异](DESIGN.md#reject-扩容)列出了收录依据和限制。路由器使用 live 远程 provider 时自动拉取，固定快照需另行更新。不要同时叠加旧广告库。
 
-手机只要增强去广告，刷新原有 Reject 即可。国内长尾直连为可选增强，保留内置中国分流，额外启用 ChinaDomain 与 ChinaDomain-2 并都指定 DIRECT。两份合起来才是完整的自维护域名集。第一份包含原核心域名及部分新增域名，第二份按新增域名首字符分流。不要和其他完整国内列表重复订阅。已明确指定动作的内置服务仍优先。广告子域在同一自定义层按更具体后缀匹配。
+手机只要增强去广告，刷新原有 Reject 即可。国内长尾直连为可选增强，保留内置中国分流，额外启用 ChinaDomain-Full 并指定 DIRECT。不要和其他完整国内列表重复订阅。已明确指定动作的内置服务仍优先。广告子域在同一自定义层按更具体后缀匹配。
 
 路由器继续引用一份 ChinaDomain-domain.mrs 和一份 ChinaIP-ipcidr.mrs。优先使用 MRS 节省设备空间。默认没有修改任何客户端设置。
 
@@ -36,7 +36,7 @@ Reject 在 2026-12-26 扩展了开屏、广告投放和追踪规则，新增的�
 |Streaming|[导入](https://marloweeeeeee.github.io/universal-rules/index.html#Streaming) · [原文件](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/anywhere/Streaming.arrs)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Streaming-domain.yaml)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Streaming-domain.mrs)|流媒体|
 |Telegram|[导入](https://marloweeeeeee.github.io/universal-rules/index.html#Telegram) · [原文件](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/anywhere/Telegram.arrs)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Telegram-domain.yaml) / [ipcidr](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Telegram-ipcidr.yaml)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Telegram-domain.mrs) / [ipcidr](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Telegram-ipcidr.mrs)|Telegram|
 |Gaming|[导入](https://marloweeeeeee.github.io/universal-rules/index.html#Gaming) · [原文件](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/anywhere/Gaming.arrs)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Gaming-domain.yaml)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Gaming-domain.mrs)|游戏|
-|ChinaDomain|[第一份导入](https://marloweeeeeee.github.io/universal-rules/index.html#ChinaDomain) · [原文件](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/anywhere/ChinaDomain.arrs) / [第二份导入](https://marloweeeeeee.github.io/universal-rules/index.html#ChinaDomain-2) · [原文件](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/anywhere/ChinaDomain-2.arrs)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/ChinaDomain-domain.yaml)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/ChinaDomain-domain.mrs)|DIRECT|
+|ChinaDomain|[导入](https://marloweeeeeee.github.io/universal-rules/index.html#ChinaDomain-Full) · [原文件](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/anywhere/ChinaDomain-Full.arrs)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/ChinaDomain-domain.yaml)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/ChinaDomain-domain.mrs)|DIRECT|
 |ChinaIP|[导入](https://marloweeeeeee.github.io/universal-rules/index.html#ChinaIP) · [原文件](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/anywhere/ChinaIP.arrs)|[ipcidr](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/ChinaIP-ipcidr.yaml)|[ipcidr](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/ChinaIP-ipcidr.mrs)|DIRECT|
 |Protect|[导入](https://marloweeeeeee.github.io/universal-rules/index.html#Protect) · [原文件](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/anywhere/Protect.arrs)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Protect-domain.yaml)|[domain](https://raw.githubusercontent.com/marloweeeeeee/universal-rules/live/mihomo/Protect-domain.mrs)|默认|
 
@@ -86,7 +86,7 @@ python3 replay.py
 
 candidate/ 包含可读 text、anywhere、mihomo、counts.json、audit.txt 和 lock.json。复现某次产物时检出当次发布说明中的源提交，把该 dist 快照的 telegram-source.txt 与 voice-source.json 分别复制到 .cache/official 与 .cache/voice，改用 python3 sync.py 路径/lock.json --locked。输入摘要不一致会停止。编译器固定版本与 SHA-256。
 
-每日与 main 推送触发。按分类和类型比较上次成功数量，变化超过 5% 告警，超过 15% 且多于一条阻断，缺类型也阻断。唯一的数量例外是通过双向重叠、地址增减与条目变动三项检查的国内 IPv6 重聚合。语音地址另按单个 IP 比较，损失超过 5% 时复取一次，仍异常就保留旧版。首次使用 baseline.json。检查关键域名、双栈、冲突、格式回读、内核加载和订阅故障。构建失败保留旧版。手机任一分片的名称、图标或内容变化都会触发发布，只有生成时间变化时跳过。
+每日与 main 推送触发。按分类和类型比较上次成功数量，变化超过 5% 告警，超过 15% 且多于一条阻断，缺类型也阻断。唯一的数量例外是通过双向重叠、地址增减与条目变动三项检查的国内 IPv6 重聚合。语音地址另按单个 IP 比较，损失超过 5% 时复取一次，仍异常就保留旧版。首次使用 baseline.json。检查关键域名、双栈、冲突、格式回读、内核加载和订阅故障。构建失败保留旧版。手机任一订阅的名称、图标或内容变化都会触发发布，只有生成时间变化时跳过。
 
 ## 误拦处理
 

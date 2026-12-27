@@ -37,7 +37,7 @@
 - 直连采用 [felixonmars](https://github.com/felixonmars/dnsmasq-china-list) 的 accelerated-domains.china.conf 加 DLC 核心。只取启用的域名，绝不使用文件中的 DNS 服务器。与 MetaCubeX CN、Loyalsoldier direct-list 的同名交集都超过 10 万，属于高度相关的引用链，不作独立投票。DLC 海外服务、公共后缀、共享云和高风险品牌由过滤及审计处理。保留既有 edu.cn、gov.cn、mil.cn，不整段导入 cn、top、wang。
 - 拒绝保留 DLC 基础库，原有通用候选须命中 [anti-AD](https://github.com/privacy-protection-tools/anti-AD) 以及 [HaGeZi Light](https://github.com/hagezi/dns-blocklists)、[AWAvenue](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)、217heidai Lite 中至少一份，并有广告或追踪标识，PCDN 限专用名单。聚合源可能共享输入。抽样对照 Sukka Reject Base、AdGuard DNS，仅作旁证。没有把交集当作无误伤证明。
 - 抽样发现多源同时包含 baidustatic.com、bootcss.com、bootcdn.cn 等公共资源域名，以及 mapi.m.jd.com 等功能接口。新增候选如覆盖已知国内主域、有敏感词或无足够业务证据，隔离或忽略。audit.txt 记录 hold risk、hold ambiguous 等，海量海外无信号项直接忽略。保留更具体的已有广告子域。
-- 扩容前后分别为 8,105 → 109,824 个直连后缀，691 → 1,646 个拒绝后缀。原始数量变化不等于实际命中率。首次迁移仅识别旧版两个计数同时相等的快照，按新的已审基线检查，之后按上次发布数量判断。双分片合并后与 YAML、MRS 的解析结果分别做等值检查。
+- 扩容前后分别为 8,105 → 109,824 个直连后缀，691 → 1,646 个拒绝后缀。原始数量变化不等于实际命中率。首次迁移仅识别旧版两个计数同时相等的快照，按新的已审基线检查，之后按上次发布数量判断。Anywhere 仅发布 ChinaDomain-Full.arrs，沿用单猫图标和原完整订阅地址。已实测可导入超过十万条，但仍需核对客户端刷新结果。构建时逐条比对文本和 YAML，另验证 MRS。
 - 真机上建议回放微信登录与支付、京东下单、支付宝、12306、视频起播与拖动、应用商店及 Steam 下载。域名规则无法区分同一主机的广告与正文。无业务日志不能承诺零误伤。
 
 ## Reject 防误拦复审
@@ -103,7 +103,7 @@
 - [ChatGPT 网络依赖](https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps)中的文件上传、静态资源、会话、API 及选定语音信令域名都要求命中对应 AI 后缀。Anthropic API 和用户内容同样检查。共享的 LiveKit 父域不能代替 ChatGPT 专用域名。Muse 的后端断言继续保留。
 - [官方语音清单](https://openai.com/chatgpt-voice.json)须包含有效 UTC 时间。与抓取时刻相比最多容忍 5 分钟时钟误差。对照上次成功版，拒绝时间倒退、同一时间出现不同成员和超过 5% 的旧地址消失，新增地址不能抵消损失。正常同步复取一次，仍不合格则停止。锁定重建只使用校验通过的指定输入。长期没有变动的清单仍可用。
 - 每次在回环网络启动实际内核，逐个核对加载条数和命中策略。两种格式各测本地完整、节点不支持 UDP、缺文件、HTTP 正常、无缓存 503、有缓存 503 和损坏更新。MRS 模拟截断，YAML 模拟 HTTP 200 却仅返回五条合法规则。所有测试组在本机终止，不连接目标站点。
-- `anywhere.sha256` 对每个订阅单独计算摘要，只去掉首行的生成时间。名称、图标、来源、规则、分片移动都会改变摘要，适用于判断发布差异。首次加载包内的 `SHA256SUMS` 则对完整文件计算。分发检查不会修改订阅 URL，也无法控制已有终端缓存。
+- `anywhere.sha256` 对每个订阅单独计算摘要，只去掉首行的生成时间。名称、图标、来源、规则变化都会改变摘要，适用于判断发布差异。首次加载包内的 `SHA256SUMS` 则对完整文件计算。分发检查不会修改订阅 URL，也无法控制已有终端缓存。
 
 ## Guard 的日常监测
 

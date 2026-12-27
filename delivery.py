@@ -53,7 +53,7 @@ def main():
     files = {p.relative_to(root).as_posix(): p.read_bytes()
              for pattern in ("anywhere/*.arrs", "mihomo/*.mrs", "mihomo/*.yaml", "remote-*.yaml")
              for p in root.glob(pattern)}
-    if len(list((root / "anywhere").glob("*.arrs"))) != 11 or "mihomo/AI-ipcidr.mrs" not in files:
+    if len(list((root / "anywhere").glob("*.arrs"))) != 9 or not (root / "anywhere/ChinaDomain-Full.arrs").is_file() or "mihomo/AI-ipcidr.mrs" not in files:
         raise ValueError("incomplete checkout")
     jobs = [(name, path, data) for name in bases for path, data in sorted(files.items())]
     jobs.append(("Raw", "bootstrap-mrs.zip", (root / "bootstrap-mrs.zip").read_bytes()))

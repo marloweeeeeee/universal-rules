@@ -263,7 +263,6 @@ def enrich():
         return "." not in x or x in public or "*." + x.split(".", 1)[1] in public
 
     cn = rules["ChinaDomain", "suffix"]
-    core_cn.update(cn)
     foreign = set()
     for raw, tags in expand("geolocation-!cn"):
         if "@cn" in tags or raw.startswith(("keyword:", "regexp:")):
@@ -397,7 +396,6 @@ def enrich():
     print("eligible CN", len(accelerated), "ad corroboration", len(candidates), "extra", len(extra))
 
 
-core_cn = set()
 
 
 def voice_time(data):
@@ -808,30 +806,18 @@ def emit():
             "ChinaDomain": "V2Fly + felixonmars",
             "Reject": "V2Fly + anti-AD + AWAvenue + 217heidai + HaGeZi (GPL-3.0)",
         }.get(g, "v2fly/DLC")
-        parts = {g: []}
-        if g == "ChinaDomain":
-            parts["ChinaDomain-2"] = []
-        for row in rows:
-            x = row[3:]
-            second = g == "ChinaDomain" and x not in core_cn and x[0] in "nopqrstuvwxyz"
-            parts[g + "-2" if second else g].append(row)
-        if g == "ChinaDomain":
-            parts["ChinaDomain-Full"] = rows
-        for title, entries in parts.items():
-            # Only the opt-in compatibility trial may exceed the documented limit.
-            trial = title == "ChinaDomain-Full"
-            check(entries and (trial or len(entries) <= 100000), title)
-            icon = icons["ChinaDomain" if trial else title]
-            write(
-                f"anywhere/{title}.arrs",
-                [
-                    f"# {lock['dlc'][1]} | {src} | overrides | {len(entries)}",
-                    f"name = {title}",
-                    f"icon-light = {icon['light']}",
-                    f"icon-dark = {icon['dark']}",
-                    *entries,
-                ],
-            )
+        title = "ChinaDomain-Full" if g == "ChinaDomain" else g
+        check(g == "ChinaDomain" or len(rows) <= 100000, title)
+        write(
+            f"anywhere/{title}.arrs",
+            [
+                f"# {lock['dlc'][1]} | {src} | overrides | {len(rows)}",
+                f"name = {title}",
+                f"icon-light = {icons[g]['light']}",
+                f"icon-dark = {icons[g]['dark']}",
+                *rows,
+            ],
+        )
         for behavior, items in providers.items():
             stem = f"mihomo/{g}-{behavior}"
             write(
