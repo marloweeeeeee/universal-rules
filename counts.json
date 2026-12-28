@@ -1,6 +1,6 @@
 {
   "AI.ipv4": 853,
-  "AI.suffix": 91,
+  "AI.suffix": 92,
   "ChinaDomain.suffix": 109886,
   "ChinaIP.ipv4": 4109,
   "ChinaIP.ipv6": 1321,
@@ -10,7 +10,8 @@
   "Meta.suffix": 46,
   "Protect.suffix": 3,
   "Reject.suffix": 3004,
-  "Streaming.suffix": 229,
+  "Streaming.exact": 5,
+  "Streaming.suffix": 238,
   "Telegram.ipv4": 7,
   "Telegram.ipv6": 4,
   "Telegram.suffix": 19
