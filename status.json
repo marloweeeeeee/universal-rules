@@ -29,15 +29,16 @@
     "id": "e05aa5053af4d669ea63c2ad231da341f5573d38"
   },
   "health": {
-    "checked_at": "2026-12-28T06:18:00+08:00",
+    "checked_at": "2026-12-28T16:08:56+08:00",
+    "failed_since": "2026-12-28T16:08:56+08:00",
     "jobs": {
-      "build": "success",
-      "delivery": "success",
-      "publish": "success"
+      "build": "failure",
+      "delivery": "skipped",
+      "publish": "skipped"
     },
     "mirror_since": {},
     "persistent": [],
-    "run": "52179850586"
+    "run": "52253771738"
   },
   "live": "49bc111f44f868f403f9c6b504e1d82ac6b16c17",
   "next_review": "2027-03-26",

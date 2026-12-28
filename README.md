@@ -26,7 +26,7 @@ cloudcode-pa.googleapis.com
 
 ## 发布检查
 
-2026-12-28T06:18:00+08:00
-[Actions](https://github.com/marloweeeeeee/universal-rules/actions/runs/52179850586)
-build success · publish success · delivery success
+2026-12-28T16:08:56+08:00
+[Actions](https://github.com/marloweeeeeee/universal-rules/actions/runs/52253771738)
+build failure · publish skipped · delivery skipped
 镜像待同步 0 项，其中持续至少 20 小时 0 项。
