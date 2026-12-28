@@ -20,6 +20,9 @@ groups = dict(
 )
 rules = defaultdict(set)
 audit = set()
+full_hosts = set()
+# Only services whose providers can be narrowed without changing inline Guard.
+exact_groups = {"Streaming", "Telegram", "Gaming"}
 
 
 def check(ok, msg):
@@ -502,7 +505,14 @@ def load():
     for g, names in groups.items():
         for n in names.split():
             for item, tags in expand(n):
-                if item.startswith(("regexp:", "keyword:", "full:")):
+                if item.startswith("full:"):
+                    # Never turn a new exact match into an unrestricted suffix.
+                    host = item[5:].rstrip(".")
+                    full_hosts.add((g, host))
+                    if g in ("AI", "Meta"):
+                        audit.add(f"review {g} {host}")
+                    continue
+                if item.startswith(("regexp:", "keyword:")):
                     audit.add(f"unsupported {g} {item}")
                     continue
                 if g != "Reject" and ("@ads" in tags or "@telemetry" in tags):
@@ -561,11 +571,12 @@ def load():
             if p.name.startswith("."):
                 continue
             g, k = p.name.split(".")
-            check(g in groups and k in ["suffix", "ipv4", "ipv6", "keyword"], p)
+            check(g in groups and (k in ["suffix", "ipv4", "ipv6", "keyword"]
+                                    or (k == "exact" and g in exact_groups)), p)
             for x in map(clean, p.read_text().splitlines()):
                 if not x:
                     continue
-                if k == "suffix":
+                if k in ("suffix", "exact"):
                     x = domain(x)
                 elif k == "keyword":
                     check(re.fullmatch("[a-z0-9.-]{6,}", x), x)
@@ -587,6 +598,26 @@ def load():
 
 removed = []
 guard = "google.com googleapis.com googleusercontent.com gstatic.com youtube.com googlevideo.com github.com githubusercontent.com openai.com chatgpt.com workers.dev cloudfront.net azureedge.net".split()
+
+
+def exact_audit(taken):
+    """Compare every DLC full: entry to resolved membership, without guessing ownership."""
+    rows = []
+    for group, host in sorted(full_hosts):
+        parent = hit(host, taken)
+        owner = taken.get(parent)
+        if not owner:
+            state = "review"
+        elif owner != group:
+            state = "other"
+        elif parent == host and host in rules[group, "exact"]:
+            state = "exact"
+        elif parent in rules[group, "exact"]:
+            state = "arrs-only"
+        else:
+            state = "covered"
+        rows.append(f"{group} {state} {host} {owner or '-'} {parent or '-'}")
+    return rows
 
 
 def resolve():
@@ -649,6 +680,14 @@ def resolve():
         nets.sort()
         for a, b in zip(nets, nets[1:]):
             check(a[1] < b[0], (a, b))
+    # ARRS can only use suffixes. Every approved exact host must be safe even
+    # with that broader interpretation. Reject overlaps instead of dropping pins.
+    for g in sorted(exact_groups):
+        for x in sorted(rules[g, "exact"]):
+            check(x.count(".") >= 2 and x not in guard and x not in protected
+                  and not hit(x, taken) and x not in ancestors, ("exact conflict", g, x))
+            taken[x] = g
+            ancestors.update(parents(x))
     keywords = []
     for g in groups:
         for kw in sorted(rules[g, "keyword"]):
@@ -660,7 +699,9 @@ def resolve():
             keywords.append(kw)
     for g, k, x in removed:
         S = rules[g, k]
-        if k == "suffix":
+        if k in ("suffix", "exact"):
+            check(not hit(x, rules[g, "exact"]), x)
+            S = rules[g, "suffix"]
             check(not hit(x, S) and not any(w in x for w in rules[g, "keyword"]), x)
         if k.startswith("ipv"):
             check(not any(ip.ip_network(x).overlaps(ip.ip_network(y)) for y in S), x)
@@ -681,6 +722,12 @@ def check_downloads(taken):
 def validate(taken):
     check_ai_backends(taken)
     check_downloads(taken)
+    for host in ("wide-youtube.l.google.com",
+                 "youtube-ui.l.google.com",
+                 "youtube.googleapis.com",
+                 "youtubeembeddedplayer.googleapis.com",
+                 "youtubei.googleapis.com"):
+        check(host in rules["Streaming", "exact"], f"missing exact YouTube host {host}")
     final_block_check()
     audit_blocks()
     source = voice_hosts(json.loads((cache / "voice").read_text()))
@@ -796,6 +843,12 @@ def emit():
                     providers["domain"].append("+." + x)
                 if code == 3:
                     providers["classical"].append("DOMAIN-KEYWORD," + x)
+        exact = sorted(rules[g, "exact"])
+        if exact:
+            counts[g + ".exact"] = len(exact)
+            write(f"text/{g}.exact", exact)
+            rows.extend(f"2, {host}" for host in exact)
+            providers["domain"].extend(exact)
         check(rows, g)
         src = {
             "AI": "v2fly/DLC + openai.com/chatgpt-voice.json (IP rules apply to all ports)",
@@ -854,6 +907,9 @@ def emit():
     for filename, data in [("counts.json", counts), ("lock.json", lock)]:
         write(filename, [json.dumps(data, indent=2, sort_keys=True)])
     write("audit.txt", sorted(audit))
+    write("exact-audit.txt", exact_audit({
+        x: g for g in groups for k in ("suffix", "exact") for x in rules[g, k]
+    }))
     from guard import review_targets
     write("review.txt", review_targets(audit, rules["AI", "suffix"] | rules["Meta", "suffix"]))
     write("anywhere.sha256", [

@@ -16,9 +16,9 @@ from build import check, out, mobile_ad_hosts
 cases = {
     "🤖 AI": "chatgpt.com api.openai.com cdn.oaistatic.com files.oaiusercontent.com ws.chatgpt.com chatgpt.livekit.cloud api.anthropic.com claude.ai claudeusercontent.com gemini.google.com generativelanguage.googleapis.com grok.x.com perplexity.ai cursor.com sora.com muse.ai production.museai.com hatch.ecto1.ai meta-agents-apps.workers.dev meta.ai graph.facebook.com graph.instagram.com web.whatsapp.com threads.net 31.13.64.1 57.144.0.1 2a03:2880::1",
     "📲 Telegram": "api.telegram.org t.me 149.154.160.1 2001:b28:f23d::1",
-    "🎬 流媒体": "www.youtube.com youtubei.googleapis.com yt3.ggpht.com i.ytimg.com r1.googlevideo.com netflix.com spotify.com disneyplus.com",
+    "🎬 流媒体": "www.youtube.com youtubei.googleapis.com youtube.googleapis.com youtubeembeddedplayer.googleapis.com wide-youtube.l.google.com youtube-ui.l.google.com yt3.ggpht.com i.ytimg.com r1.googlevideo.com netflix.com spotify.com disneyplus.com",
     "🎮 游戏": "store.steampowered.com socialclub.rockstargames.com rockstargames.com rsg.sc user.auth.xboxlive.com xsts.auth.xboxlive.com xbox.com playstation.com nintendo.com",
-    "🚀 默认": "google.com www.google.com api.github.com raw.githubusercontent.com other.workers.dev other.livekit.cloud notmuse.ai login.microsoftonline.com appleid.apple.com www.apple.com lh3.ggpht.com photo.ggpht.com unknown.invalid",
+    "🚀 默认": "google.com www.google.com probe.youtubei.googleapis.com other.googleapis.com api.github.com raw.githubusercontent.com other.workers.dev other.livekit.cloud notmuse.ai login.microsoftonline.com appleid.apple.com www.apple.com lh3.ggpht.com photo.ggpht.com unknown.invalid",
     "测试直连": "www.apple.com.cn www.icloud.com.cn assets1.xboxlive.cn p0.meituan.net e.dianping.com e.meituan.com waimaie.meituan.com www.dpfile.com xhslink.com pgy.xiaohongshu.com ad.xiaohongshu.com ark.xiaohongshu.com ad.weixin.qq.com ad.oceanengine.com ad.qq.com e.qq.com jzt.jd.com e.kuaishou.com open.e.kuaishou.cn g.click.taobao.com baichuan-sdk.alicdn.com sms.ads.oppomobile.com api.ad.xiaomi.com api.cupid.iqiyi.com mmbiz.qpic.cn www.xiaopeng.com wh.gov.cn hust.edu.cn www.12306.cn login.taobao.com mapi.m.jd.com passport.jd.com api.mch.weixin.qq.com weixin.qq.com alipay.com alipayobjects.com tenpay.com www.bilibili.com douyin.com douyinvod.com xiaohongshu.com xhscdn.com sns-webpic-qc.xhscdn.com edith.xiaohongshu.com www.kugou.com www.ximalaya.com qpic.cn baidustatic.com alicdn.com 360buyimg.com amap.com ctrip.com meituan.com dianping.com cnnic.cn aqara.cn ctldl.windowsupdate.com iosapps.itunes.apple.com swcdn.apple.com download.windowsupdate.com alibaba.cdn.steampipe.steamcontent.com 223.5.5.5 2400:3200::1",
     "REJECT": "doubleclick.net google-analytics.com pcdn.xmcdn.com ad.browser.qq.com ads-video-qc.xhscdn.com adserver.unityads.unity3d.com",
 }
@@ -254,6 +254,12 @@ def replay(fmt, server):
                     for h in hosts.split():
                         targets["TCP", h, 443] = policy
                 targets.update({("TCP", h, 443): "🚀 默认" for h in sample})
+                for path in (out / "text").glob("*.exact"):
+                    policy = {"Streaming": "🎬 流媒体", "Telegram": "📲 Telegram",
+                              "Gaming": "🎮 游戏"}[path.stem]
+                    for host in path.read_text().splitlines():
+                        targets["TCP", host, 443] = policy
+                        targets["TCP", "probe." + host, 443] = "🚀 默认"
             else:
                 # A realistic direct overlap must never win when both exits skip UDP.
                 cfg["rule-providers"]["direct-probe"] = dict(type="inline", behavior="ipcidr",
@@ -265,7 +271,7 @@ def replay(fmt, server):
                 for h in cases[policy].split():
                     targets["UDP", h, 443] = default if blocked or fallback else policy
             for h in ("api.github.com", "www.google.com", "unknown.invalid",
-                      "other.googleapis.com", "lh3.googleusercontent.com", "www.gstatic.com"):
+                      "other.googleapis.com", "probe.youtubei.googleapis.com", "lh3.googleusercontent.com", "www.gstatic.com"):
                 targets["UDP", h, 443] = default
             targets["UDP", "www.12306.cn", 443] = "测试直连"
             targets["UDP", "doubleclick.net", 443] = "REJECT"

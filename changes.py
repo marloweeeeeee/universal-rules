@@ -26,6 +26,18 @@ def risks(name, old, new):
             messages.append(f"address volume {before} -> {after}, lost {lost}, gained {gained}")
     return messages
 
+def scope_migration(name, old_counts, new, prior, current):
+    # Only allow first-time narrowing of existing, same-category hosts.
+    if not name.endswith(".exact") or name in old_counts or not new:
+        return False
+    suffix = name.removesuffix(".exact") + ".suffix"
+    if not (prior / suffix).is_file() or not (current / suffix).is_file():
+        return False
+    old_hosts = set((prior / suffix).read_text().splitlines())
+    new_hosts = set((current / suffix).read_text().splitlines())
+    return new <= old_hosts - new_hosts
+
+
 def main():
     prior = Path("previous/text")
     if not prior.exists():
@@ -41,6 +53,19 @@ def main():
         for key, record in sorted(new_lock.items()):
             if key not in old_lock or old_lock[key][2] != record[2]:
                 report.append(f"source {key} sha256 {record[2][:16]}")
+    # A host retained upstream as full: must not silently fall out of a
+    # service just because the DLC changed the matching syntax.
+    for line in Path("candidate/exact-audit.txt").read_text().splitlines():
+        group, status, host, _, _ = line.split()
+        if group not in ("AI", "Meta", "Streaming", "Gaming", "Telegram"):
+            continue
+        if status in ("exact", "covered"):
+            continue
+        old_file = prior / (group + ".suffix")
+        if old_file.exists() and host in old_file.read_text().splitlines():
+            tombstone = Path("remove") / old_file.name
+            if not tombstone.exists() or host not in {clean(x) for x in tombstone.read_text().splitlines()}:
+                issues.append(f"{group}: former suffix is now full: {host}, needs review")
     for name in sorted({p.name for folder in (prior,current) for p in folder.iterdir()}):
         old,new = [set((folder/name).read_text().splitlines()) if (folder/name).exists() else set()
                    for folder in (prior,current)]
@@ -54,7 +79,9 @@ def main():
                   "voice onboarding")
             continue
         if max(len(plus),len(minus)) > max(1,len(old)*.15):
-            if ipv6_repack(name, old, new):
+            if scope_migration(name, old_counts, new, prior, current):
+                report.append(f"{name}: verified same-host narrowing from previous suffixes")
+            elif ipv6_repack(name, old, new):
                 report.append("Verified ChinaIP IPv6 regrouping: bidirectional overlap, gain and loss each <= 0.5%")
             else:
                 issues.append(name+" excessive turnover")

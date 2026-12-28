@@ -10,11 +10,13 @@ from build import check, groups, out
 
 CORE = os.environ.get("SING_BOX", ".cache/sing-box")
 VERSION = 2
-TYPES = ("suffix", "keyword", "ipv4", "ipv6")
+TYPES = ("exact", "suffix", "keyword", "ipv4", "ipv6")
 
 
 def make_rules(group, entries):
     rules = []
+    if entries.get("exact"):
+        rules.append({"domain": entries["exact"]})
     for key in ("suffix", "keyword"):
         if entries[key]:
             rules.append({"domain_" + key: entries[key]})
@@ -53,6 +55,9 @@ def run(*args):
 
 
 def probes(group, entries):
+    for host in entries["exact"]:
+        yield host, True
+        yield "probe." + host, False
     if entries["suffix"]:
         yield entries["suffix"][0], True
         yield "test." + entries["suffix"][0], True

@@ -25,7 +25,7 @@ for group in groups:
         kind = f.suffix[1:]
         for item in f.read_text().splitlines():
             expected.add((kind, item))
-            if kind == "suffix":
+            if kind in ("suffix", "exact"):
                 check(item not in owners, item)
                 owners[item] = group
             elif kind.startswith("ipv"):
@@ -49,10 +49,14 @@ for group in groups:
                 yaml.append(("suffix", x[2:]))
             elif x.startswith("DOMAIN-KEYWORD,"):
                 yaml.append(("keyword", x.split(",")[1]))
+            elif f.name.endswith("-domain.yaml"):
+                yaml.append(("exact", x))
             else:
                 yaml.append(("ipv" + str(ip_network(x).version), x))
     check(
-        set(yaml) == set(arr) == expected and len(yaml) == len(arr) == len(expected),
+        set(yaml) == expected
+        and set(arr) == {("suffix" if k == "exact" else k, x) for k, x in expected}
+        and len(yaml) == len(arr) == len(expected),
         group,
     )
 for x, g in owners.items():
