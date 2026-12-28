@@ -1,5 +1,14 @@
 # 设计与取舍
 
+## v1.5.1
+
+上游将五个 YouTube 后缀改成了 `full:`。原生成器跳过了这五个主机，导致 `youtubei.googleapis.com` 落到默认组。mihomo 回放阻止了发布。
+
+- [五个已核实的主机](add/Streaming.exact)由项目显式保留。mihomo 在同一个 domain provider 内使用不带 `+.` 的主机名，sing-box 使用 `domain`。Anywhere 只支持后缀或关键词，沿用这五个主机之前的后缀范围。不会把整个 googleapis.com 纳入流媒体。
+- [精确主机审计](https://github.com/marloweeeeeee/universal-rules/blob/live/exact-audit.txt) 按来源分类、状态、主机、实际分类、命中项排列。exact 为精确匹配，covered 为已有后缀覆盖，arrs-only 为只有 Anywhere 的后缀兼容规则覆盖，other 为其他分类命中，review 为未命中。按来源分类和主机去重，含带区域、广告等标签的原始候选，未命中不等同于漏收。AI、Meta 未覆盖的主机继续交给 Guard 候选审核。
+- 源数据保留 `.suffix` 和 `.exact` 的区别，分类总数包含两者。仅当首次引入某类 exact 且所有主机均从上版同类后缀退出时，允许这次等主机迁移。原后缀的变化量、每种格式的回读、正反例与真实内核回放仍必须通过。五个专用服务分类原有后缀转成 full 并失去覆盖时，未登记删除的主机将阻止发布。
+- `preflight/**` 与 main 走同一份构建脚本。预检分支不发布、不写 Guard，与正式发布独立排队。定时任务继续直接在 main 运行，重新验证当次上游输入。
+
 ## v1.5.0 · 三端共用数据
 
 - 每天同一个任务只同步一次上游。singbox.py 读取已校验的 text 和 counts.json，生成九份 [sing-box 规则集](https://sing-box.sagernet.org/configuration/rule-set/source-format/)，每份提供 JSON 与 SRS。只要一种格式验证失败，三端都保留上一版。

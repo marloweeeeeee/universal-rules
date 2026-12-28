@@ -1,6 +1,8 @@
-# Universal Rules · v1.5.0
+# Universal Rules · v1.5.1
 
 Anywhere、mihomo 和 sing-box 共用的分流数据。节点只在客户端选择。每天北京时间 09:17 构建，全部检查通过才将同一提交原子推送至 dist 与 live。订阅使用 live，dist 用于对照审计。
+
+**v1.5.1**　YouTube 的五个服务主机在 mihomo 和 sing-box 中精确匹配，Anywhere 仍按原后缀匹配。地址、策略组不变，已订阅 Streaming 的客户端正常刷新即可。[查看精确主机审计](https://github.com/marloweeeeeee/universal-rules/blob/live/exact-audit.txt) · [变更说明](DESIGN.md#v151)
 
 **Anywhere**　国内域名已合并，已使用 ChinaDomain-Full 的用户刷新即可。AI 和 Meta 选同一住宅出口，内置 ChatGPT、Claude 若已指定出口也要与它们一致。AI 的语音 IP 匹配所有端口。新订阅首选 GitHub Raw。切换时避免启用两份同名订阅。[当前条数](https://github.com/marloweeeeeee/universal-rules/blob/live/counts.json) 中 AI 的域名数与 IPv4 网段数相加即为手机条数。
 
@@ -94,7 +96,7 @@ Actions 每天对照已登记的 Guard 和实际发布的 live。AI 与 Meta 域
 
 ## 维护
 
-常规增补只编辑 add 或 remove。AI 的 IP 专用于官方语音清单，禁止手工拓宽。文件名为 分类.类型，例如 add/Meta.suffix 和 remove/AI.suffix。每行一条，可用 # 注释。类型支持 suffix、ipv4、ipv6、keyword。关键词会匹配任意子串，默认不用。墓碑按同类同值删除，父域或更宽 CIDR 仍覆盖时构建失败。不要提交私人域名、账号、节点、日志或 token。
+常规增补只编辑 add 或 remove。AI 的 IP 专用于官方语音清单，禁止手工拓宽。文件名为 分类.类型，例如 add/Meta.suffix 和 remove/AI.suffix。每行一条，可用 # 注释。类型支持 suffix、ipv4、ipv6、keyword。Streaming、Gaming、Telegram 另支持 exact，仅用于已核实业务归属、也可安全兼容 Anywhere 后缀匹配的主机。关键词会匹配任意子串，默认不用。墓碑按同类同值删除，父域或更宽 CIDR 仍覆盖时构建失败。不要提交私人域名、账号、节点、日志或 token。
 
 Linux x86_64，Python 3.12+、curl、gzip、tar、sha256sum。运行以下命令。
 
@@ -112,6 +114,8 @@ python3 replay.py
 ```
 
 candidate/ 包含可读 text、anywhere、mihomo、sing-box、counts.json、audit.txt 和 lock.json。复现某次产物时检出当次发布说明中的源提交，把该 dist 快照的 telegram-source.txt 与 voice-source.json 分别复制到 .cache/official 与 .cache/voice，改用 python3 sync.py 路径/lock.json --locked。输入摘要不一致会停止。编译器固定版本与 SHA-256。
+
+**发布前验证**　改脚本或规则时先推送到 `preflight/主题名` 分支。查看该提交的 Daily rules，build 必须成功，publish、delivery、Guard 应跳过。检查差异和回放结果，确认后将已验证提交快进到 main。预检不会改订阅或 Guard。正式运行会重新拉取上游，仍需检查交付结果。
 
 每日与 main 推送触发。按分类和类型比较上次成功数量，变化超过 5% 告警，超过 15% 且多于一条阻断，缺类型也阻断。唯一的数量例外是通过双向重叠、地址增减与条目变动三项检查的国内 IPv6 重聚合。语音地址另按单个 IP 比较，损失超过 5% 时复取一次，仍异常就保留旧版。首次使用 baseline.json。检查关键域名、双栈、冲突、格式回读、内核加载和订阅故障。构建失败保留旧版。手机任一订阅的名称、图标或内容变化都会触发发布，只有生成时间变化时跳过。
 

@@ -621,6 +621,9 @@ def exact_audit(taken):
 
 
 def resolve():
+    # An upstream reverting full: to suffix must not broaden a reviewed pin.
+    for g in exact_groups:
+        rules[g, "suffix"].difference_update(rules[g, "exact"])
     taken = {}
     ancestors = set()
     non_ad = set()

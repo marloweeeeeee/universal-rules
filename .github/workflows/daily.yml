@@ -1,4 +1,5 @@
 name: Daily rules
+run-name: ${{ startsWith(github.ref, 'refs/heads/preflight/') && 'Preflight (no publication)' || 'Daily rules' }} · ${{ github.ref_name }} · ${{ github.event_name }}
 on:
   push:
     branches: [main, 'preflight/**']
@@ -19,20 +20,30 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - run: |
+      - name: Load published baseline
+        run: |
           if git show-ref --verify --quiet refs/remotes/origin/dist; then
             git worktree add --detach previous origin/dist
             test -s previous/counts.json
           fi
-          python3 -m unittest
+      - name: Unit tests
+        run: python3 -m unittest
+      - name: Verify compilers and fetch upstreams
+        run: |
           bash core.sh
           python3 sync.py
+      - name: Build and verify Anywhere and mihomo
+        run: |
           MIHOMO=.cache/mihomo python3 build.py
           MIHOMO=.cache/mihomo python3 verify.py
-          python3 singbox.py
+      - name: Compile and verify sing-box JSON and SRS
+        run: python3 singbox.py
+      - name: Check changes and exact hosts
+        run: |
           python3 changes.py
           awk '{print $1, $2}' candidate/exact-audit.txt | sort | uniq -c
-          MIHOMO=.cache/mihomo python3 replay.py
+      - name: Replay traffic in mihomo (MRS and YAML)
+        run: MIHOMO=.cache/mihomo python3 replay.py
       - uses: actions/upload-artifact@v4
         with:
           name: verified

@@ -31,6 +31,12 @@ class Exact(unittest.TestCase):
                                               ipv4=[], ipv6=[], keyword=[]))
         self.assertEqual(rules["rules"], [{"domain": [self.host]}, {"domain_suffix": ["youtube.com"]}])
 
+    def test_upstream_reverts_to_suffix(self):
+        build.rules["Streaming", "suffix"].add(self.host)
+        self.assertEqual(build.resolve()[self.host], "Streaming")
+        self.assertNotIn(self.host, build.rules["Streaming", "suffix"])
+        self.assertIn(self.host, build.rules["Streaming", "exact"])
+
     def test_conflicts_and_tombstones(self):
         for host in (self.host, "foo." + self.host):
             with patch.dict(build.rules, {("AI", "suffix"): {host}}):

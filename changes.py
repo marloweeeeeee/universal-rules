@@ -55,17 +55,22 @@ def main():
                 report.append(f"source {key} sha256 {record[2][:16]}")
     # A host retained upstream as full: must not silently fall out of a
     # service just because the DLC changed the matching syntax.
+    checked = {}
     for line in Path("candidate/exact-audit.txt").read_text().splitlines():
         group, status, host, _, _ = line.split()
         if group not in ("AI", "Meta", "Streaming", "Gaming", "Telegram"):
             continue
         if status in ("exact", "covered"):
             continue
-        old_file = prior / (group + ".suffix")
-        if old_file.exists() and host in old_file.read_text().splitlines():
+        if group not in checked:
+            old_file = prior / (group + ".suffix")
+            keep = set(old_file.read_text().splitlines()) if old_file.exists() else set()
             tombstone = Path("remove") / old_file.name
-            if not tombstone.exists() or host not in {clean(x) for x in tombstone.read_text().splitlines()}:
-                issues.append(f"{group}: former suffix is now full: {host}, needs review")
+            if tombstone.exists():
+                keep -= {clean(x) for x in tombstone.read_text().splitlines()}
+            checked[group] = keep
+        if host in checked[group]:
+            issues.append(f"{group}: former suffix is now full: {host}, needs review")
     for name in sorted({p.name for folder in (prior,current) for p in folder.iterdir()}):
         old,new = [set((folder/name).read_text().splitlines()) if (folder/name).exists() else set()
                    for folder in (prior,current)]
