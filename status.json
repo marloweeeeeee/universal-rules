@@ -7,7 +7,8 @@
     "hosts": {
       "added": [
         "cloudaicompanion.googleapis.com",
-        "cloudcode-pa.googleapis.com"
+        "cloudcode-pa.googleapis.com",
+        "stitch.google.com"
       ],
       "retired": []
     },
@@ -25,23 +26,37 @@
     }
   },
   "domain_notice": {
-    "date": "2026-12-26",
-    "id": "e05aa5053af4d669ea63c2ad231da341f5573d38"
+    "date": "2026-12-28",
+    "id": "590237938affa853c0aabb5d7c6ed08d69ec2b12"
   },
   "health": {
-    "checked_at": "2026-12-28T16:08:56+08:00",
-    "failed_since": "2026-12-28T16:08:56+08:00",
+    "checked_at": "2026-12-28T16:20:06+08:00",
     "jobs": {
-      "build": "failure",
-      "delivery": "skipped",
-      "publish": "skipped"
+      "build": "success",
+      "delivery": "success",
+      "publish": "success"
     },
-    "mirror_since": {},
+    "mirror_since": {
+      "Fastly/anywhere/AI.arrs": "2026-12-28T16:20:06+08:00",
+      "Fastly/anywhere/Streaming.arrs": "2026-12-28T16:20:06+08:00",
+      "Fastly/mihomo/AI-domain.mrs": "2026-12-28T16:20:06+08:00",
+      "Fastly/mihomo/AI-domain.yaml": "2026-12-28T16:20:06+08:00",
+      "Fastly/mihomo/Streaming-domain.mrs": "2026-12-28T16:20:06+08:00",
+      "Fastly/mihomo/Streaming-domain.yaml": "2026-12-28T16:20:06+08:00",
+      "Fastly/remote-mrs.yaml": "2026-12-28T16:20:06+08:00",
+      "Fastly/remote-yaml.yaml": "2026-12-28T16:20:06+08:00",
+      "Fastly/sing-box/AI.json": "2026-12-28T16:20:06+08:00",
+      "Fastly/sing-box/AI.srs": "2026-12-28T16:20:06+08:00",
+      "Fastly/sing-box/Streaming.json": "2026-12-28T16:20:06+08:00",
+      "Fastly/sing-box/Streaming.srs": "2026-12-28T16:20:06+08:00"
+    },
     "persistent": [],
-    "run": "52253771738"
+    "run": "52255150543"
   },
-  "live": "49bc111f44f868f403f9c6b504e1d82ac6b16c17",
+  "live": "590237938affa853c0aabb5d7c6ed08d69ec2b12",
   "next_review": "2027-03-26",
-  "pending": {},
+  "pending": {
+    "stitch.googleapis.com": "2026-12-28"
+  },
   "period": 0
 }
