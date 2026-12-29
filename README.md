@@ -2,13 +2,13 @@
 
 住宅域名有变化，建议优先复核。
 
-登记基准 [b60dd94](https://github.com/marloweeeeeee/universal-rules/blob/b60dd94b7fbd705c320985cf61563f798c0afc5c/remote-mrs.yaml) · 当前发布 [5902379](https://github.com/marloweeeeeee/universal-rules/blob/590237938affa853c0aabb5d7c6ed08d69ec2b12/remote-mrs.yaml)
+登记基准 [b60dd94](https://github.com/marloweeeeeee/universal-rules/blob/b60dd94b7fbd705c320985cf61563f798c0afc5c/remote-mrs.yaml) · 当前发布 [2ff27f8](https://github.com/marloweeeeeee/universal-rules/blob/2ff27f8c845b9502bc661aef57d790d2221361fa/remote-mrs.yaml)
 
 下次 IP 复核 2027-03-26（北京时间）。没有差异时不提醒。
 
 | 保护范围 | 新增 | 退役 |
 | --- | ---: | ---: |
-| AI 与 Meta 域名 | 3 | 0 |
+| AI 与 Meta 域名 | 4 | 0 |
 | 语音 IPv4 · UDP 3478 | 0 | 0 |
 | Meta IPv4 | 0 | 0 |
 | Meta IPv6 | 0 | 0 |
@@ -20,6 +20,7 @@
 ```
 cloudaicompanion.googleapis.com
 cloudcode-pa.googleapis.com
+google.ai
 stitch.google.com
 ```
 
@@ -27,10 +28,10 @@ stitch.google.com
 
 ## 发布检查
 
-2026-12-28T16:20:06+08:00
-[Actions](https://github.com/marloweeeeeee/universal-rules/actions/runs/52255150543)
+2026-12-29T16:23:16+08:00
+[Actions](https://github.com/marloweeeeeee/universal-rules/actions/runs/52480770214)
 build success · publish success · delivery success
-镜像待同步 12 项，其中持续至少 20 小时 0 项。
+镜像待同步 0 项，其中持续至少 20 小时 0 项。
 
 ## 最近七天新增待核对域名
 

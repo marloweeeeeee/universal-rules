@@ -8,6 +8,7 @@
       "added": [
         "cloudaicompanion.googleapis.com",
         "cloudcode-pa.googleapis.com",
+        "google.ai",
         "stitch.google.com"
       ],
       "retired": []
@@ -26,34 +27,21 @@
     }
   },
   "domain_notice": {
-    "date": "2026-12-28",
-    "id": "590237938affa853c0aabb5d7c6ed08d69ec2b12"
+    "date": "2026-12-29",
+    "id": "2ff27f8c845b9502bc661aef57d790d2221361fa"
   },
   "health": {
-    "checked_at": "2026-12-28T16:20:06+08:00",
+    "checked_at": "2026-12-29T16:23:16+08:00",
     "jobs": {
       "build": "success",
       "delivery": "success",
       "publish": "success"
     },
-    "mirror_since": {
-      "Fastly/anywhere/AI.arrs": "2026-12-28T16:20:06+08:00",
-      "Fastly/anywhere/Streaming.arrs": "2026-12-28T16:20:06+08:00",
-      "Fastly/mihomo/AI-domain.mrs": "2026-12-28T16:20:06+08:00",
-      "Fastly/mihomo/AI-domain.yaml": "2026-12-28T16:20:06+08:00",
-      "Fastly/mihomo/Streaming-domain.mrs": "2026-12-28T16:20:06+08:00",
-      "Fastly/mihomo/Streaming-domain.yaml": "2026-12-28T16:20:06+08:00",
-      "Fastly/remote-mrs.yaml": "2026-12-28T16:20:06+08:00",
-      "Fastly/remote-yaml.yaml": "2026-12-28T16:20:06+08:00",
-      "Fastly/sing-box/AI.json": "2026-12-28T16:20:06+08:00",
-      "Fastly/sing-box/AI.srs": "2026-12-28T16:20:06+08:00",
-      "Fastly/sing-box/Streaming.json": "2026-12-28T16:20:06+08:00",
-      "Fastly/sing-box/Streaming.srs": "2026-12-28T16:20:06+08:00"
-    },
+    "mirror_since": {},
     "persistent": [],
-    "run": "52255150543"
+    "run": "52480770214"
   },
-  "live": "590237938affa853c0aabb5d7c6ed08d69ec2b12",
+  "live": "2ff27f8c845b9502bc661aef57d790d2221361fa",
   "next_review": "2027-03-26",
   "pending": {
     "stitch.googleapis.com": "2026-12-28"
