@@ -243,6 +243,7 @@ Reject review metrika.kontur.ru - -
 Reject review new-adv.ozon.ru - -
 Reject review o207216.ingest.sentry.io - -
 Reject review o207216.ingest.us.sentry.io - -
+Reject review o30969.ingest.us.sentry.io - -
 Reject review o33249.ingest.sentry.io - -
 Reject review o33249.ingest.us.sentry.io - -
 Reject review o4504926511693824.ingest.sentry.io - -

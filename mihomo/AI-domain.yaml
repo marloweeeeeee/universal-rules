@@ -55,6 +55,7 @@ payload:
   - "+.gemma.ai"
   - "+.generativeai.google"
   - "+.generativelanguage.googleapis.com"
+  - "+.google.ai"
   - "+.grok.com"
   - "+.grok.x.com"
   - "+.grokbot.com"
