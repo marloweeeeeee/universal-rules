@@ -2,7 +2,7 @@
 
 住宅域名有变化，建议优先复核。
 
-登记基准 [b60dd94](https://github.com/marloweeeeeee/universal-rules/blob/b60dd94b7fbd705c320985cf61563f798c0afc5c/remote-mrs.yaml) · 当前发布 [2ff27f8](https://github.com/marloweeeeeee/universal-rules/blob/2ff27f8c845b9502bc661aef57d790d2221361fa/remote-mrs.yaml)
+登记基准 [b60dd94](https://github.com/marloweeeeeee/universal-rules/blob/b60dd94b7fbd705c320985cf61563f798c0afc5c/remote-mrs.yaml) · 当前发布 [83f47b5](https://github.com/marloweeeeeee/universal-rules/blob/83f47b50e343526c10d29edd1696f0622a6c6c8a/remote-mrs.yaml)
 
 下次 IP 复核 2027-03-26（北京时间）。没有差异时不提醒。
 
@@ -28,8 +28,8 @@ stitch.google.com
 
 ## 发布检查
 
-2026-12-29T16:23:16+08:00
-[Actions](https://github.com/marloweeeeeee/universal-rules/actions/runs/52480770214)
+2026-12-30T15:56:40+08:00
+[Actions](https://github.com/marloweeeeeee/universal-rules/actions/runs/52707003539)
 build success · publish success · delivery success
 镜像待同步 0 项，其中持续至少 20 小时 0 项。
 
