@@ -151,6 +151,7 @@ Reject review adblogger.vk.com - -
 Reject review adblogger.vk.ru - -
 Reject other adeventtracker.spotify.com Streaming spotify.com
 Reject review adfstat.yandex.ru - -
+Reject covered ads-api.twitter.com Reject ads-api.twitter.com
 Reject review ads-gate.wildberries.ru - -
 Reject covered ads-img.mozilla.org Reject ads-img.mozilla.org
 Reject review ads-integration.rustore.ru - -

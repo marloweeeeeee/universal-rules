@@ -328,7 +328,6 @@ drop Reject adxserver.ad.cmvideo.cn Reject ad.cmvideo.cn
 drop Reject an.facebook.com Meta facebook.com
 drop Reject analytics.facebook.com Meta facebook.com
 drop Reject android.bugly.qq.com Reject bugly.qq.com
-drop Reject banner.appsflyersdk.com Reject appsflyersdk.com
 drop Reject c.gdt.qq.com Reject gdt.qq.com
 drop Reject c2.gdt.qq.com Reject gdt.qq.com
 drop Reject c3.gdt.qq.com Reject gdt.qq.com
@@ -354,7 +353,6 @@ drop Reject mi.gdt.qq.com Reject gdt.qq.com
 drop Reject ms.applovin.com Reject applovin.com
 drop Reject ms4.applovin.com Reject applovin.com
 drop Reject new-aaid.umeng.com.gds.alibabadns.com Reject umeng.com.gds.alibabadns.com
-drop Reject onelinksmartscript.appsflyersdk.com Reject appsflyersdk.com
 drop Reject pixel.facebook.com Meta facebook.com
 drop Reject pixon.ads-pixiv.net Reject ads-pixiv.net
 drop Reject prod-mediate-events.applovin.com Reject applovin.com
@@ -374,8 +372,6 @@ drop Reject v3.gdt.qq.com Reject gdt.qq.com
 drop Reject v3mi.gdt.qq.com Reject gdt.qq.com
 drop Reject volc.bj.ad.track.66mobi.com Reject bj.ad.track.66mobi.com
 drop Reject vr.gdt.qq.com Reject gdt.qq.com
-drop Reject wa.appsflyersdk.com Reject appsflyersdk.com
-drop Reject websdk.appsflyersdk.com Reject appsflyersdk.com
 drop Reject win.gdt.qq.com Reject gdt.qq.com
 drop Reject xc.gdt.qq.com Reject gdt.qq.com
 effective reject adstrategy.biz.weibo.com via biz.weibo.com
@@ -734,6 +730,7 @@ exception Reject before ChinaDomain lazada.com
 exception Reject before ChinaDomain ldmnq.com
 exception Reject before ChinaDomain ldplayer.net
 exception Reject before ChinaDomain ldycdn.com
+exception Reject before ChinaDomain leadmoad.com
 exception Reject before ChinaDomain leiniao.com
 exception Reject before ChinaDomain leju.com
 exception Reject before ChinaDomain lelongpp.com
@@ -1128,6 +1125,7 @@ extra candidate adpai.thepaper.cn anti,lite,light
 extra candidate adproxy.autohome.com.cn anti,lite,light
 extra candidate adrs.sdo.com anti,lite
 extra candidate ads-api.vivo.com lite,light
+extra candidate ads-bid.leadmoad.com lite,light
 extra candidate ads-dra.platform.hihonorcloud.com lite,light
 extra candidate ads-dre.platform.hihonorcloud.com lite,light
 extra candidate ads-drru.platform.hihonorcloud.com lite,light
@@ -1181,6 +1179,7 @@ extra candidate adwbs.ximalaya.com anti,lite,light
 extra candidate adx-dra.op.hicloud.com lite,light
 extra candidate adx-dre.op.hicloud.com lite,light
 extra candidate adx-drru.op.hicloud.com lite,light
+extra candidate adx-strategy-api.linksprox.com lite,light
 extra candidate adx.apicgate.com lite,light
 extra candidate adx.op.cp18.ott.cibntv.net lite,light
 extra candidate aem.dentsuchina.cn awa,anti,lite,light
@@ -1548,6 +1547,7 @@ extra candidate lftxali.fancyapi.com awa,anti
 extra candidate line1-log.biligame.net anti,lite,light
 extra candidate linktrace.diningcity.cn anti,lite
 extra candidate live-ifs.tanx.com lite,light
+extra candidate live-player-log.zijieapi.com lite,light
 extra candidate livemonitor.huan.tv awa,anti,lite
 extra candidate lm1.tuliu.com anti,lite
 extra candidate lm1.wkpcw.cn anti,lite
@@ -1736,8 +1736,8 @@ extra candidate rd.autohome.com.cn anti,lite,light
 extra candidate rdbd.xsread.com anti,lite
 extra candidate rdx.autohome.com.cn anti,lite
 extra candidate reactor.xingye.work anti,lite,light
-extra candidate report.dxunion.cn awa,anti,light
-extra candidate report.shunchangzhixing.com awa,anti
+extra candidate report.dxunion.cn awa,anti,lite,light
+extra candidate report.shunchangzhixing.com awa,anti,lite
 extra candidate reportsk.web.sdo.com anti,lite
 extra candidate revive.outin.cn anti,lite,light
 extra candidate rlog.popin.cc awa,anti
@@ -3981,7 +3981,6 @@ hold base spcode.baidu.com
 hold base sr-client-cfg.amplitude.com
 hold base sr-client-cfg.eu.amplitude.com
 hold base stat.youku.com
-hold base static.hotjar.com
 hold base static.javhd.com
 hold base static.sensorsdata.cn
 hold base tencentads.com
@@ -4266,7 +4265,6 @@ hold expansion ahov1.top
 hold expansion ahui123.cn
 hold expansion ahzxy.com
 hold expansion ai-kit.cn
-hold expansion ai-youdao.com.cn
 hold expansion aihaoduo.cn
 hold expansion ailvgo.com
 hold expansion aiwanma99.com
@@ -4282,6 +4280,7 @@ hold expansion allstarmediagroup.com
 hold expansion alltbcsp2p.baidu.com
 hold expansion allyes.cn
 hold expansion amap-aos-info-nogw.amap.com
+hold expansion amdc-sibling-tb.alipay.com.cn
 hold expansion amdc-sibling.alipay.com.cn
 hold expansion amdc-tb.alipay.com.cn
 hold expansion amdc-thirdparty.alipay.com
@@ -4425,6 +4424,7 @@ hold expansion bd-p2p.pull.yximgs.com
 hold expansion beelife.top
 hold expansion beizi.biz
 hold expansion benyuanbaina.com
+hold expansion bestads.com
 hold expansion bestnameshop.cn
 hold expansion betterzipcn.com
 hold expansion beyondcompare.cc
@@ -4594,6 +4594,7 @@ hold expansion dgboiler.cn
 hold expansion dh5t3pyb6r.com
 hold expansion dhcjty.com
 hold expansion dhgdp.cn
+hold expansion dhsz.cn
 hold expansion diannaodian.com
 hold expansion dianru.com
 hold expansion digibizhub.com
@@ -4877,6 +4878,7 @@ hold expansion img2.360buyimg.com
 hold expansion imgpop.online
 hold expansion imindmap.cc
 hold expansion imop.com
+hold expansion impression.update.netease.com
 hold expansion in-cfg-stsdk.vivoglobal.com
 hold expansion in-miuilog.sms.intl.xiaomi.com
 hold expansion in-os-config-appstore.vivoglobal.com
@@ -5566,6 +5568,7 @@ hold expansion vungle.com
 hold expansion vwe5pjt0jq.com
 hold expansion vx2tbw9xin.com
 hold expansion w8.com.cn
+hold expansion wangbiaowangzhan.cn
 hold expansion watson.microsoft.com
 hold expansion watson.telemetry.microsoft.com
 hold expansion wdp5rczwlp.com
@@ -5701,6 +5704,7 @@ hold expansion zoosnet.net
 hold expansion zoossoft.net
 hold expansion zqmhl8lgj.com
 hold expansion zsjxwj.com
+hold expansion zsmobi.com
 hold expansion zu9srbxg0t.com
 hold expansion zuitie.cn
 hold expansion zwlpdo.cn
@@ -5815,6 +5819,7 @@ hold mixed adm-smc-cn.heytapmobi.com
 hold mixed adm.10jqka.com.cn
 hold mixed adm.baidu.com
 hold mixed adm.funshion.com
+hold mixed adsbid.leadmoad.com
 hold mixed adscfg.donlgx.net
 hold mixed adscfg.togothermany.cn
 hold mixed adshare.toutiao.com
@@ -5849,6 +5854,7 @@ hold mixed alimelog.taobao.com
 hold mixed alliance-adreq-asia.vivoglobal.com
 hold mixed als.baidu.com
 hold mixed amdc.lazada.com
+hold mixed ams-howl.api.intl.miui.com
 hold mixed analy.qq.com
 hold mixed analytic.kenhub.cn
 hold mixed analyze.webruix.cn
@@ -5865,7 +5871,6 @@ hold mixed api-cn.cdo.heytapmobi.com
 hold mixed api-data-collection.insta360.cn
 hold mixed api-dynhost.hismarttv.com
 hold mixed api-event.falconnet.app
-hold mixed api-flow.flyme.cn
 hold mixed api-fp-retry-na.fengkongcloud.com
 hold mixed api-fp-retry-sa.fengkongcloud.com
 hold mixed api-gd.hiaiabc.com
@@ -6217,6 +6222,7 @@ hold mixed dorangesource.alicdn.com
 hold mixed dove.xueqiu.com
 hold mixed downali.game.uc.cn
 hold mixed downmobile.kugou.com
+hold mixed dp-collect-silver.leyuansu.com
 hold mixed dp-collect.elementagames.com
 hold mixed dp.im.weibo.cn
 hold mixed dp3.qq.com
@@ -7001,6 +7007,7 @@ hold mixed posthog.casinoplus.top.eo.dnse3.com
 hold mixed posthog.ikuai8.com
 hold mixed posthog.levacp.com
 hold mixed pp2.pptv.com
+hold mixed pr.map.qq.com
 hold mixed pr.nss.netease.com
 hold mixed prd-collect-llm.xverse.cn
 hold mixed preload-click.uve.weibo.com
@@ -7062,6 +7069,7 @@ hold mixed report-edge.agora.io
 hold mixed report-europe.agora.io
 hold mixed report-europe2.agora.io
 hold mixed report-north-america.agora.io
+hold mixed report-online.sh.wxgateway.com
 hold mixed report-oversea.agora.io
 hold mixed report-oversea2.agora.io
 hold mixed report-us.agora.io
@@ -7150,6 +7158,7 @@ hold mixed sax.sina.cn
 hold mixed sax.sina.com.cn
 hold mixed sc.shayugg.com
 hold mixed sc.sonystyle.com.cn
+hold mixed scalpel-perf.zijieapi.com
 hold mixed scdata.51job.com
 hold mixed scdown.qq.com
 hold mixed schedule-media.immomo.com
@@ -7191,6 +7200,7 @@ hold mixed sfp.safe.baidu.com
 hold mixed sg-public-data-api.hoyoverse.com
 hold mixed sg.tdatamaster.com
 hold mixed sgm-w.jd.com
+hold mixed sgp-howl.api.intl.miui.com
 hold mixed sgtm.darryring.com
 hold mixed sgtm.dhgate.com
 hold mixed sgtm.dhgate.com.cdngtm.com
@@ -9613,6 +9623,7 @@ hold risk static.chartbeat.com
 hold risk static.doubleclick.net
 hold risk static.fancyapi.com
 hold risk static.fengkongcloud.com
+hold risk static.filecr.com
 hold risk static.flv.uuzuonline.com
 hold risk static.g.iqiyi.com
 hold risk static.gaomaer.cn
@@ -9825,6 +9836,8 @@ mobile candidate ads-i10.xhscdn.com lite,light
 mobile candidate ads-i8.xhscdn.com lite,light
 mobile candidate ads-splash-i1.xhscdn.com lite,light
 mobile candidate ads-splash-i2.xhscdn.com lite,light
+mobile candidate ads-splash-v1.xhscdn.com lite,light
+mobile candidate ads-splash-v2.xhscdn.com lite,light
 mobile candidate ads-v1.xhscdn.com lite,light
 mobile candidate adsebs.ximalaya.com anti,awa
 mobile candidate adservice.kugou.com lite,light
@@ -9840,8 +9853,6 @@ mobile candidate rtb.voiceads.cn anti,awa
 mobile candidate splash-online-decision.xiaohongshu.com lite,light
 mobile candidate splashimgbssdl.yun.kugou.com anti,lite
 mobile candidate xadsmartget.adgain.cn anti,awa,lite,light
-mobile hold ads-splash-v1.xhscdn.com light
-mobile hold ads-splash-v2.xhscdn.com light
 review AI aicode.clients.google.com
 review AI aicode.clients6.google.com
 review AI aicode.googleapis.com

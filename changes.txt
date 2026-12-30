@@ -1,114 +1,40 @@
-source anti sha256 56c67e73f468974a
-source awa sha256 1dcdc6138bf7705f
-source china6 sha256 14f9bbdf80f4ea6d
-source dlc sha256 db044e4bb4862e30
-source light sha256 cd310f99a9bfa081
-source lite sha256 ee41ab66047a0fa6
+source china sha256 daa6cd7788b509b8
+source china6 sha256 e08d4c959086b895
+source dlc sha256 08e762fe361d5013
+source light sha256 e666f431e2d50980
+source lite sha256 0574bd4fa27dcd71
 AI.ipv4  853 -> 853  +0 -0
-AI.suffix  92 -> 93  +1 -0
-ChinaDomain.suffix  109886 -> 109909  +24 -1
-ChinaIP.ipv4  4109 -> 4109  +0 -0
-ChinaIP.ipv6  1321 -> 1289  +4 -36
+AI.suffix  93 -> 93  +0 -0
+ChinaDomain.suffix  109909 -> 109909  +0 -0
+ChinaIP.ipv4  4109 -> 4106  +1 -4
+ChinaIP.ipv6  1289 -> 1290  +1 -0
 Gaming.suffix  83 -> 83  +0 -0
 Meta.ipv4  80 -> 80  +0 -0
 Meta.ipv6  45 -> 45  +0 -0
 Meta.suffix  46 -> 46  +0 -0
 Protect.suffix  3 -> 3  +0 -0
-Reject.suffix  3004 -> 3013  +17 -8
+Reject.suffix  3013 -> 3024  +12 -1
 Streaming.exact  5 -> 5  +0 -0
 Streaming.suffix  238 -> 238  +0 -0
 Telegram.ipv4  7 -> 7  +0 -0
 Telegram.ipv6  4 -> 4  +0 -0
-Telegram.suffix  19 -> 20  +1 -0
-+ AI.suffix google.ai
-+ ChinaDomain.suffix aipage.cn
-+ ChinaDomain.suffix allsaints.group
-+ ChinaDomain.suffix allsaints.site
-+ ChinaDomain.suffix allsaints.tv
-+ ChinaDomain.suffix allsaintsapp.cn
-+ ChinaDomain.suffix allsaintsm.com
-+ ChinaDomain.suffix asofme.cn
-+ ChinaDomain.suffix asofme.com
-+ ChinaDomain.suffix asofone.cn
-+ ChinaDomain.suffix asofone.com
-+ ChinaDomain.suffix asofone.xyz
-+ ChinaDomain.suffix baiduyijian.com
-+ ChinaDomain.suffix cddyjy.com
-+ ChinaDomain.suffix cgsan.com
-+ ChinaDomain.suffix cn-beijing.maas.aliyuncs.com
-+ ChinaDomain.suffix cysuo.com
-+ ChinaDomain.suffix dashscope.aliyuncs.com
-+ ChinaDomain.suffix doubao.link
-+ ChinaDomain.suffix kdgalaxy.com
-+ ChinaDomain.suffix minimax.cn
-+ ChinaDomain.suffix modelscope.cn
-+ ChinaDomain.suffix qianwenaiapi.com
-+ ChinaDomain.suffix siliconflow.cn
-+ ChinaDomain.suffix tencentcloudmaas.com
-- ChinaDomain.suffix starrails.com
-+ ChinaIP.ipv6 240a:a100::/24
-+ ChinaIP.ipv6 240a:a200::/23
-+ ChinaIP.ipv6 240a:a400::/22
-+ ChinaIP.ipv6 240a:aa00::/23
-- ChinaIP.ipv6 240a:a100::/25
-- ChinaIP.ipv6 240a:a180::/26
-- ChinaIP.ipv6 240a:a1c0::/28
-- ChinaIP.ipv6 240a:a1d0::/29
-- ChinaIP.ipv6 240a:a1d8::/31
-- ChinaIP.ipv6 240a:a1db::/32
-- ChinaIP.ipv6 240a:a1dc::/30
-- ChinaIP.ipv6 240a:a1e0::/27
-- ChinaIP.ipv6 240a:a200::/25
-- ChinaIP.ipv6 240a:a280::/26
-- ChinaIP.ipv6 240a:a2c0::/28
-- ChinaIP.ipv6 240a:a2d0::/29
-- ChinaIP.ipv6 240a:a2d8::/31
-- ChinaIP.ipv6 240a:a2db::/32
-- ChinaIP.ipv6 240a:a2dc::/30
-- ChinaIP.ipv6 240a:a2e0::/27
-- ChinaIP.ipv6 240a:a300::/24
-- ChinaIP.ipv6 240a:a400::/24
-- ChinaIP.ipv6 240a:a500::/25
-- ChinaIP.ipv6 240a:a580::/26
-- ChinaIP.ipv6 240a:a5c0::/27
-- ChinaIP.ipv6 240a:a5e0::/28
-- ChinaIP.ipv6 240a:a5f0::/29
-- ChinaIP.ipv6 240a:a5f8::/31
-- ChinaIP.ipv6 240a:a5fb::/32
-- ChinaIP.ipv6 240a:a5fc::/30
-- ChinaIP.ipv6 240a:a600::/23
-- ChinaIP.ipv6 240a:aa00::/26
-- ChinaIP.ipv6 240a:aa40::/27
-- ChinaIP.ipv6 240a:aa60::/30
-- ChinaIP.ipv6 240a:aa64::/32
-- ChinaIP.ipv6 240a:aa66::/31
-- ChinaIP.ipv6 240a:aa68::/29
-- ChinaIP.ipv6 240a:aa70::/28
-- ChinaIP.ipv6 240a:aa80::/25
-- ChinaIP.ipv6 240a:ab00::/24
-+ Reject.suffix ads.yandex
-+ Reject.suffix analytics.us.tiktok.com
-+ Reject.suffix bdlog.tanx.com
-+ Reject.suffix hnjgdl.geps.glodon.com
-+ Reject.suffix report.shunchangzhixing.com
-+ Reject.suffix sdkg.fancyapi.com
-+ Reject.suffix seeds-sina.xycdn.com
-+ Reject.suffix sf6-fe-tos.pglstatp-toutiao.com
-+ Reject.suffix smetrics.dish.com
-+ Reject.suffix smetrics.helvetia.com
-+ Reject.suffix smetrics.marriottvacationclub.com
-+ Reject.suffix ssp.iytcdn.com
-+ Reject.suffix sugar.zhihu.com
-+ Reject.suffix tm.sigmob.cn
-+ Reject.suffix toblog.volceapplog.com
-+ Reject.suffix ulog-sdk.ksapisrv.com
-+ Reject.suffix uqcdn-ad.com
-- Reject.suffix ads-splash-v1.xhscdn.com
-- Reject.suffix ads-splash-v2.xhscdn.com
-- Reject.suffix ads.bestads.com
-- Reject.suffix analytics.foresee.com
-- Reject.suffix analytics.newscred.com
-- Reject.suffix smetrics.ok.dk
-- Reject.suffix smetrics.ralphlauren.eu
-- Reject.suffix ssp.1nmob.com
-+ Telegram.suffix stel.com
+Telegram.suffix  20 -> 20  +0 -0
++ ChinaIP.ipv4 211.91.0.0/17
+- ChinaIP.ipv4 211.91.0.0/18
+- ChinaIP.ipv4 211.91.120.0/21
+- ChinaIP.ipv4 211.91.64.0/19
+- ChinaIP.ipv4 211.91.96.0/20
++ ChinaIP.ipv6 2408:8a01:a0ff::/48
++ Reject.suffix ads-api.tiktok.com
++ Reject.suffix ads-bid.leadmoad.com
++ Reject.suffix ads-sg.tiktok.com
++ Reject.suffix ads-splash-v1.xhscdn.com
++ Reject.suffix ads-splash-v2.xhscdn.com
++ Reject.suffix ads.tiktok.com
++ Reject.suffix adx-strategy-api.linksprox.com
++ Reject.suffix banner.appsflyersdk.com
++ Reject.suffix live-player-log.zijieapi.com
++ Reject.suffix onelinksmartscript.appsflyersdk.com
++ Reject.suffix wa.appsflyersdk.com
++ Reject.suffix websdk.appsflyersdk.com
+- Reject.suffix appsflyersdk.com
