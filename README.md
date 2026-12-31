@@ -28,9 +28,9 @@ stitch.google.com
 
 ## 发布检查
 
-2026-12-30T15:56:40+08:00
-[Actions](https://github.com/marloweeeeeee/universal-rules/actions/runs/52707003539)
-build success · publish success · delivery success
+2026-12-31T15:58:34+08:00
+[Actions](https://github.com/marloweeeeeee/universal-rules/actions/runs/52927380894)
+build failure · publish skipped · delivery skipped
 镜像待同步 0 项，其中持续至少 20 小时 0 项。
 
 ## 最近七天新增待核对域名
