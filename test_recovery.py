@@ -10,6 +10,8 @@ import sync
 
 class Recovery(unittest.TestCase):
     def setUp(self):
+        # Simulated outages must not emit real Actions annotations.
+        self.enterContext(patch("sync.print", create=True))
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         for name in ("previous", "cache", "backup"):
             self.enterContext(patch.object(sync, name, root / name))
