@@ -18,7 +18,9 @@
       "retired": []
     },
     "meta6": {
-      "added": [],
+      "added": [
+        "2a03:2887:ff04::/48"
+      ],
       "retired": []
     },
     "voice4": {
@@ -31,18 +33,17 @@
     "id": "2ff27f8c845b9502bc661aef57d790d2221361fa"
   },
   "health": {
-    "checked_at": "2026-12-31T15:58:34+08:00",
-    "failed_since": "2026-12-31T15:58:34+08:00",
+    "checked_at": "2027-01-01T14:16:38+08:00",
     "jobs": {
-      "build": "failure",
-      "delivery": "skipped",
-      "publish": "skipped"
+      "build": "success",
+      "delivery": "success",
+      "publish": "success"
     },
     "mirror_since": {},
     "persistent": [],
-    "run": "52927380894"
+    "run": "53099286561"
   },
-  "live": "83f47b50e343526c10d29edd1696f0622a6c6c8a",
+  "live": "f7117a4cd72cdadecdbc822dea420af0b7238552",
   "next_review": "2027-03-26",
   "pending": {
     "stitch.googleapis.com": "2026-12-28"
