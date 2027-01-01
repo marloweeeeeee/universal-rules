@@ -1465,7 +1465,6 @@ extra candidate smetrics.costco.com anti,light
 extra candidate smetrics.cox.com anti,light
 extra candidate smetrics.crocs.com anti,light
 extra candidate smetrics.croma.com anti,light
-extra candidate smetrics.csmonitor.com anti,light
 extra candidate smetrics.css.ch anti,light
 extra candidate smetrics.ctshirts.com anti,light
 extra candidate smetrics.cultura.com anti,light
@@ -1504,7 +1503,6 @@ extra candidate smetrics.famousfootwear.com anti,light
 extra candidate smetrics.farnell.com anti,light
 extra candidate smetrics.faz.net anti,light
 extra candidate smetrics.fcacert.com anti,light
-extra candidate smetrics.fcbarcelona.com anti,light
 extra candidate smetrics.fedex.com anti,light
 extra candidate smetrics.fetnet.net anti,light
 extra candidate smetrics.fifa.com anti,light
@@ -1604,7 +1602,6 @@ extra candidate smetrics.nab.com.au anti,light
 extra candidate smetrics.napaonline.com anti,light
 extra candidate smetrics.nascar.com anti,light
 extra candidate smetrics.nationalgeneral.com anti,light
-extra candidate smetrics.nettokom.de anti,light
 extra candidate smetrics.newark.com anti,light
 extra candidate smetrics.nfl.com anti,light
 extra candidate smetrics.ni.com anti,light
@@ -1728,7 +1725,6 @@ extra candidate smetrics.toyota.com anti,light
 extra candidate smetrics.tractorsupply.com anti,light
 extra candidate smetrics.traderonline.com anti,light
 extra candidate smetrics.ttiinc.com anti,light
-extra candidate smetrics.tuvsud.com anti,light
 extra candidate smetrics.tv2.dk anti,light
 extra candidate smetrics.ubi.com anti,light
 extra candidate smetrics.uhc.com anti,light
@@ -1902,7 +1898,7 @@ extra candidate usejj.makepolo.cn anti,lite
 extra candidate user-event-log.aminer.cn lite,light
 extra candidate ut2.shuqistat.com anti,lite
 extra candidate utiq.burgosconecta.es anti,lite
-extra candidate utrack.hexun.com anti,lite
+extra candidate utrack.hexun.com anti,lite,light
 extra candidate uu1.3gu.com anti,lite
 extra candidate v.110route.cn awa,anti,lite
 extra candidate v.adintl.cn awa,anti
@@ -4182,6 +4178,7 @@ hold expansion xbtw.com
 hold expansion xcultur.com
 hold expansion xdrig.com
 hold expansion xhxtdjx.com
+hold expansion xianshangzixun.com
 hold expansion xianshangzixun.net
 hold expansion xiaozhen.com
 hold expansion xibao100.com
@@ -6454,7 +6451,6 @@ hold risk danv01ao0kdr2.cloudfront.net
 hold risk daoyoudao.com
 hold risk daraz.com
 hold risk data.dev-notifications.future.smart.com
-hold risk data.inbank.it
 hold risk data.stage-notifications.future.smart.com
 hold risk datum.jsdelivr.com
 hold risk day13vh1xl0gh.cloudfront.net
