@@ -32,6 +32,8 @@ def get(url, *, revalidate=False, raw_api=False):
             "--retry",
             "3",
             "--retry-all-errors",
+            "--retry-max-time", "60",
+            "--connect-timeout", "12",
             "--max-time",
             "90",
             "--max-filesize",
@@ -75,15 +77,17 @@ def ref(pair):
                     text=True,
                     timeout=40,
                 ).split()[0]
-                break
+                if not re.fullmatch("[0-9a-f]{40}", sha):
+                    raise ValueError(f"Invalid commit for {repo}")
+                return pair, sha
             except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
                 if attempt == 2:
-                    raise
-                time.sleep(2**attempt)
-    else:
-        sha = json.loads(get(f"https://api.github.com/repos/{repo}/commits/{branch}"))[
-            "sha"
-        ]
+                    print(f"::warning::Cannot resolve {repo} via git, trying GitHub API")
+                    break
+                time.sleep((5, 15)[attempt])
+    sha = json.loads(get(f"https://api.github.com/repos/{repo}/commits/{branch}"))["sha"]
+    if not re.fullmatch("[0-9a-f]{40}", sha):
+        raise ValueError(f"Invalid commit for {repo}")
     return pair, sha
 
 
@@ -115,6 +119,8 @@ def fetch(key, lock, refs, stamp):
             time.sleep(3)
             data = get(external[key], revalidate=True)
             validate_voice(json.loads(data), date)
+    if not data:
+        raise ValueError(f"Empty input: {key}")
     record = [sha, date, hashlib.sha256(data).hexdigest()]
     if locked and record != lock[key]:
         raise ValueError(key)
@@ -122,11 +128,65 @@ def fetch(key, lock, refs, stamp):
     return key, record
 
 
+previous = Path("previous")
+backup = Path(".verified-inputs")
+archives = {"official": "telegram-source.txt", "voice": "voice-source.json"}
+network_errors = (subprocess.CalledProcessError, subprocess.TimeoutExpired)
+
+
+def recover(keys, stamp):
+    lock = json.loads((previous / "lock.json").read_text())
+    if len({lock[k][0] for k in keys}) != 1:
+        raise ValueError(f"Inconsistent previous revisions: {keys}")
+    for key in keys:
+        sha, fetched, digest = lock[key]
+        age = datetime.datetime.fromisoformat(stamp) - datetime.datetime.fromisoformat(fetched)
+        if not datetime.timedelta() <= age <= datetime.timedelta(days=3):
+            raise ValueError(f"{key}: previous input outside 72h recovery window")
+        snapshot = previous / archives[key] if key in archives else backup / key
+        data = snapshot.read_bytes() if snapshot.is_file() else None
+        if key in sources and (not data or hashlib.sha256(data).hexdigest() != digest):
+            repo, _, path = sources[key]
+            data = github_file(repo, sha, path)
+        if not data or hashlib.sha256(data).hexdigest() != digest:
+            raise ValueError(f"{key}: no verified fallback")
+        (cache / key).write_bytes(data)
+        print(f"::warning::Reusing published {key} from {fetched} ({sha})")
+    return {k: lock[k] for k in keys}
+
+
+def sync_group(item, stamp):
+    pair, keys = item
+    try:
+        refs = {} if isinstance(pair, str) else dict([ref(pair)])
+        return dict(fetch(k, None, refs, stamp) for k in keys)
+    except network_errors as exc:
+        if not (previous / "lock.json").is_file():
+            raise
+        print(f"::warning::Upstream unavailable: {pair} ({type(exc).__name__})")
+        return recover(keys, stamp)
+
+
+def refresh(pool, stamp):
+    groups = {}
+    for key, (repo, branch, _) in sources.items():
+        groups.setdefault((repo, branch), []).append(key)
+    groups.update({key: [key] for key in external})
+    rows = {}
+    for group in pool.map(lambda item: sync_group(item, stamp), groups.items()):
+        rows.update(group)
+    if all(row[1] != stamp for row in rows.values()):
+        raise ValueError("No fresh upstreams")
+    return {key: rows[key] for key in [*sources, *external]}
+
+
 if __name__ == "__main__":
     cache.mkdir(exist_ok=True)
     lock = json.loads(Path(sys.argv[1]).read_text()) if "--locked" in sys.argv else None
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     with concurrent.futures.ThreadPoolExecutor(5) as pool:
-        refs = {} if lock is not None else dict(pool.map(ref, {v[:2] for v in sources.values()}))
-        result = dict(pool.map(lambda k: fetch(k, lock, refs, stamp), [*sources, *external]))
+        if lock is None:
+            result = refresh(pool, stamp)
+        else:
+            result = dict(pool.map(lambda k: fetch(k, lock, {}, stamp), [*sources, *external]))
     (cache / "lock.json").write_text(json.dumps(result, indent=2) + "\n")

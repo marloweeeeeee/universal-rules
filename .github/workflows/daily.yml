@@ -28,6 +28,12 @@ jobs:
           fi
       - name: Unit tests
         run: python3 -m unittest
+      - uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: .verified-inputs
+          key: rules-v1-${{ hashFiles('previous/lock.json') }}
+          restore-keys: rules-v1-
       - name: Verify compilers and fetch upstreams
         run: |
           bash core.sh
@@ -44,6 +50,22 @@ jobs:
           awk '{print $1, $2}' candidate/exact-audit.txt | sort | uniq -c
       - name: Replay traffic in mihomo (MRS and YAML)
         run: MIHOMO=.cache/mihomo python3 replay.py
+      - name: Stage verified upstream bytes only
+        if: github.ref == 'refs/heads/main'
+        run: |
+          python3 - <<'PY'
+          from sync import sources, cache, backup
+          import shutil
+          backup.mkdir(exist_ok=True)
+          for key in sources:
+              shutil.copyfile(cache / key, backup / key)
+          PY
+      - uses: actions/cache/save@v4
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        with:
+          path: .verified-inputs
+          key: rules-v1-${{ hashFiles('candidate/lock.json') }}
       - uses: actions/upload-artifact@v4
         with:
           name: verified
