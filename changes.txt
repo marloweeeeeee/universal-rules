@@ -1,23 +1,82 @@
-source light sha256 79682e38e5cab857
+source anti sha256 27fb584d3f3edbca
+source china sha256 b72caaa506b50d88
+source china6 sha256 0c598919955aa2bb
+source dlc sha256 01fb066c70cc8884
+source light sha256 07fd685b8f7389f3
+source lite sha256 2e4bee9d8fb606e8
 AI.ipv4  853 -> 853  +0 -0
 AI.suffix  93 -> 93  +0 -0
 ChinaDomain.suffix  109998 -> 109998  +0 -0
-ChinaIP.ipv4  4102 -> 4102  +0 -0
-ChinaIP.ipv6  1312 -> 1312  +0 -0
+ChinaIP.ipv4  4102 -> 4106  +4 -0
+ChinaIP.ipv6  1312 -> 1304  +1 -9
 Gaming.suffix  83 -> 83  +0 -0
 Meta.ipv4  80 -> 80  +0 -0
 Meta.ipv6  44 -> 44  +0 -0
 Meta.suffix  46 -> 46  +0 -0
 Protect.suffix  3 -> 3  +0 -0
-Reject.suffix  2628 -> 2622  +0 -6
+Reject.suffix  2622 -> 2646  +35 -11
 Streaming.exact  5 -> 5  +0 -0
 Streaming.suffix  238 -> 238  +0 -0
 Telegram.ipv4  7 -> 7  +0 -0
 Telegram.ipv6  4 -> 4  +0 -0
 Telegram.suffix  20 -> 20  +0 -0
-- Reject.suffix analytics.nordea.no
-- Reject.suffix analytics.techem.com
-- Reject.suffix smetrics.csmonitor.com
-- Reject.suffix smetrics.fcbarcelona.com
-- Reject.suffix smetrics.nettokom.de
-- Reject.suffix smetrics.tuvsud.com
++ ChinaIP.ipv4 223.123.122.0/23
++ ChinaIP.ipv4 223.123.50.0/23
++ ChinaIP.ipv4 223.123.52.0/23
++ ChinaIP.ipv4 223.123.68.0/23
++ ChinaIP.ipv6 240a:a200::/23
+- ChinaIP.ipv6 240a:a200::/24
+- ChinaIP.ipv6 240a:a300::/26
+- ChinaIP.ipv6 240a:a340::/31
+- ChinaIP.ipv6 240a:a342::/32
+- ChinaIP.ipv6 240a:a344::/30
+- ChinaIP.ipv6 240a:a348::/29
+- ChinaIP.ipv6 240a:a350::/28
+- ChinaIP.ipv6 240a:a360::/27
+- ChinaIP.ipv6 240a:a380::/25
++ Reject.suffix adpai.thepaper.cn
++ Reject.suffix ads.house365.com
++ Reject.suffix adx-dre.op.hicloud.com
++ Reject.suffix analytics.apps.seabroadnet.com
++ Reject.suffix app-log-oversea.immomo.com
++ Reject.suffix d4.sina.com.cn
++ Reject.suffix d5.sina.com.cn
++ Reject.suffix dig.zjurl.cn
++ Reject.suffix dluat.pokerbros.net
++ Reject.suffix dm.pstatp.com
++ Reject.suffix dm.zjut.cc
++ Reject.suffix event.csdn.net
++ Reject.suffix event.thermoscientific.cn
++ Reject.suffix event.zhihu.com
++ Reject.suffix eventlog.jackpot.de
++ Reject.suffix ggw.watertu.com
++ Reject.suffix goblin.hupu.com
++ Reject.suffix haostat.qihoo.com
++ Reject.suffix hkrpg-log-upload-os.hoyoverse.com
++ Reject.suffix hkrpg-log-upload.mihoyo.com
++ Reject.suffix huaxiang.eastmoney.com
++ Reject.suffix icws.jb51.net
++ Reject.suffix mydisplay.ctfile.com
++ Reject.suffix online.hnoexpo.com
++ Reject.suffix p3-ad-sign.byteimg.com.queniusy.com
++ Reject.suffix pcd.autohome.com.cn
++ Reject.suffix pcmx.autohome.com.cn
++ Reject.suffix pfp.sina.com.cn
++ Reject.suffix rabc1.iteye.com
++ Reject.suffix rdx.autohome.com.cn
++ Reject.suffix same.eastmoney.com
++ Reject.suffix sanalytics.sydneyuniversity.cn
++ Reject.suffix sbbd1.qulishi.com
++ Reject.suffix yqg.jobui.com
++ Reject.suffix zndsssp.dangbei.net
+- Reject.suffix 7xi9g1.com1.z0.glb.clouddn.com
+- Reject.suffix accwww9.53kf.com
+- Reject.suffix bdcode.2345.com
+- Reject.suffix bmvip.alimama.cn
+- Reject.suffix ggcode.2345.com
+- Reject.suffix metrics-dra.dt.hicloud.com
+- Reject.suffix pop.uusee.com
+- Reject.suffix tcdata.fnac.com
+- Reject.suffix trail.53kf.com
+- Reject.suffix ut2.shuqistat.com
+- Reject.suffix zdw.w8.com.cn
