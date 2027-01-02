@@ -33,23 +33,17 @@
     "id": "2ff27f8c845b9502bc661aef57d790d2221361fa"
   },
   "health": {
-    "checked_at": "2027-01-01T16:24:40+08:00",
+    "checked_at": "2027-01-02T15:47:00+08:00",
     "jobs": {
       "build": "success",
       "delivery": "success",
       "publish": "success"
     },
-    "mirror_since": {
-      "Fastly/anywhere/Reject.arrs": "2027-01-01T16:24:40+08:00",
-      "Fastly/mihomo/Reject-domain.mrs": "2027-01-01T16:24:40+08:00",
-      "Fastly/mihomo/Reject-domain.yaml": "2027-01-01T16:24:40+08:00",
-      "Fastly/sing-box/Reject.json": "2027-01-01T16:24:40+08:00",
-      "Fastly/sing-box/Reject.srs": "2027-01-01T16:24:40+08:00"
-    },
+    "mirror_since": {},
     "persistent": [],
-    "run": "53112511820"
+    "run": "53267953559"
   },
-  "live": "eb37e3ec3a7be69e1606bb0537cb09a12beedb7d",
+  "live": "a4b3837bf01e687a1533b10bf017384a80bb565f",
   "next_review": "2027-03-26",
   "pending": {
     "stitch.googleapis.com": "2026-12-28"
